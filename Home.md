@@ -1,9 +1,10 @@
 <div align="center">
+<p align="center">
+  <img src="assets/docs/img/wiki.jpg" alt="OpenFIRE Firmware ESP32 Cover" width="100%">
+</p>
 
 # Welcome to the OpenFIRE Firmware for ESP32 Wiki
-<p align="center">
-  <img src="assets/docs/img/immagine_di_copertina.jpg" alt="OpenFIRE Firmware ESP32 Cover" width="100%">
-</p>
+
 <br>
 Please choose your language to continue: <br>
 Scegli la tua lingua per continuare:
