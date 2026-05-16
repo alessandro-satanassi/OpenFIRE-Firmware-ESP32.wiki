@@ -1,0 +1,15 @@
+### 🇮🇹 Documentazione Italiana
+* 🏠 [Selezione Lingua](Home)
+* 📖 [Panoramica Progetto](Home_IT)
+  * 🔫 [Guida Lightgun](Lightgun_IT)
+  * 📶 [Dongle Ricevitore](Dongle_IT)
+  * 🦶 [Pedale Wireless](Pedal_IT)
+
+---
+
+### 🇬🇧 English Documentation
+* 🏠 [Language Selection](Home)
+* 📖 [Project Overview](Home_EN)
+  * 🔫 [Lightgun Guide](Lightgun_EN)
+  * 📶 [Receiver Dongle](Dongle_EN)
+  * 🦶 [Wireless Pedal](Pedal_EN)
