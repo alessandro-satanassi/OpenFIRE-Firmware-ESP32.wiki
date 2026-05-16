@@ -1,6 +1,6 @@
 <div align="center">
 <p align="center">
-  <img src="assets/docs/img/wiki.jpg" alt="OpenFIRE Firmware ESP32 Cover" width="100%">
+  <img src="assets/docs/img/wiki_compresso.png" alt="OpenFIRE Firmware ESP32 Cover" width="100%">
 </p>
 
 # Welcome to the OpenFIRE Firmware for ESP32 Wiki
