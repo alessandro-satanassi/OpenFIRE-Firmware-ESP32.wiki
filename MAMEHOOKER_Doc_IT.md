@@ -5,7 +5,7 @@
 ### Indice:
  - [Guida all'installazione di MAMEHOOKER](#guida-allinstallazione-di-mamehooker)
  - [Come funziona MAMEHOOKER?](#come-funziona-mamehooker)
- - [Come funzionano i file di configurazione?](#come-funzionano-i-file-of-configurazione)
+ - [Come funzionano i file di configurazione?](#come-funzionano-i-file-di-configurazione)
  - [Aprire, scrivere e chiudere le porte COM](#aprire-scrivere-e-chiudere-le-porte-com)
  - [Comandi seriali della Lightgun](#comandi-seriali-della-lightgun)
  - [Modificatori Pipe e di Stato di MAMEHOOKER](#modificatori-pipe-e-di-stato-di-mamehooker)
