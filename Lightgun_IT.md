@@ -1,0 +1,157 @@
+# Lightgun Firmware (ESP32-S3)
+
+Questa sezione contiene la documentazione specifica per la costruzione e la programmazione del modulo principale della Lightgun basato su ESP32-S3.
+
+---
+
+## 🛠️ Requisiti Hardware
+
+La flessibilità di OpenFIRE ti permette di costruire una lightgun che va dalla configurazione più basilare a un sistema arcade completo di ogni feedback.
+
+### Componenti Obbligatori (Essenziali)
+Per il funzionamento di base del sistema di puntamento e sparo, sono indispensabili:
+
+* **Microcontrollore:** Un **ESP32-S3** per eseguire il firmware. Le schede consigliate e testate sono:
+  * *ESP32-S3-WROOM1-DevKitC-1*
+  * *Waveshare ESP32-S3-PICO*
+* **Sensore Ottico:** Telecamera di posizionamento IR **DFRobot SEN0158**. *(In alternativa, per gli esperti, è possibile utilizzare una **Wii CAM** originale, da smontare da un controller Wii, configurando un pin specifico del microcontrollore per generare il segnale di clock necessario al suo funzionamento).*
+* **Emettitori IR:** 4x LED Infrarossi. Sebbene le normali barre sensore della Wii possano funzionare a distanze molto ravvicinate, è **ALTAMENTE consigliato** l'utilizzo di LED OSRAM SFH 4547 con resistenze da 5.6Ω.
+* **Input Primario:** Almeno 1 interruttore da utilizzare come grilletto (Trigger).
+
+### Componenti Altamente Consigliati
+Sebbene la lightgun possa funzionare con il solo grilletto, per poter fruire appieno della quasi totalità dei giochi retrogame per lightgun si consiglia caldamente di aggiungere:
+* **Pulsanti A e B:** 2 interruttori aggiuntivi per gestire le ricariche o le azioni secondarie.
+
+### Moduli Opzionali:
+Sentiti libero di integrare i componenti che preferisci per la tua build personalizzata:
+
+**🔘 Interruttori (Pulsanti):**
+Il firmware può gestire nativamente fino a 13 interruttori/pulsanti aggiuntivi (oltre al grilletto), tutti completamente configurabili tramite la OpenFIRE Desktop App (fai riferimento alle immagini dei pinout successivi per le mappature):
+* **Pulsante C:** Un ulteriore interruttore oltre ad A e B.
+* **Modulo D-Pad:** Un interruttore di navigazione direzionale a 5 vie (Su, Giù, Sinistra, Destra, Centro).
+* **Pulsanti di Sistema:** 2 interruttori aggiuntivi dedicati a *Start* e *Select*.
+* **Switch a Pompa:** Un interruttore per simulare la ricarica a pompa (Pump action).
+* **Pulsante Pedal:** Un interruttore per il pedale principale *(n.b. non configurarlo se si utilizza il pedale wireless)*.
+* **Pulsante Alt Pedal:** Un interruttore per il secondo pedale, utile per i giochi che lo richiedono *(n.b. non configurarlo se si utilizza il pedale wireless)*.
+
+**🕹️ Controlli Aggiuntivi:**
+* **Joystick Analogico:** Un modulo joystick analogico a 2 assi.
+
+**💥 Feedback di Forza, Aptico e Interruttori Hardware:**
+* **Solenoide (12V-24V):** Qualsiasi solenoide abbinato alla relativa scheda driver MOSFET *(richiede un alimentatore separato regolabile da 12-24V)*.
+  * *Nota per build Wireless:* In alternativa, solo per solenoidi a 12V e build 100% senza fili, è possibile utilizzare una batteria Li-ion da 3.7V ad alta scarica (minimo 10A) abbinata a una scheda booster potente come l'**MP3429** (3.7V -> 12V). Sebbene siano supportati i formati 18650 e 21700, la **21700** è altamente consigliata per garantire una durata accettabile.
+  * *Attenzione alle interferenze (EMI):* I solenoidi possono causare disconnessioni USB o radio se il cablaggio è troppo sottile. I cavi per l'alimentazione del solenoide dovrebbero essere di almeno **24AWG**.
+* **Sensore di Temperatura (TMP36):** Da posizionare a contatto sul solenoide per monitorare ed evitare surriscaldamenti del componente dopo lunghe sessioni di gioco.
+* **Motore Rumble (5V):** Qualsiasi motorino di vibrazione per gamepad con relativa scheda driver di base.
+* **Interruttori SPDT a 2 vie:** Utilissimi per regolare direttamente via hardware (on/off) lo stato di Rumble, Solenoide o Fuoco Rapido *(nota: se non installi questi switch fisici, tali funzioni potranno comunque essere regolate via software dal menu).*
+
+**💡 Illuminazione e Display:**
+* **NeoPixel:** È possibile utilizzare i moduli NeoPixel WS2812B per l'illuminazione dinamica e le reazioni in-game in tempo reale.
+* **LED RGB:** È possibile utilizzare i classici LED RGB a 4 pin per l'illuminazione dinamica e le reazioni in-game in tempo reale.
+* **Display OLED:** Un piccolo schermo 128x64 basato su I2C (2 fili/4 pin) modello **SSD1306**, utilissimo per avere un'interfaccia visiva per il menu, lo stato della connessione e il feedback dei contatori di vita/munizioni.
+
+### Risorse e Guide all'Assemblaggio
+Puoi trovare link per l'acquisto dei componenti e istruzioni di montaggio dettagliate all'interno del mio progetto hardware **[PICON-AS](https://alessandro-satanassi.github.io/OpenFIRE-PICON-AS-ESP32/)**.
+
+Allego inoltre alcune guide grafiche per l'autocostruzione e la connessione dei componenti, originariamente fornite dal progetto OpenFIRE. *Nota bene: sebbene le immagini mostrino i collegamenti su un Raspberry Pi Pico (RP2040), la logica di cablaggio è identica e applicabile a qualsiasi pin configurato dell'ESP32-S3.*
+* **[Guida Componenti OpenFIRE](assets/lightgun/docs/guide/OpenFIRE-Hardware-Guide_1.2.pdf)**
+
+---
+
+## 📌 Pinout di Default delle Board
+
+Fai riferimento alle seguenti immagini per i pinout predefiniti delle due schede consigliate. 
+> **Attenzione:** Ogni scheda supporta layout completamente personalizzati. Se decidi di saldare i componenti su pin differenti per comodità di cablaggio, potrai riassegnarli liberamente tramite la **OpenFIRE Desktop App**.
+
+| ESP32-S3-DevKitC-1 | Waveshare ESP32-S3-PICO |
+| :---: | :---: |
+| <img src="assets/lightgun/docs/board_scheme/LIGHTGUN-ESP32S3-Devkit-C.svg" width="100%" alt="Pinout DevKitC-1"> | <img src="assets/lightgun/docs/board_scheme/LIGHTGUN-esp32-s3-pico.svg" width="100%" alt="Pinout S3-PICO"> |
+
+---
+
+## 💻 Installazione e Flashing del Firmware
+
+A differenza dei microcontrollori RP2040 (che utilizzano il drag-and-drop di file `.UF2`), l'ESP32-S3 richiede il caricamento di file binari (`.bin`) tramite comunicazione seriale. 
+
+Per rendere questa operazione il più semplice possibile, nella pagina delle **[Releases](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/releases)** troverai pacchetti già pronti per ogni scheda supportata.
+
+### Metodo 1: Procedura Semplificata con Script (Consigliato)
+Questo è il metodo più veloce e non richiede l'installazione di software aggiuntivi. I pacchetti sono disponibili per **Windows, Linux e MacOS**.
+
+1. Vai alla pagina delle **[Releases](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/releases)** e scarica lo ZIP "Procedura Semplificata" relativo alla tua board (es. `DevKitC-1` o `PICO`).
+2. Estrai l'intero contenuto dell'archivio ZIP in una cartella sul tuo PC.
+3. Collega la scheda ESP32-S3 al computer tramite cavo USB *(assicurati che sia un cavo dati, non solo per la ricarica)*.
+4. Esegui lo script `flash_firmware` (su Windows sarà il file `.bat`).
+5. Lo script cercherà automaticamente la porta seriale e ti guiderà nell'installazione.
+
+> **ℹ️ Aggiornamento vs Installazione Pulita (NoFS vs Full)**
+> Durante la procedura guidata per la Lightgun, ti verrà chiesto quale versione installare:
+> * **Versione Base (NoFS):** Ideale per gli aggiornamenti. Aggiorna solo il codice applicativo, **mantenendo intatte** le tue calibrazioni e mappature dei pulsanti.
+> * **Versione Completa (Full):** Da usare per la prima installazione. Formatta il microcontrollore e installa il filesystem di fabbrica, **cancellando** ogni impostazione precedente.
+
+### Metodo 2: Installazione Manuale
+Per gli utenti avanzati che preferiscono utilizzare tool grafici come **NodeMCU PyFlasher** o l'utility a riga di comando **esptool**, nella pagina delle Release sono forniti anche i singoli file `.bin` "merged" pronti per essere flashati direttamente all'indirizzo di base `0x0`.
+
+---
+
+### ⚠️ Risoluzione dei Problemi (Troubleshooting)
+
+* **Il Flashing non parte (Connecting...):** Alcune schede ESP32-S3 possono essere "capricciose" nell'entrare automaticamente in modalità download. Se durante lo script vedi la scritta `Connecting...` che si ripete senza avanzare, tieni premuto il piccolo pulsante fisico **BOOT** (o `B`) sulla tua scheda ESP32 finché l'installazione non inizia.
+* **Falso Positivo Antivirus (Windows):** Lo script utilizza `esptool.exe` originale di Espressif. Alcuni antivirus potrebbero bloccarlo o segnalarlo come falso positivo. Il file è sicuro al 100%, potresti doverlo aggiungere alle eccezioni temporanee.
+* **Configurazione Post-Installazione:** Ricorda che questi script servono *solo* a installare il firmware. Per configurare la lightgun (mappare i pin, i pulsanti, effettuare la calibrazione IR) dovrai utilizzare la **OpenFIRE Desktop App** originale. Controlla le note di release per scaricare la versione dell'App compatibile con il firmware.
+
+## 👨‍💻 Informazioni Tecniche per gli Sviluppatori
+
+Se desideri modificare il codice sorgente, personalizzare la mappatura a basso livello o contribuire al progetto, l'ambiente di sviluppo di riferimento per questo porting ESP32 è **PlatformIO**.
+
+* **Manuale di Configurazione:** Stiamo preparando un file tecnico dedicato all'uso e alla configurazione di PlatformIO specifico per questo progetto. *(Documentazione in arrivo)*
+* **Compilazione del Firmware:** Per le istruzioni dettagliate su come configurare l'ambiente, installare le librerie necessarie e compilare il firmware da zero, fai riferimento alla guida per sviluppatori. *(Documentazione in arrivo)*
+
+## 🚀 Sequenza di Avvio e Connettività
+
+All'accensione della lightgun, il firmware esegue una sequenza di inizializzazione precisa. Ecco cosa succede passo dopo passo:
+
+### 1. Calibrazione Automatica del Joystick
+Se hai installato un joystick analogico, il sistema ne rileva il centro (punto zero) non appena riceve alimentazione.
+> [!IMPORTANT]
+> La procedura dura circa due secondi. Durante questa fase **NON toccare il joystick** per garantire una calibrazione corretta.
+
+### 2. Gestione della Connettività (USB vs Wireless)
+Il sistema determina in modo intelligente come comunicare con il PC:
+* **Connessione via Cavo:** Se all'accensione il cavo USB è già collegato al PC, la lightgun entra immediatamente in modalità cablata disabilitando la radio per risparmiare energia.
+* **Connessione Wireless (ESP-NOW):** Se il cavo USB è scollegato, inizia la sequenza senza fili:
+  1. Il **Dongle** (già collegato al PC) scansiona l'ambiente, seleziona il canale Wi-Fi con minori interferenze per garantire una trasmissione ottimale e si mette in ascolto.
+  2. La **Lightgun** trasmette ("pubblicizza") la sua presenza su tutti i canali a ripetizione, fino a quando un Dongle libero non le risponde. *(Nota: se in questa fase di attesa decidi di collegare il cavo USB, il sistema interrompe la ricerca e passa istantaneamente alla modalità cablata).*
+  3. Una volta rilevato il Dongle, avviene l'**associazione (Pairing)**. Da questo momento, il PC gestirà la periferica esattamente come se fosse collegata via cavo, senza alcuna differenza di prestazioni.
+
+### 3. Ricerca del Pedale Wireless (Opzionale)
+Subito dopo l'associazione con il Dongle (e a patto che non sia già stato configurato un pedale *cablato* direttamente alla lightgun), la pistola avvia una finestra di **10 secondi** in cui cerca un Pedale wireless libero sul canale radio appena concordato.
+* Se trova un Pedale, lo associa al suo profilo. I LED sul pedale indicheranno fisicamente a quale Player è stato assegnato.
+* Se non trova alcun Pedale allo scadere dei 10 secondi, il processo di avvio si conclude regolarmente e si è pronti a giocare (il pedale è del tutto facoltativo).
+
+### 4. Riconnessione Rapida
+In caso di spegnimento e riavvio della sola lightgun (ad esempio per spegnimento per batteria scarica), il sistema cercherà prioritariamente l'ultimo Dongle e l'ultimo Pedale a cui era associata per garantire una connessione quasi istantanea. 
+* *Nota bene:* Questa riconnessione veloce avviene solo se il Dongle e il Pedale sono rimasti ininterrottamente alimentati dopo il primo pairing. Se sono stati riavviati, torneranno in stato di "nuova ricerca" e la lightgun dovrà effettuare una scansione completa dei canali.
+
+### 5. Stato della Connessione (Feedback Visivo)
+Se la tua lightgun è dotata di un display OLED, l'interfaccia principale mostrerà un'icona in alto per confermare lo stato di lavoro:
+* 🛜 **Icona Wi-Fi:** Connessione stabilita tramite Dongle wireless.
+* 🔌 **Icona USB:** Connessione cablata attiva.
+
+---
+
+## 📖 Manuale Operativo e Istruzioni d'Uso
+
+> [!IMPORTANT]
+> **Hai terminato l'assemblaggio e flashato il firmware? Ottimo lavoro, ma non è finita qui!**
+> 
+> Per poter utilizzare correttamente la tua lightgun e sfruttarne appieno le potenzialità, è **fondamentale** capire come interagire con il sistema. La pistola possiede menu interni, combinazioni di pulsanti e procedure di calibrazione specifiche che devi conoscere.
+
+Nel **Manuale Operativo** troverai tutte le informazioni essenziali su:
+
+* 🎯 **Procedura di Calibrazione:** Come effettuare la calibrazione a schermo per garantire una mira perfetta (line-of-sight).
+* 🎮 **Comandi e Scorciatoie:** Quali sono le funzioni dei pulsanti predefiniti e come accedere alla "Modalità Pausa".
+* 💾 **Gestione dei Profili:** Come passare da un profilo all'altro e salvare le tue configurazioni sulla memoria della pistola.
+* ⚙️ **Regolazioni On-the-Fly:** Come accendere/spegnere Rumble e Solenoide direttamente dalla pistola e regolare la sensibilità della telecamera IR.
+
+👉 **[CLICCA QUI PER LEGGERE IL MANUALE OPERATIVO COMPLETO](Lightgun_Book_IT)**
