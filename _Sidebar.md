@@ -7,6 +7,7 @@
     * 📖 [MAMEHOOKER Documentation](MAMEHOOKER_Documentation_EN)  
   * 📶 [Receiver Dongle](Dongle_EN)
   * 🦶 [Wireless Pedal](Pedal_EN)
+* ℹ️ [Info, Community & Support](Info_EN)
 
 ---
 
@@ -19,4 +20,6 @@
     * 📖 [Documentazione MAMEHOOKER](MAMEHOOKER_Documentation_IT)  
   * 📶 [Dongle Ricevitore](Dongle_IT)
   * 🦶 [Pedale Wireless](Pedal_IT)
+* ℹ️ [Info, Community e Supporto](Info_IT)
 
+<br>
