@@ -14,6 +14,7 @@ For the basic operation of the aiming and shooting system, the following are ind
 * **Microcontroller:** An **ESP32-S3** to run the firmware. Recommended and tested boards are:
   * *ESP32-S3-WROOM1-DevKitC-1*
   * *Waveshare ESP32-S3-PICO*
+  * *Waveshare ESP32-S3-ZERO (Mini)* *(not yet tested)*
 * **Optical Sensor:** **DFRobot SEN0158** IR positioning camera. *(Alternatively, for experts, an original **Wii CAM** can be used, desoldered from a Wii controller, configuring a specific microcontroller pin to generate the clock signal required for its operation).*
 * **IR Emitters:** 4x Infrared LEDs. Although standard Wii sensor bars might work at very close distances, using OSRAM SFH 4547 LEDs with 5.6Ω resistors is **HIGHLY recommended**.
 * **Primary Input:** At least 1 switch to use as a trigger.

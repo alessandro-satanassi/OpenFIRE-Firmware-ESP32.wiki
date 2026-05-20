@@ -14,6 +14,7 @@ Per il funzionamento di base del sistema di puntamento e sparo, sono indispensab
 * **Microcontrollore:** Un **ESP32-S3** per eseguire il firmware. Le schede consigliate e testate sono:
   * *ESP32-S3-WROOM1-DevKitC-1*
   * *Waveshare ESP32-S3-PICO*
+  * *Waveshare ESP32-S3-ZERO (Mini)* *(non ancora testata)*
 * **Sensore Ottico:** Telecamera di posizionamento IR **DFRobot SEN0158**. *(In alternativa, per gli esperti, è possibile utilizzare una **Wii CAM** originale, da smontare da un controller Wii, configurando un pin specifico del microcontrollore per generare il segnale di clock necessario al suo funzionamento).*
 * **Emettitori IR:** 4x LED Infrarossi. Sebbene le normali barre sensore della Wii possano funzionare a distanze molto ravvicinate, è **ALTAMENTE consigliato** l'utilizzo di LED OSRAM SFH 4547 con resistenze da 5.6Ω.
 * **Input Primario:** Almeno 1 interruttore da utilizzare come grilletto (Trigger).
