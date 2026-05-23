@@ -11,7 +11,7 @@ La flessibilità di OpenFIRE ti permette di costruire una lightgun che va dalla 
 Di seguito lo schema di architettura hardware di riferimento (basato sull'ecosistema PICON-AS) che illustra i componenti base necessari e i moduli opzionali supportati dal firmware.
 
 <p align="center">
-  <img src="assets/lightgun/docs/img/picon_AS_opzioni_refactory.jpg" alt="Schema Architettura Hardware Lightgun" width="100%">
+  <img src="assets/lightgun/docs/img/picon_AS_opzioni_refactory.png" alt="Schema Architettura Hardware Lightgun" width="100%">
 </p>
 
 ### Componenti Obbligatori (Essenziali)
