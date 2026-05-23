@@ -8,6 +8,12 @@ Questa sezione contiene la documentazione specifica per la costruzione e la prog
 
 La flessibilità di OpenFIRE ti permette di costruire una lightgun che va dalla configurazione più basilare a un sistema arcade completo di ogni feedback.
 
+Di seguito lo schema di architettura hardware di riferimento (basato sull'ecosistema PICON-AS) che illustra i componenti base necessari e i moduli opzionali supportati dal firmware.
+
+<p align="center">
+  <img src="assets/lightgun/docs/img/picon_AS_opzioni_refactory.jpg" alt="Schema Architettura Hardware Lightgun" width="100%">
+</p>
+
 ### Componenti Obbligatori (Essenziali)
 Per il funzionamento di base del sistema di puntamento e sparo, sono indispensabili:
 
