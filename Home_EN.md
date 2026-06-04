@@ -72,6 +72,16 @@ The project is divided into three modular components, each with specific technic
    An optional but essential accessory for certain cover shooter titles (e.g., Time Crisis). It communicates directly with the lightgun to send ultra-low latency input signals, eliminating the need for bulky wiring on the floor.
    Technical documentation: **[Pedal Folder](Pedal_EN)**
 
+## 💻 Quick Installation (Web Flasher)
+
+The easiest, fastest, and safest way to install or update the firmware for any module (Lightgun, Dongle, or Pedal) is using our unified Web Flasher. It requires no external drivers or software: everything runs directly within your browser.
+
+* **Requirements:** PC/Mac with Google Chrome, Microsoft Edge, or Opera.
+
+👉 **[LAUNCH OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=en)**
+
+> **Note for advanced users:** If your browser does not support the Web Flasher, or if you prefer to proceed via command line or external tools, you can find the manual `.bin` flashing instructions in the technical documentation of each specific module (Lightgun, Dongle, or Pedal).
+
 ## Connectivity Management
 The firmware intelligently manages connection priorities:
 

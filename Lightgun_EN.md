@@ -78,11 +78,22 @@ Refer to the following images for the default pinouts of the two recommended boa
 
 ## 💻 Firmware Installation and Flashing
 
+#### WEB FLASHER (Recommended for all users)
+The easiest, fastest, and safest way to install or update the firmware. It does not require installing any drivers or external software: it runs entirely within your browser.
+* **Requirements:** PC/Mac with Google Chrome, Microsoft Edge, or Opera.
+
+👉 **[LAUNCH OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=en)**
+
+---
+
+#### *FOR ADVANCED USERS:*
+If your browser does not support the Web Flasher, or if you prefer to proceed via command line or external tools, you can download and install the specific files.
+
 Unlike RP2040 microcontrollers (which use `.UF2` file drag-and-drop), the ESP32-S3 requires flashing binary (`.bin`) files via serial communication. 
 
 To make this process as easy as possible, you will find ready-made packages for each supported board on the **[Releases](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/releases)** page.
 
-### Method 1: Simplified Script Procedure (Recommended)
+### Method 1: Simplified Script Procedure
 This is the fastest method and does not require installing additional software. Packages are available for **Windows, Linux, and MacOS**.
 
 1. Go to the **[Releases](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/releases)** page and download the "Simplified Procedure" ZIP for your board (e.g., `DevKitC-1` or `PICO`).

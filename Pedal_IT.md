@@ -38,9 +38,20 @@ Ecco gli schemi grafici delle varie schede per l'utilizzo come Pedale:
 
 ## 💻 Installazione e Flashing del Firmware
 
+####  WEB FLASHER (Consigliato per qualsiasi utente)
+Il modo più semplice, veloce e sicuro per installare o aggiornare il firmware. Non richiede l'installazione di driver o software esterni: viene eseguito interamente dal tuo browser.
+* **Requisiti:** PC/Mac con Google Chrome, Microsoft Edge o Opera.
+
+👉 **[AVVIA OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it)**
+
+---
+
+#### *PER UTENTI ESPERTI:*
+Se il tuo browser non supporta il Web Flasher, o se preferisci procedere tramite riga di comando o tool esterni, puoi scaricare ed installare i file specifici.
+
 Il processo di caricamento del firmware (flashing) è identico a quello previsto per la Lightgun e per il Dongle. 
 
-### Procedura Semplificata con Script (Consigliata)
+### Procedura Semplificata con Script
 Questo è il metodo più veloce e non richiede l'installazione di software aggiuntivi sul computer.
 
 1. Vai alla pagina delle **[Releases](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/releases)**.

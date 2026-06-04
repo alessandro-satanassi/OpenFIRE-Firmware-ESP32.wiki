@@ -38,9 +38,20 @@ Here are the graphical pinouts of the various boards for use as a Pedal:
 
 ## 💻 Firmware Installation and Flashing
 
+#### WEB FLASHER (Recommended for all users)
+The easiest, fastest, and safest way to install or update the firmware. It does not require installing any drivers or external software: it runs entirely within your browser.
+* **Requirements:** PC/Mac with Google Chrome, Microsoft Edge, or Opera.
+
+👉 **[LAUNCH OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=en)**
+
+---
+
+#### *FOR ADVANCED USERS:*
+If your browser does not support the Web Flasher, or if you prefer to proceed via command line or external tools, you can download and install the specific files.
+
 The firmware loading process (flashing) is identical to the one for the Lightgun and the Dongle. 
 
-### Simplified Procedure with Script (Recommended)
+### Simplified Procedure with Script
 This is the fastest method and does not require the installation of additional software on the computer.
 
 1. Go to the **[Releases](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/releases)** page.
