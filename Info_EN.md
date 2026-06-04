@@ -50,6 +50,7 @@ We chose PCBWay for their:
 <a id="credits-english"></a>
 ## 🙏 Credits & Acknowledgments
 
+### Original OpenFIRE Core Team & Contributors
 A special thanks to the original authors and the OpenFIRE community, without whom this port and the ecosystem expansions (Dongle and Pedal) would never have existed:
 * **That One Seong** (`SeongsSeongs@gmail.com`): The lead developer and coordinator of the OpenFIRE project.
 * **Samuel Ballantyne (Samco)** (`samuelballantyne@hotmail.com`): For his original SAMCO project, the gorgeous OpenFIRE branding, and perspective-based tracking system.
@@ -57,6 +58,10 @@ A special thanks to the original authors and the OpenFIRE community, without who
 * **Odwalla-J, mrkylegp, RG2020 & lemmingDev**: For prerelease consultation, bug testing, and feedback.
 * **The IR-GUN4ALL testers**: For their early feedback and feature requests. This wouldn't have happened without you lot!
 * **Chris Young**: For his TinyUSB compatible library (now part of `TinyUSB_Devices`).
+
+### ESP32 Port Contributors
+A massive thank you to those who personally supported the development and testing of this specific ESP32 port:
+* **Reverse Cosmos**: For his invaluable help and time spent testing the OpenFIRE ESP32 firmware.
 
 <a id="license-english"></a>
 ## ⚖️ License, Commercial Use, and Forks
