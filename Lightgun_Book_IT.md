@@ -36,7 +36,7 @@ L'App Desktop OpenFIRE dispone di un assistente di allineamento che può aiutart
 <a id="configurazione-della-scheda-italiano"></a>
 
 ## Configurazione della Scheda
-La pistola viene configurata tramite l'[Applicazione Desktop OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-App) complementare. L'ultima versione dell'App (v3.0.3 o successiva) può essere avviata senza dover prima collegare un microcontrollore e cercherà regolarmente i dispositivi flashati con il Firmware più recente.
+La pistola viene configurata tramite l'[Applicazione Desktop OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-App), che può essere avviata anche senza aver prima collegato un microcontrollore e cercherà automaticamente i dispositivi già flashati compatibili. Puoi scaricare in modo facilitato la versione più recente dell'App dal portale **[OpenFIRE ESP32 Tools](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-Tools/?lang=it)**.
 
 Quando la porta COM della scheda viene selezionata nell'app, la pistola entrerà in uno stato *Docked* (Ancorato) - questo è ciò che consente la configurazione in tempo reale della mappatura dei pin, delle impostazioni, la modifica e rinomina dei profili di calibrazione e il test degli input dei pulsanti e dei dispositivi di force feedback. La telecamera sarà disabilitata in questa modalità, a meno che la pistola non sia impostata sulla modalità di test IR.
 

@@ -22,6 +22,7 @@ Depending on the type of support you need, you can join two different Discord co
 **Useful Resources and Websites:**
 In addition to the Discord servers, you can check out the following websites:
 * [OpenFIRE Firmware (Official Site)](https://openfirelightgun.org/)
+* [OpenFIRE ESP32 Tools (Download OpenFIRE-App and Web Flasher)](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-Tools/?lang=en)
 * [DIY Lightgun](https://diylightgun.com/lightguns/?pt=lightgun)
 * [Picon-AS (Picon-AS lightgun website)](https://alessandro-satanassi.github.io/OpenFIRE-PICON-AS-ESP32/)
 
