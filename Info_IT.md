@@ -63,6 +63,7 @@ Un ringraziamento speciale agli autori originali e alla community del progetto O
 ### Contributori al Porting per ESP32
 Un enorme grazie a chi ha supportato personalmente lo sviluppo e i test di questo specifico porting per ESP32:
 * **Reverse Cosmos**: Per il prezioso aiuto e il tempo dedicato ai test del firmware OpenFIRE ESP32.
+* **VINNY!**: Per aver progettato la parte meccanica e i file .stl del pedale wireless.
 
 <a id="license-italiano"></a>
 ## ⚖️ Licenza, Uso Commerciale e Fork

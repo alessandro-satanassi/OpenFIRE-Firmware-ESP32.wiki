@@ -1,5 +1,12 @@
 # OpenFIRE Firmware per ESP32
 
+<p align="center">
+  <b>🎬 GUARDA IL VIDEO SHOWCASE & GAMEPLAY:</b><br><br>
+  <a href="https://youtu.be/dccmurhZ-y4">
+    <img src="https://img.youtube.com/vi/dccmurhZ-y4/maxresdefault.jpg" alt="OpenFIRE ESP32 Video Showcase" width="500">
+  </a>
+</p>
+
 ## Premessa - cos'è OpenFIRE-firmware *(The Open Four Infra-Red Emitter Light Gun System)*
 *... dalla homepage del progetto [OpenFIRE](https://openfirelightgun.org/):*
 >OpenFIRE Lightgun è un firmware open source ricco di funzionalità che consente agli appassionati di costruire la propria lightgun compatibile con i moderni schermi piatti. OpenFIRE utilizza piccoli LED a infrarossi montati sul perimetro del display, disposti secondo uno schema rettangolare con due in alto e due in basso (configurazione a doppia barra sensore) oppure a diamante (uno al centro di ogni lato). Una telecamera a infrarossi montata all'interno della lightgun viene utilizzata per tracciare la posizione dei LED e consentire il puntamento.

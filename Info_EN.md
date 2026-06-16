@@ -63,6 +63,7 @@ A special thanks to the original authors and the OpenFIRE community, without who
 ### ESP32 Port Contributors
 A massive thank you to those who personally supported the development and testing of this specific ESP32 port:
 * **Reverse Cosmos**: For his invaluable help and time spent testing the OpenFIRE ESP32 firmware.
+* **VINNY!**: For designing the mechanical parts and providing the .stl files for the wireless pedal.
 
 <a id="license-english"></a>
 ## ⚖️ License, Commercial Use, and Forks
