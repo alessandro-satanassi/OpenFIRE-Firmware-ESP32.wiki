@@ -5,6 +5,10 @@
   <a href="https://youtu.be/dccmurhZ-y4">
     <img src="https://img.youtube.com/vi/dccmurhZ-y4/maxresdefault.jpg" alt="OpenFIRE ESP32 Video Showcase" width="500">
   </a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://youtu.be/D_I9fdZGsl4">
+    <img src="https://img.youtube.com/vi/D_I9fdZGsl4/maxresdefault.jpg" alt="OpenFIRE ESP32 Video Showcase 2" width="400">
+  </a>  
 </p>
 
 ## Introduction - what is OpenFIRE-firmware *(The Open Four Infra-Red Emitter Light Gun System)*
