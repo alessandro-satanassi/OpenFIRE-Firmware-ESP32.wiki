@@ -26,7 +26,15 @@ The IR emitters can be arranged in either two ways:
 
 if you're playing on a small PC monitor, you can use 2 Wii sensor bars; one on top of your screen and one below. However, if you're playing on a TV, you should consider building or buying a set of high power black IR LEDs and arranging them like (larger) sensor bars at the top and bottom of the display.
 
-The **OpenFIRE Desktop App** has an alignment assistant that can be used to help align your emitters to the display (by selecting ***Help->Open IR Emitter Alignment Assistant***) - alternatively, you can refer to this online alignment guide [here @ diylightgun.com](https://diylightgun.com/align/)
+The **OpenFIRE Desktop App** has an alignment assistant that can be used to help align your emitters to the display (by selecting ***Help->Open IR Emitter Alignment Assistant***).
+
+<table>
+  <tr>
+    <td valign="middle" width="33%"><img src="assets/lightgun/docs/img/IR_Emitter_app_001.png"></td>
+    <td valign="middle" width="33%"><img src="assets/lightgun/docs/img/IR_Emitter_app_002.png"></td>
+    <td valign="middle" width="33%"><img src="assets/lightgun/docs/img/IR_Emitter_monitor.jpeg"></td>
+  </tr>
+</table>
 
 ## Board Configuration
 The gun is configured through the companion [OpenFIRE Desktop Application](https://github.com/TeamOpenFIRE/OpenFIRE-App), which can be launched even without a microcontroller plugged in and will automatically search for compatible flashed devices. You can easily download the latest version of the App from the **[OpenFIRE ESP32 Tools](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-Tools/?lang=en)** portal.

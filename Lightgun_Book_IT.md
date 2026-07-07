@@ -31,7 +31,15 @@ Gli emettitori IR possono essere disposti in due modi:
 
 Se giochi su un piccolo monitor per PC, puoi usare 2 barre sensore Wii; una sopra lo schermo e una sotto. Tuttavia, se giochi su una TV, dovresti prendere in considerazione la costruzione o l'acquisto di un set di LED IR neri ad alta potenza e disporli come barre sensore (più grandi) nella parte superiore e inferiore del display.
 
-L'App Desktop OpenFIRE dispone di un assistente di allineamento che può aiutarti ad allineare gli emettitori al display (selezionando *Help -> Open IR Emitter Alignment Assistant*) - in alternativa, puoi fare riferimento a questa guida all'allineamento online [qui su diylightgun.com](https://diylightgun.com/align/).
+L'App Desktop OpenFIRE dispone di un assistente di allineamento che può aiutarti ad allineare gli emettitori al display (selezionando *Help -> Open IR Emitter Alignment Assistant*).
+
+<table>
+  <tr>
+    <td valign="middle" width="33%"><img src="assets/lightgun/docs/img/IR_Emitter_app_001.png"></td>
+    <td valign="middle" width="33%"><img src="assets/lightgun/docs/img/IR_Emitter_app_002.png"></td>
+    <td valign="middle" width="33%"><img src="assets/lightgun/docs/img/IR_Emitter_monitor.jpeg"></td>
+  </tr>
+</table>
 
 <a id="configurazione-della-scheda-italiano"></a>
 
