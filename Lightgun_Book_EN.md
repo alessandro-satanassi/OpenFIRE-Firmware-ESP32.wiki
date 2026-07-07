@@ -30,9 +30,21 @@ The **OpenFIRE Desktop App** has an alignment assistant that can be used to help
 
 <table>
   <tr>
-    <td valign="middle" width="33%"><img src="assets/lightgun/docs/img/IR_Emitter_app_001.png"></td>
-    <td valign="middle" width="33%"><img src="assets/lightgun/docs/img/IR_Emitter_app_002.png"></td>
-    <td valign="middle" width="33%"><img src="assets/lightgun/docs/img/IR_Emitter_monitor.jpeg"></td>
+    <td valign="middle" width="33%">
+      <a href="assets/lightgun/docs/img/IR_Emitter_app_001.png">
+        <img src="assets/lightgun/docs/img/IR_Emitter_app_001.png">
+      </a>
+    </td>
+    <td valign="middle" width="33%">
+      <a href="assets/lightgun/docs/img/IR_Emitter_app_002.png">
+        <img src="assets/lightgun/docs/img/IR_Emitter_app_002.png">
+      </a>
+    </td>
+    <td valign="middle" width="33%">
+      <a href="assets/lightgun/docs/img/IR_Emitter_monitor.jpeg">
+        <img src="assets/lightgun/docs/img/IR_Emitter_monitor.jpeg">
+      </a>
+    </td>
   </tr>
 </table>
 
