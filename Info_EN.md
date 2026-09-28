@@ -64,6 +64,7 @@ A special thanks to the original authors and the OpenFIRE community, without who
 A massive thank you to those who personally supported the development and testing of this specific ESP32 port:
 * **Reverse Cosmos**: For his invaluable help and time spent testing the OpenFIRE ESP32 firmware.
 * **VINNY!**: For designing the mechanical parts and providing the .stl files for the wireless pedal.
+* **Alextrical**: For designing the PCBs on which to mount the PixArt PAJ7025R2 and PixArt PAJ7025R3 cameras.
 
 <a id="license-english"></a>
 ## ⚖️ License, Commercial Use, and Forks
