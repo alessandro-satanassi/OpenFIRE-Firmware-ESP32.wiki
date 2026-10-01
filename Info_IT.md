@@ -1,15 +1,15 @@
 # Info, Community e Supporto
 ---
 
-- [💬 Community e Supporto](#community-support-italiano)
-- [🤝 Sponsorizzazione e Supporto](#sponsor-italiano)
-- [🙏 Crediti e Ringraziamenti](#credits-italiano)
-- [⚖️ Licenza, Uso Commerciale e Fork](#license-italiano)
+- [Community e Supporto](#community-support-italiano)
+- [Sponsorizzazione e Supporto](#sponsor-italiano)
+- [Crediti e Ringraziamenti](#credits-italiano)
+- [Licenza, Uso Commerciale e Fork](#license-italiano)
 
 ---
 
 <a id="community-support-italiano"></a>
-## 💬 Community e Supporto
+## Community e Supporto
 
 A seconda del tipo di supporto di cui hai bisogno, puoi unirti a due diverse community su Discord:
 
@@ -21,6 +21,8 @@ A seconda del tipo di supporto di cui hai bisogno, puoi unirti a due diverse com
 
 **Risorse e Siti Web Utili:**
 Oltre ai server Discord, puoi consultare i seguenti siti web:
+* [Portale OpenFIRE ESP32](https://alessandro-satanassi.github.io/OpenFIRE-ESP32/?lang=it)
+* [WebApp OpenFIRE ESP32 (configurazione)](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it)
 * [OpenFIRE Firmware (Sito Ufficiale)](https://openfirelightgun.org/)
 * [OpenFIRE ESP32 Tools (Download OpenFIRE-App e Web Flasher)](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-Tools/?lang=it)
 * [DIY Lightgun](https://diylightgun.com/lightguns/?pt=lightgun)
@@ -29,11 +31,11 @@ Oltre ai server Discord, puoi consultare i seguenti siti web:
 **Repository GitHub Correlati:**
 * [OpenFIRE Firmware ESP32 (Questo repository)](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32)
 * [OpenFIRE Firmware (Originale RP2040)](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware)
-* [OpenFIRE App (GUI PC per la configurazione della lightgun)](https://github.com/TeamOpenFIRE/OpenFIRE-App)
+* [OpenFIRE App (riferimento al progetto originale, non l'App di configurazione ESP32)](https://github.com/TeamOpenFIRE/OpenFIRE-App)
 * [OpenFIRE Board (per sviluppatori che vogliono inserire una nuova board al progetto)](https://github.com/TeamOpenFIRE/OpenFIRE-Boards)
 
 <a id="sponsor-italiano"></a>
-## 🤝 Sponsorizzazione e Supporto
+## Sponsorizzazione e Supporto
 
 Un ringraziamento speciale a **[PCBWay](https://www.pcbway.com)** per aver sponsorizzato lo sviluppo hardware di questo progetto. Il loro servizio professionale di produzione di PCB è stato fondamentale per trasformare i nostri schemi elettrici in schede fisiche affidabili e di alta qualità.
 
@@ -49,7 +51,7 @@ Abbiamo scelto PCBWay per:
 </p>
 
 <a id="credits-italiano"></a>
-## 🙏 Crediti e Ringraziamenti
+## Crediti e Ringraziamenti
 
 ### Team Originale e Contributori di OpenFIRE
 Un ringraziamento speciale agli autori originali e alla community del progetto OpenFIRE, senza i quali questo porting e le espansioni dell'ecosistema (Dongle e Pedale) non sarebbero mai esistiti:
@@ -64,10 +66,10 @@ Un ringraziamento speciale agli autori originali e alla community del progetto O
 Un enorme grazie a chi ha supportato personalmente lo sviluppo e i test di questo specifico porting per ESP32:
 * **Reverse Cosmos**: Per il prezioso aiuto e il tempo dedicato ai test del firmware OpenFIRE ESP32.
 * **VINNY!**: Per aver progettato la parte meccanica e i file .stl del pedale wireless.
-* **Alextrical**: Per aver progettato i PCB su cui montare le cam pixart PAJ7025R2 e pixart PAJ7025R3.
+* **Alextrical**: Per aver progettato i PCB su cui montare le telecamere PixArt PAJ7025R2 e PixArt PAJ7025R3.
 
 <a id="license-italiano"></a>
-## ⚖️ Licenza, Uso Commerciale e Fork
+## Licenza, Uso Commerciale e Fork
 
 Nel pieno rispetto della licenza originale e del volere dei creatori di OpenFIRE, questo porting aderisce alle seguenti linee guida per i fork e l'uso commerciale:
 

@@ -1,32 +1,45 @@
 # OpenFIRE - The Enclosed Instruction Book!
 
-*... from the original [OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware/blob/OpenFIRE-dev/OpenFIREmain/README.md) project repository:*
+*... adapted for ESP32 7.0.0 from the original [OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware/blob/OpenFIRE-dev/OpenFIREmain/README.md) project repository:*
 
 ## Table of Contents:
  - [IR Emitter Setup](#ir-emitter-setup)
  - [Board Configuration](#board-configuration)
+   - [Configuration with the WebApp](#configuration-with-the-webapp)
+   - [Special boot modes](#special-boot-modes)
+   - [Camera, display and startup settings](#camera-display-and-startup-settings)
+ - [First-time Setup](#first-time-setup)
  - [Operations Manual](#operations-manual)
    - [Run Modes](#run-modes)
    - [Default Buttons](#default-buttons)
    - [Default Buttons in Pause Mode](#default-buttons-in-pause-mode-hotkey)
+   - [Controls for Simple Pause Menu](#controls-for-simple-pause-menu)
    - [How to Calibrate](#how-to-calibrate)
    - [IR Camera Sensitivity](#ir-camera-sensitivity)
    - [Profiles](#profiles)
    - [Software Toggles](#software-toggles)
    - [Saving Settings to Flash](#saving-settings-to-flash)
    - [Test Mode](#test-mode)
+ - [Common Problems](#common-problems)
+ - [Known Limitations](#known-limitations)
  - [Technical Details & Assorted Errata](#technical-details--assorted-errata)
    - [Serial Handoff (Mame Hooker) Mode](#serial-handoff-mame-hooker-mode)
    - [Change USB ID for Multiple Guns](#change-usb-id-for-multiple-guns)
 
 ## IR Emitter setup
+
 The IR emitters can be arranged in either two ways:
- - As dual lightbars, or "square" layout *(vertical rectangle with the width shorter than the height)* (Samco, preferred)
- - At four separate points on the display, or "diamond" layout (Xwiigun and other legacy lightgun systems)
 
-if you're playing on a small PC monitor, you can use 2 Wii sensor bars; one on top of your screen and one below. However, if you're playing on a TV, you should consider building or buying a set of high power black IR LEDs and arranging them like (larger) sensor bars at the top and bottom of the display.
+ - **Square / rectangular layout:** two LEDs at the top and two at the bottom of the display, aligned in two columns. The recommended arrangement uses two pairs centered on the top and bottom edges to form a vertical rectangle (width smaller than height), as illustrated by the alignment assistant. A wider rectangle with the four LEDs at the screen corners is also supported. Avoid a perfect square.
+ - **Diamond layout:** one LED at the center of each of the four sides of the display (top, bottom, left and right), not at the corners.
 
-The **OpenFIRE Desktop App** has an alignment assistant that can be used to help align your emitters to the display (by selecting ***Help->Open IR Emitter Alignment Assistant***).
+**Moving Square emitters to the screen corners:** keep **Square** selected in the calibration profile and perform a **new calibration**, then save. You do not need to choose a separate vertical/horizontal variant: the firmware derives that distinction from the calibration data. This automatic handling applies within Square; it does not replace the choice between Square and Diamond.
+
+Use **940 nm IR emitters for DFRobot/Wii** and **850 nm for PAJ7025R2/R3**. Match the emitters to your camera; more sensitivity cannot compensate for an unsuitable wavelength or placement.
+
+With a DFRobot/Wii camera and a small PC monitor, you can use 2 Wii sensor bars; one on top of your screen and one below. However, if you're playing on a TV, you should consider building or buying a set of high power black IR LEDs and arranging them like (larger) sensor bars at the top and bottom of the display.
+
+The **OpenFIRE ESP32 WebApp** has an alignment assistant that can be used to help align your emitters to the display (by selecting ***Help->Open IR Emitter Alignment Assistant***, or the **Emitter Alignment** button in the menu bar).
 
 <table>
   <tr>
@@ -49,28 +62,76 @@ The **OpenFIRE Desktop App** has an alignment assistant that can be used to help
 </table>
 
 ## Board Configuration
-The gun is configured through the companion [OpenFIRE Desktop Application](https://github.com/TeamOpenFIRE/OpenFIRE-App), which can be launched even without a microcontroller plugged in and will automatically search for compatible flashed devices. You can easily download the latest version of the App from the **[OpenFIRE ESP32 Tools](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-Tools/?lang=en)** portal.
 
-When the board's COM port is selected in the app, the gun will go into a *Docked* state - this is what allows for real-time configuration of pin mappings, settings, changing between and renaming calibration profiles, and testing button inputs and force feedback devices. The camera will be disabled while in this mode, unless the gun is set to IR test mode.
+The official configuration tool for OpenFIRE ESP32 7.0.0 is the **OpenFIRE ESP32 WebApp**. It configures pins, buttons, camera, calibration profiles and force feedback, and provides input and IR tests. If your browser does not support Web Serial (for example Firefox, Safari or phone browsers), use the [offline WebApp](#configuration-with-the-webapp) stored in the gun: it does not need Web Serial and works with current browsers, including on a phone. If you prefer a program to install, or your browser is too old to open either WebApp, a compatible desktop App, derived from the App of the original OpenFIRE project, can be downloaded from the [Tools page](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-Tools/?lang=en), also reachable from the [project hub](https://alessandro-satanassi.github.io/OpenFIRE-ESP32/?lang=en); it does not depend on the browser, but it does need an operating system supported by the App. Use the **OpenFIRE App CUSTOM for ESP32 7.x firmware** section: the other App builds on that page, including those of the original project, use the previous configuration protocol and are not compatible.
+
+Connecting the App puts the gun into *Docked* configuration mode. Save your changes and wait for confirmation before disconnecting or switching off. If an operation fails, follow the displayed recovery instructions and verify the settings after reconnecting; do not assume an unconfirmed save succeeded.
+
+<a id="configuration-with-the-webapp"></a>
+
+### Configuration with the WebApp
+
+**Online, from a computer:**
+
+1. Start the lightgun normally, without holding a boot combination. Connect its USB OTG port with a data cable, or connect the paired wireless dongle.
+2. Open the [WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/) in a browser supporting Web Serial, such as Chrome or Edge on a computer.
+3. Connect and authorize the lightgun's serial port (or the paired dongle's port). The launcher identifies the firmware and opens the corresponding published WebApp.
+4. Configure, calibrate and test the gun. Save before disconnecting. Close other configuration pages and serial applications that might be using the same device.
+
+**Offline, using the WebApp stored in the lightgun:**
+
+Start with **B held for about 2 seconds**, as explained below. Internet access and a downloaded configuration App are not required.
+
+- **Wi-Fi, including phones:** join **OpenFIRE_Config**. If a welcome page appears, accept using this network even without Internet (on some Android phones: the menu option to use the network as it is). Then open your **normal browser**, not the welcome window, and enter **http://openfire.local/** or **http://192.168.4.1/**. If the name does not resolve, use the IP address. The welcome page is deliberately simple because some phones use a limited captive-portal browser.
+- **USB OTG network:** on a computer whose operating system supports USB NCM, connect the lightgun directly and open **http://192.168.7.1/**. **http://openfire** or **http://openfire.local/** may also work, depending on name resolution. Wi-Fi is not required for this path.
+- **Wireless gun:** when running on battery, keep the dongle connected and paired; it carries the game inputs while the phone/computer accesses the gun's Wi-Fi network. The dongle's serial port remains available.
+- **USB limitation:** in this special mode, the lightgun's USB network replaces its serial port. HID pointing still works, but the gun's USB serial connection, online Web Serial configuration and serial tools such as MAMEHOOKER are unavailable until a normal restart.
+
+Use one configuration page at a time. Once finished, save, disconnect the App and **restart without holding any buttons** to return to normal operation.
+
+<a id="special-boot-modes"></a>
+
+### Special boot modes
+
+Press the lightgun buttons **before powering on or resetting**, and keep them held for about **2 seconds**, until the requested mode starts. These shortcuts require a lightgun already running the 7.0.0 firmware and correctly mapped, working buttons.
+
+| Buttons held at startup | Result |
+| --- | --- |
+| None | Normal operation. |
+| **Trigger + A** | Firmware update mode; the OLED, if fitted, shows **Ready for firmware update**. Connect the lightgun's own USB OTG port and use the [Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/). |
+| **B** | Starts the integrated offline WebApp over Wi-Fi and, with a USB cable, USB NCM. On the OLED, the top bar is inverted and shows a gear icon. |
+
+Firmware update takes priority if both combinations are held. **A/B are the lightgun's mapped buttons, not the board's physical BOOT button.** On a blank board, an older firmware or when the shortcuts cannot work, use the board's physical BOOT/RESET procedure instead. A software reboot into flashing mode may create a different serial port: select the new port and retry if necessary. On a lightgun running 7.0.0 normally, the Web Flasher can also switch it to flashing mode by itself: the first attempt restarts the gun and its port changes, so start the installation again and select the new port. The firmware cannot be flashed through the wireless dongle or the Wi-Fi configuration page.
+
+For installation, select the image matching the **board and flash/PSRAM variant**, not the camera. A normal update and a clean installation use the same image; a clean installation erases all settings and calibration. When moving from 6.2.1 to 7.0.0, a clean installation is recommended: note your existing settings first, then configure and calibrate again.
+
+### Camera, display and startup settings
+
+- **Camera:** in **Gun Settings → CAMERA Model**, choose **DFRobot SEN0158 / Wii**, **PAJ7025R2** or **PAJ7025R3** to match the installed hardware (enable **Unlock CAMERA Modification** if the controls are locked). Also set the communication pins in **Board Layout**: SDA/SCL for I2C, or RX (MISO), TX (MOSI), SCK and CSn for SPI. These are signal connections, in addition to power and ground. Save to apply the selection; recalibrate after changing the camera, lens or emitter placement. R3's wider lens helps at shorter distances, but is not a guarantee of better accuracy or greater range. After a clean installation the selected camera is **DFRobot SEN0158 / Wii**: with a PAJ7025R2 or R3, select it and set its SPI pins before calibrating, otherwise the WebApp may report **Device Error: Camera not available!**
+- **OLED display:** the display is disabled by default. Enable **Enable OLED Display (SSD1306 128x64)** in **Gun Settings → I2C Peripherals** and, in **Board Layout**, assign **Peripherals SDA** and **Peripherals SCL** to the pins the display is wired to; then save and restart. If the display stays blank, try **Use Alternative Device Address**.
+- **Startup mode:** choose **Absolute Mouse** (default), **Gamepad (right stick)** or **Gamepad (left stick)** in **Gun Settings → Input / Output**, then save. This selects the output used at the next normal startup; serial game commands can still change it during play.
+- **Wireless pedal** (**Gun Settings → Input / Output**): enable this option only if you use that accessory, with both wired pedal inputs unmapped. Otherwise disable it to avoid an unnecessary pedal search at startup. A mapped wired pedal takes precedence. The wireless pedal works only when the gun is connected through the dongle; with the gun connected to the computer by USB cable, use a wired pedal.
 
 ## First-time Setup
-When flashing a new board with OpenFIRE, or after clearing the flash, the first time it's plugged in will prompt for the user to pull the trigger button to start initial calibration - this can be accomplished from the App using any of the *Calibrate Profile* buttons, or pressing the trigger for standalone calibration (see the [How to Calibrate](#how-to-calibrate) section for more information). If your build is using custom pins, or you would like to change any settings at this point, the gun can be docked to the OpenFIRE App and configured prior to starting initial calibration - at least *Trigger* and *Button A* should be mapped and confirmed working in the *Gun Tests* tab.
+When flashing a new board with OpenFIRE, or after clearing the flash, the first time it's plugged in will prompt for the user to pull the trigger button to start initial calibration - this can be accomplished from the WebApp using any of the *Calibrate Profile* buttons in the *Calibration Profiles* tab, or pressing the trigger for standalone calibration (see the [How to Calibrate](#how-to-calibrate) section for more information). If your build is using custom pins, or you would like to change any settings at this point, the gun can be connected to the WebApp and configured prior to starting initial calibration - at least *Trigger* and *Button A* should be mapped and confirmed working in the *Gun Tests* tab. Until this first calibration is done, the gun waits and does not move the pointer: the board's RGB LED, if present, blinks orange. If the camera is not available (for example because the wrong model is selected), pulling the trigger does not start calibration: connect the WebApp and correct the camera settings first.
 
 ## Operations Manual
-The light gun operates as an absolute positioning mouse (like a stylus!) until the button/combination is pressed to enter pause mode. Alternatively, the gun can be signaled to output using its corresponding HID Gamepad device using a Serial Feedback Distributor program such as MAMEHOOKER - see the [Serial Handoff](#serial-handoff-mame-hooker-mode) section for more info.
+By default, the light gun operates as an absolute positioning mouse (like a stylus!) until the button/combination is pressed to enter pause mode. A different output can be selected with the saved **Startup mode** setting. Alternatively, the gun can be signaled to output using its corresponding HID Gamepad device using a Serial Feedback Distributor program such as MAMEHOOKER - see the [Serial Handoff](#serial-handoff-mame-hooker-mode) section for more info.
+
+**How the computer sees the gun:** the lightgun, or its dongle, is recognised as standard USB devices (an absolute-positioning mouse, a keyboard and a gamepad), so no drivers are needed and games and emulators can use it like any mouse or controller. To make the solenoid, rumble, LEDs and OLED counters follow what happens in the game, you also need a force feedback program such as MAMEHOOKER (see [Serial Handoff](#serial-handoff-mame-hooker-mode)); without it, force feedback reacts only to the trigger.
 
 Any serial terminal (Arduino IDE's Serial Monitor, *PuTTY,* *screen,* etc.) can be used to see information while the gun is paused and during standalone calibration.
 
 Note that the buttons in pause mode (and to enter pause mode) activate when the last button of the combination releases. This is used to detect and differentiate button combinations vs a single button press.
 
-* Note: At its peak, the mouse position updates at 209Hz, or roughly every ~4.8ms, so it is extremely responsive.
+* Note: At its peak, the mouse position updates at 209Hz (both over USB and wireless), or roughly every ~4.8ms, so it is extremely responsive.
 
 ### Run modes
 The gun has the following modes of operation:
 1. Normal - The mouse position updates from each frame from the IR positioning camera (no averaging)
 2. Averaging - The position is calculated from a 2 frame moving average (current + previous position)
 3. Averaging2 - The position is calculated from a weighted average of the current frame and 2 previous frames
-4. Processing - Test mode for use with the Desktop App (this mode is prevented from being assigned to a profile)
+4. Processing - Test mode for use with the WebApp (this mode is prevented from being assigned to a profile)
 
 The averaging modes are subtle but do reduce the motion jitter a bit without adding much if any noticeable lag.
 
@@ -89,12 +150,16 @@ The averaging modes are subtle but do reduce the motion jitter a bit without add
 - Alt Pedal: Mouse button 5/Side Button 2/Forward
 - C + Start: Esc key
 
+**Low Buttons Mode** (**Gun Settings → Input / Output**) is meant for guns with few buttons: when it is enabled, A and B pressed while pointing off-screen act as Start and Select.
+
 Pause mode can be entered by either pressing C + Select by default, pressing the *Home Button* if used in current pin layout, or *holding the trigger plus the A Button with **no IR points in sight*** if hold-to-pause is enabled - pointing the gun towards the ground is recommended here.
+
+**Which pause mode is active?** By default the gun uses the **Hotkey** pause mode: once paused, each button or combination listed below performs its function directly. To use the **Simple Pause Menu** instead (a list of options scrolled with the buttons, easiest to use with an OLED display), enable **Simple Pause Menu** in **Gun Settings → UI and UX**. Entering pause by holding Trigger + A requires **Hold to Pause Enabled** in the same group, where the hold time is also set. Save after changing these options.
 
 #### Default Buttons in Pause mode (Hotkey)
 - A, B, Start, Select: select a profile
-- Start + Down: Normal gun mode (averaging disabled)
-- Start + Up: Normal gun with averaging, switch between the 2 averaging modes (use serial monitor to see the setting)
+- Start + A: Normal gun mode (averaging disabled)
+- Start + B: Normal gun with averaging, switch between the 2 averaging modes (use serial monitor to see the setting)
 - B + Down: Decrease IR camera sensitivity (use a serial monitor to see the setting)
 - B + Up: Increase IR camera sensitivity (use a serial monitor to see the setting)
 - C/Reload: Exit pause mode
@@ -104,8 +169,8 @@ Pause mode can be entered by either pressing C + Select by default, pressing the
 - Start + Select: save settings to non-volatile flash storage space
 
 #### Controls for Simple Pause Menu
-- A: Navigate Cursor Up
-- B: Navigate Cursor Down
+- A or Up: Navigate Cursor Up
+- B or Down: Navigate Cursor Down
 - Trigger: Select option
 - C: Exit pause mode
   - Holding A or B for half the duration of the hold-to-pause time (so ~2s by default) will also exit the simple pause menu.
@@ -119,8 +184,8 @@ Available options in simple pause menu are as follows, from first option to last
 * Send escape key signal to the PC
 
 ### How to calibrate
-##### These instructions apply to the standalone on-board calibration process; the Calibration screens in the OpenFIRE App has a similar procedure with more info to guide the user through the process.
-1. Select the profile to calibrate - either through pressing A/B/Start/Select in the Hotkey Pause Mode, or selecting in the Simple Pause Menu - and pull the trigger to begin calibration. Alternatively, calibration can be initialized from the OpenFIRE App. 
+##### These instructions apply to the standalone on-board calibration process; the Calibration screens in the OpenFIRE WebApp have a similar procedure with more info to guide the user through the process.
+1. Select the profile to calibrate - either through pressing A/B/Start/Select in the Hotkey Pause Mode, or selecting in the Simple Pause Menu - and pull the trigger to begin calibration. Alternatively, calibration can be started from the WebApp (*Calibration Profiles* tab, *Calibrate Profile* buttons). 
 2. Shoot the pointer at center of the screen and press the trigger while keeping a steady aim.
 3. The mouse should move to the four edges of the screen; first topmost, bottommost, leftmost, rightmost. Shoot the edge of the screen where the cursor is at.
 4. When the cursor returns to the center, shoot the cursor to finish calibration.
@@ -128,14 +193,14 @@ Available options in simple pause menu are as follows, from first option to last
    - If the calibration is good, pull the trigger to confirm.
    - If you want to start calibration over, press the A or B button in cali verification to restart from the center point in Step 2.
    - Calibration can be canceled outright by pressing C/Reload at any time, or the A/B buttons any time before cali verification.
-Remember to save your calibration and current profile afterwards, either by sending the save signal from the app, pressing Start+Select in Hotkey Pause Mode, or selecting the third "Save Settings" option in the Simple Pause Menu.
+Remember to save your calibration and current profile afterwards, either by saving from the WebApp, pressing Start+Select in Hotkey Pause Mode, or selecting the third "Save Settings" option in the Simple Pause Menu.
 
 ### IR Camera Sensitivity
 The IR camera sensitivity can be adjusted. It is recommended to adjust the sensitivity as high as possible. If the IR sensitivity is too low then the pointer precision can suffer. However, too high of a sensitivity can cause the camera to pick up unwanted reflections that will cause the pointer to jump around. It is impossible to know which setting will work best since it is dependent on the specific setup. It depends on how bright the IR emitters are, the distance, camera lens, and if shiny surfaces may cause reflections.
 
 A sign that the IR sensitivity is too low is if the pointer moves in noticeable coarse steps, as if it has a low resolution to it. If you have the sensitivity level set to max and you notice this, the IR emitters may not be bright enough.
 
-A sign that the IR sensitivity is too high is if the pointer jumps around erratically. If this happens only while aiming at certain areas of the screen, this is a good indication that a reflection is being detected by the camera. If the sensitivity is at max, step it down to high or minimum. Obviously, the best solution is to eliminate the reflective surface. The Desktop App's Test Mode can help diagnose this problem, since it will visually display the 4 IR points.
+A sign that the IR sensitivity is too high is if the pointer jumps around erratically. If this happens only while aiming at certain areas of the screen, this is a good indication that a reflection is being detected by the camera. If the sensitivity is at max, step it down to high or minimum. Obviously, the best solution is to eliminate the reflective surface. The WebApp's IR test (see [Test Mode](#test-mode)) can help diagnose this problem: it displays the IR points seen by the camera, including how large and bright each one is.
 
 ### Profiles
 The main OpenFIRE builds are configured with 4 calibration profiles available. Each profile has its own calibration data, run mode, and IR camera sensitivity settings. Each profile can be selected from pause mode by pressing the associated button (A/B/Start/Select), or selecting them via the profiles submenu in simple pause menu.
@@ -148,24 +213,69 @@ While in pause mode, the toggles are as follows (color indicating what the board
 - Right D-Pad: **Solenoid Toggle** (Yellow) - Enables/disables the solenoid force feedback. When enabled, the solenoid will engage for a short period.
 These can also be done from the respective setting in the Simple Pause Menu.
 
-The current state of these settings (except Offscreen Button Mode) are saved when committed to, and pulled from flash storage space at boot.
+The current state of these settings is saved when committed to, and pulled from flash storage space at boot.
 
 #### Saving Settings to Flash
-The calibration data, profile settings, and extended gun options like custom pins mapping and rumble intensity, can be saved in non-volatile memory by pressing Start + Select from the gun itself, or whenever new settings are committed from the Desktop App. The currently selected calibration profile is saved as the default for when the light gun is plugged in - gun settings (pins mapping, force feedback, etc.) applies to *all profiles.*
+The calibration data, profile settings, and extended gun options like custom pins mapping and rumble intensity, can be saved in non-volatile memory by pressing Start + Select while the gun is in Hotkey Pause Mode (or using Save Settings in the Simple Pause Menu), or by saving and receiving confirmation in the WebApp. The currently selected calibration profile is saved as the default for when the light gun is plugged in - gun settings (pins mapping, force feedback, etc.) applies to *all profiles.*
 
 #### Test Mode
-Test Mode lets you visually see the IR points as seen by the camera in the Desktop App's IR Test Mode screen. This is very useful for aligning the camera when building your light gun, and for testing that the camera tracks all 4 points properly, as well as observing possible reflections. The validity of the test points shape (square in default IR layout, diamond in alt IR layout) depends on the current profile used and its IR layout setting.
+Test Mode shows the IR points as seen by the camera. Open it from the WebApp's *Gun Tests* tab with **Open IR Camera Tester...**. It is very useful for aligning the camera when building your light gun, for testing that the camera tracks all 4 points properly, and for spotting possible reflections. The validity of the test points shape (rectangle in Square layout, diamond in Diamond layout) depends on the current profile used and its IR layout setting. Save any change to the IR layout or camera sensitivity before opening the test: the test uses the settings stored in the gun.
+
+With firmware 7.0.0, each emitter circle also shows what the camera measures:
+- **Size:** follows the size of the light spot seen by the camera. Moving away from the screen usually makes it only slightly smaller, because the spot size depends mostly on the LED brightness and on the camera optics.
+- **Fill:** brightest at the centre (peak brightness of the spot) and fading towards the edge (average brightness). A full circle means a bright, well detected LED; an almost empty circle means a weak LED close to the detection limit.
+- **Dashed circle with a red X:** that emitter is not seen by the camera; its position is only estimated.
+
+The gray circle shows where the gun is aiming and the red circle marks the centre of the four emitters. With the DFRobot/Wii camera, which does not measure brightness, only the circle size changes. With older firmware the classic circles are shown.
+
+<p align="center">
+  <img src="assets/lightgun/docs/img/webapp_ir_test.png" alt="IR camera test in the WebApp: three emitters seen, with circles of different size and brightness, and one emitter not seen, marked with a red X" width="70%">
+</p>
+
+## Common Problems
+
+- **After the installation the gun does nothing and the pointer does not move:** a new or clean-installed gun waits for its first calibration (the board's RGB LED, if present, blinks orange). Pull the trigger to calibrate, or calibrate from the WebApp; see [First-time Setup](#first-time-setup).
+- **The WebApp does not find the gun's port:** use a USB **data** cable (some cables only charge) and a computer browser with Web Serial, such as Chrome or Edge. Browsers without Web Serial (for example Firefox, Safari or phone browsers) can use the [offline WebApp](#configuration-with-the-webapp) stored in the gun; for a browser too old for both, see the desktop App in [Board Configuration](#board-configuration). On boards with two USB connectors, use the one connected to the ESP32-S3's own USB (OTG): on the DevKitC-1, seen from above with the connectors pointing forward, it is the one on the right, in front of the built-in NeoPixel LED (the board picture in the WebApp's **Board Layout** tab labels it **USB OTG**). Close other WebApp pages, serial monitors and MAMEHOOKER, which can keep the port busy. If the gun was started holding **B**, its serial port is replaced by the offline WebApp network: restart without holding any buttons.
+- **WebApp message "Device Error: Camera not available!":** after a clean installation the camera model is **DFRobot SEN0158 / Wii**. With a PAJ7025R2 or R3, select it in **Gun Settings → CAMERA Model**, set its SPI pins in **Board Layout**, then save and restart. Otherwise check the camera power and that its wires are not swapped or assigned to other functions.
+- **No IR points in the test, or some are missing:** check that the emitters are on and suit the camera (940 nm for DFRobot/Wii, 850 nm for PAJ7025R2/R3), that the camera can see the whole emitter layout, and that the camera sensitivity is not too low. Save the sensitivity before opening the test.
+- **The pointer jumps or shakes:** usually a reflection or another light source (window, lamp, shiny surface) seen as an extra IR point. Look for it in the [IR test](#test-mode), remove or cover it, or lower the [camera sensitivity](#ir-camera-sensitivity). Recalibrate after moving the emitters.
+- **The gun does not pair with the dongle:** plug in the dongle first and wait about 15 seconds, then switch on the gun while it is not connected to the computer by USB (with USB it works wired). After unplugging or restarting the dongle, restart the gun as well. Use one dongle for each gun, and lightgun and dongle firmware from the same release ([dongle guide](Dongle_EN)).
+- **The wireless pedal is not found:** it works only with a gun connected through the dongle. Enable **Wireless pedal**, leave both wired pedal inputs unmapped and save; switch on the pedal before the gun. After restarting the pedal, restart the gun as well.
+- **The OLED display stays blank:** the display is disabled by default; enable it as explained in [Camera, display and startup settings](#camera-display-and-startup-settings).
+- **The temperature reading is far too high** (for example about 90 °C at room temperature): give the TMP36 its own ground wire to the board, not shared with the camera ([wiring tip](Lightgun_EN#optional-modules)).
+
+- **The wireless connection drops or has a short range:** keep a small clear area around the antenna of the gun's board, with no wires over or right next to it and no metal parts covering it ([antenna tip](Lightgun_EN#mandatory-components-essentials)); the same applies to a home-made dongle or pedal. Also use solenoid power wires of at least 24 AWG, as thin wires can cause disconnections.
+
+Some behaviours are limitations of the system rather than faults: see [Known Limitations](#known-limitations).
+
+## Known Limitations
+
+- The refined tracking applies to the Square layout; the Diamond layout uses the original OpenFIRE tracking.
+- Wireless play requires an ESP32-S3 board; on RP2040 boards the firmware works by USB cable only.
+- Up to four guns can be used together; each needs its own dongle, and the wireless pedal works only with a gun connected through the dongle.
+- The firmware is installed through each device's own USB port, not through the dongle or the Wi-Fi configuration page.
+- In the offline WebApp mode over USB, the gun's USB serial port, and therefore MAMEHOOKER, is unavailable until a normal restart.
+- Configuration Apps for firmware older than 7.0.0, including those of the original OpenFIRE project, are not compatible; use the WebApp or the compatible desktop App (see [Board Configuration](#board-configuration)).
+- The DFRobot/Wii camera does not report the brightness of the IR points, so the IR test shows only their size.
 
 ## Technical Details & Assorted Errata
 
 ### Serial Handoff (Mame Hooker) Mode
+
+Use normal startup for the gun’s USB serial port; it is replaced by USB networking in the special offline WebApp mode. Disconnect the configuration App before using the same port for MAMEHOOKER.
 The gun will automatically hand off control to an instance of Mame Hooker that's connected once a start code has been detected! If available, the onboard LED and any *non-static* external NeoPixels will change to a mid-intensity white to signal serial handoff mode (unless any LED events trigger it to change, which will follow those thereafter).
 
 If you aren't already familiar with Mame Hooker, **you'll need compatible inis for each game you play** and **the gun's COM port should be set to match the player number** (COM1 for P1, COM2 for P2, etc.)! COM port assignment can be done in Windows via the Device Manager, or Linux via settings in the Wine registry of the prefix your game/Mame Hooker is started in. [Consult the wiki page on MAMEHOOKER for more information!](MAMEHOOKER_Documentation_EN) For Linux users wanting to use their gun with native emulators' force feedback (currently MAME, Flycast, or their RetroArch ports), consider trying [QMamehook](https://github.com/SeongGino/QMamehook).
 
 ### Change USB ID for Multiple Guns
-If you intend to use multiple OpenFIRE guns, you'll want to change what the board reports itself as.
+To play with two (or more) OpenFIRE guns on the same computer, each gun must report a different identity. If several devices share the same name and/or Product/Vendor ID (the **USB Implementer's Forum (USB-IF) identifiers**), applications that read individual mouse devices, such as RetroArch and TeknoParrot, cannot tell them apart.
 
-These are known as the **USB Implementer's Forum (USB-IF) identifiers**, and if multiple devices share a common display name and/or Product/Vendor ID, apps like RetroArch and TeknoParrot that read individual mouse devices will get VERY confused.
+1. Connect one gun at a time to the WebApp and open **Gun Settings → TinyUSB Identifier**.
+2. Choose the player number with the **P1**–**P4** buttons: **P1** for the first gun, **P2** for the second, and so on. After a clean installation every gun is **P1**. **Advanced View** lets you enter a custom Product ID and name instead.
+3. Save and restart the gun.
 
-These parameters can be saved to and loaded from flash storage space if a customized Device Product ID (PID) & Device Name are detected, which can be committed from the Desktop App.
+The player number also changes the Start and Select keys (P1: 1 and 5, P2: 2 and 6, P3: 3 and 7, P4: 4 and 8; a custom ID keeps the P1 keys), is shown on the OLED displays and by the pedal LEDs, and is the number to use for the MAMEHOOKER COM port (COM1 for P1, COM2 for P2, etc.).
+
+**Wireless play with several guns:** up to four guns can be used wirelessly, each with **its own dongle** and, if you want, its own wireless pedal; each dongle pairs with one gun only. It does not matter which dongle a gun pairs with: the dongle takes on the identity of the gun (name, player number and USB serial number), so the computer always sees P1 as P1. Pairing and the choice of radio channel are automatic, and the dongles may end up on the same channel or on different ones: there is nothing to set.
+
+If you like, set up one gun at a time: plug in the first dongle, wait about 15 seconds, switch on the first gun and its pedal, then do the same for the next one. Each dongle then chooses its channel taking into account any interference, including that produced by the dongles and guns already in use, and each wireless pedal pairs with the intended gun, because a pedal pairs with the first gun that searches for it. This is a recommendation, not a requirement.

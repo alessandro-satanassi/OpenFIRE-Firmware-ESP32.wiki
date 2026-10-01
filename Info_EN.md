@@ -1,15 +1,15 @@
 # Info, Community & Support
 ---
 
-- [💬 Community and Support](#community-support-english)
-- [🤝 Sponsorship & Support](#sponsor-english)
-- [🙏 Credits & Acknowledgments](#credits-english)
-- [⚖️ License, Commercial Use, and Forks](#license-english)
+- [Community and Support](#community-support-english)
+- [Sponsorship & Support](#sponsor-english)
+- [Credits & Acknowledgments](#credits-english)
+- [License, Commercial Use, and Forks](#license-english)
 
 ---
 
 <a id="community-support-english"></a>
-## 💬 Community and Support
+## Community and Support
 
 Depending on the type of support you need, you can join two different Discord communities:
 
@@ -21,6 +21,8 @@ Depending on the type of support you need, you can join two different Discord co
 
 **Useful Resources and Websites:**
 In addition to the Discord servers, you can check out the following websites:
+* [OpenFIRE ESP32 Hub](https://alessandro-satanassi.github.io/OpenFIRE-ESP32/?lang=en)
+* [OpenFIRE ESP32 WebApp (configuration)](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=en)
 * [OpenFIRE Firmware (Official Site)](https://openfirelightgun.org/)
 * [OpenFIRE ESP32 Tools (Download OpenFIRE-App and Web Flasher)](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-Tools/?lang=en)
 * [DIY Lightgun](https://diylightgun.com/lightguns/?pt=lightgun)
@@ -29,11 +31,11 @@ In addition to the Discord servers, you can check out the following websites:
 **Related GitHub Repositories:**
 * [OpenFIRE Firmware ESP32 (This repository)](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32)
 * [OpenFIRE Firmware (Original RP2040)](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware)
-* [OpenFIRE App (PC GUI for lightgun configuration)](https://github.com/TeamOpenFIRE/OpenFIRE-App)
+* [OpenFIRE App (original project reference, not the ESP32 configuration App)](https://github.com/TeamOpenFIRE/OpenFIRE-App)
 * [OpenFIRE Boards (For developers wanting to add a new board to the project)](https://github.com/TeamOpenFIRE/OpenFIRE-Boards)
 
 <a id="sponsor-english"></a>
-## 🤝 Sponsorship & Support
+## Sponsorship & Support
 
 A special thanks to **[PCBWay](https://www.pcbway.com)** for sponsoring the hardware development of this project. Their professional PCB manufacturing service has been fundamental in transforming our schematics into reliable, high-quality physical boards.
 
@@ -49,7 +51,7 @@ We chose PCBWay for their:
 </p>
 
 <a id="credits-english"></a>
-## 🙏 Credits & Acknowledgments
+## Credits & Acknowledgments
 
 ### Original OpenFIRE Core Team & Contributors
 A special thanks to the original authors and the OpenFIRE community, without whom this port and the ecosystem expansions (Dongle and Pedal) would never have existed:
@@ -67,7 +69,7 @@ A massive thank you to those who personally supported the development and testin
 * **Alextrical**: For designing the PCBs on which to mount the PixArt PAJ7025R2 and PixArt PAJ7025R3 cameras.
 
 <a id="license-english"></a>
-## ⚖️ License, Commercial Use, and Forks
+## License, Commercial Use, and Forks
 
 In full compliance with the original license and the vision of the OpenFIRE creators, this port adheres to the following guidelines regarding forks and commercial use:
 

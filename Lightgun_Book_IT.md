@@ -1,10 +1,13 @@
 # OpenFIRE - Il Manuale di utilizzo!
 
-*... dal sito del progetto originale [OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware/blob/OpenFIRE-dev/OpenFIREmain/README.md):*
+*... adattato per ESP32 7.0.0 dal progetto originale [OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware/blob/OpenFIRE-dev/OpenFIREmain/README.md):*
 
 ## Indice:
  - [Configurazione Emettitori IR](#configurazione-emettitori-ir-italiano)
  - [Configurazione della Scheda](#configurazione-della-scheda-italiano)
+   - [Configurazione con la WebApp](#configurazione-con-la-webapp)
+   - [Modalità speciali all’avvio](#modalita-speciali-allavvio)
+   - [Telecamera, display e impostazioni di avvio](#telecamera-display-e-impostazioni-di-avvio)
  - [Prima Configurazione](#prima-configurazione-italiano)
  - [Manuale Operativo](#manuale-operativo-italiano)
    - [Modalità di Funzionamento](#modalità-di-funzionamento-italiano)
@@ -17,6 +20,8 @@
    - [Interruttori Software (Toggle)](#interruttori-software-toggle-italiano)
    - [Salvataggio delle Impostazioni nella Flash](#salvataggio-delle-impostazioni-nella-flash-italiano)
    - [Modalità di Test](#modalità-di-test-italiano)
+ - [Problemi Comuni](#problemi-comuni-italiano)
+ - [Limiti noti](#limiti-noti-italiano)
  - [Dettagli Tecnici e Note Varie](#dettagli-tecnici-e-note-varie-italiano)
    - [Modalità Serial Handoff (Mame Hooker)](#modalità-serial-handoff-mame-hooker-italiano)
    - [Modifica dell'ID USB per Pistole Multiple](#modifica-dell-id-usb-per-pistole-multiple-italiano)
@@ -25,13 +30,19 @@
 <a id="configurazione-emettitori-ir-italiano"></a>
 
 ## Configurazione Emettitori IR
+
 Gli emettitori IR possono essere disposti in due modi:
- - Come doppie barre luminose, o layout "rettangolare" *(rettangolo verticale con base più corta dell'altezza)* (Samco, consigliato)
- - In quattro punti separati sul display, o layout a "diamante" (Xwiigun e altri vecchi sistemi lightgun)
 
-Se giochi su un piccolo monitor per PC, puoi usare 2 barre sensore Wii; una sopra lo schermo e una sotto. Tuttavia, se giochi su una TV, dovresti prendere in considerazione la costruzione o l'acquisto di un set di LED IR neri ad alta potenza e disporli come barre sensore (più grandi) nella parte superiore e inferiore del display.
+ - **Layout Square / rettangolare:** due LED in alto e due in basso sullo schermo, allineati su due colonne. La disposizione consigliata usa due coppie centrate sui bordi superiore e inferiore per formare un rettangolo verticale (base minore dell'altezza), come illustrato dall'assistente di allineamento. È supportato anche un rettangolo più largo con i quattro LED agli angoli dello schermo. Evita un quadrato perfetto.
+ - **Layout Diamond / a diamante:** un LED al centro di ciascuno dei quattro lati dello schermo (alto, basso, sinistra e destra), non agli angoli.
 
-L'App Desktop OpenFIRE dispone di un assistente di allineamento che può aiutarti ad allineare gli emettitori al display (selezionando *Help -> Open IR Emitter Alignment Assistant*).
+**Spostando gli emettitori Square agli angoli dello schermo:** mantieni **Square** selezionato nel profilo ed esegui una **nuova calibrazione**, poi salva. Non occorre scegliere una variante verticale/orizzontale separata: il firmware ricava questa distinzione dai dati di calibrazione. Questa gestione automatica vale all'interno di Square; non sostituisce la scelta fra Square e Diamond.
+
+Usa **emettitori IR da 940 nm per DFRobot/Wii** e **da 850 nm per PAJ7025R2/R3**. Abbina gli emettitori alla telecamera: aumentare la sensibilità non compensa una lunghezza d’onda o un posizionamento inadatti.
+
+Con una telecamera DFRobot/Wii e un piccolo monitor per PC, puoi usare 2 barre sensore Wii; una sopra lo schermo e una sotto. Tuttavia, se giochi su una TV, dovresti prendere in considerazione la costruzione o l'acquisto di un set di LED IR neri ad alta potenza e disporli come barre sensore (più grandi) nella parte superiore e inferiore del display.
+
+La WebApp OpenFIRE ESP32 dispone di un assistente di allineamento che può aiutarti ad allineare gli emettitori al display (selezionando *Aiuto → Apri Assistente allineamento emettitori IR*, oppure il pulsante **Allineamento Sensore** nella barra dei menu).
 
 <table>
   <tr>
@@ -56,19 +67,67 @@ L'App Desktop OpenFIRE dispone di un assistente di allineamento che può aiutart
 <a id="configurazione-della-scheda-italiano"></a>
 
 ## Configurazione della Scheda
-La pistola viene configurata tramite l'[Applicazione Desktop OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-App), che può essere avviata anche senza aver prima collegato un microcontrollore e cercherà automaticamente i dispositivi già flashati compatibili. Puoi scaricare in modo facilitato la versione più recente dell'App dal portale **[OpenFIRE ESP32 Tools](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-Tools/?lang=it)**.
 
-Quando la porta COM della scheda viene selezionata nell'app, la pistola entrerà in uno stato *Docked* (Ancorato) - questo è ciò che consente la configurazione in tempo reale della mappatura dei pin, delle impostazioni, la modifica e rinomina dei profili di calibrazione e il test degli input dei pulsanti e dei dispositivi di force feedback. La telecamera sarà disabilitata in questa modalità, a meno che la pistola non sia impostata sulla modalità di test IR.
+Lo strumento ufficiale di configurazione per OpenFIRE ESP32 7.0.0 è la **WebApp OpenFIRE ESP32**. Permette di configurare pin, pulsanti, telecamera, profili di calibrazione e force feedback, e di eseguire i test degli ingressi e dei punti IR. Se il tuo browser non supporta Web Serial (ad esempio Firefox, Safari o i browser dei telefoni), usa la [WebApp offline](#configurazione-con-la-webapp) contenuta nella pistola: non richiede Web Serial e funziona con i browser attuali, anche da telefono. Se preferisci un programma da installare, o il tuo browser è troppo vecchio per aprire entrambe le WebApp, un'App desktop compatibile, derivata dall'App del progetto OpenFIRE originale, si può scaricare dalla [pagina Tools](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-Tools/?lang=it), raggiungibile anche dal [portale del progetto](https://alessandro-satanassi.github.io/OpenFIRE-ESP32/?lang=it); non dipende dal browser, ma richiede comunque un sistema operativo supportato dall'App. Usa la sezione **OpenFIRE App CUSTOM per firmware ESP32 7.x**: le altre build dell'App presenti in quella pagina, comprese quelle del progetto originale, usano il precedente protocollo di configurazione e non sono compatibili.
+
+Collegando l'App, la pistola entra nello stato *Docked* di configurazione. Salva le modifiche e attendi la conferma prima di disconnettere o spegnere. Se un'operazione fallisce, segui le indicazioni di recupero mostrate e verifica le impostazioni dopo la riconnessione: un salvataggio non confermato non va considerato riuscito.
+
+<a id="configurazione-con-la-webapp"></a>
+
+### Configurazione con la WebApp
+
+**Online, da computer:**
+
+1. Avvia la lightgun normalmente, senza tenere premute combinazioni all'accensione. Collega la sua porta USB OTG con un cavo dati, oppure collega il dongle wireless associato.
+2. Apri la [WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/) con un browser che supporta Web Serial, come Chrome o Edge su computer.
+3. Collegati e autorizza la porta seriale della lightgun (oppure quella del dongle associato). Il launcher identifica il firmware e apre la WebApp pubblicata per quella versione.
+4. Configura, calibra e prova la pistola. Salva prima di disconnetterti. Chiudi altre pagine di configurazione e programmi seriali che potrebbero utilizzare lo stesso dispositivo.
+
+**Offline, con la WebApp contenuta nella lightgun:**
+
+Avvia tenendo premuto **B per circa 2 secondi**, come spiegato sotto. Non servono Internet né un'App di configurazione da scaricare.
+
+- **Wi-Fi, anche da cellulare:** collegati a **OpenFIRE_Config**. Se compare la pagina di benvenuto, accetta di utilizzare la rete anche senza Internet (su alcuni Android: la voce del menu per utilizzare la rete così com'è). Poi apri il **browser normale**, non la finestra di benvenuto, e digita **http://openfire.local/** oppure **http://192.168.4.1/**. Se il nome non viene risolto, usa l'indirizzo IP. La pagina di benvenuto è volutamente semplice perché alcuni telefoni usano un browser captive portal limitato.
+- **Rete USB OTG:** su un computer il cui sistema operativo supporta USB NCM, collega direttamente la lightgun e apri **http://192.168.7.1/**. Possono funzionare anche **http://openfire** o **http://openfire.local/**, secondo la risoluzione dei nomi disponibile. Per questo collegamento non serve il Wi-Fi.
+- **Pistola wireless:** se alimentata a batteria, mantieni il dongle collegato e associato: trasporta gli ingressi di gioco mentre il telefono/computer accede alla rete Wi-Fi della pistola. La porta seriale del dongle rimane disponibile.
+- **Limite USB:** in questa modalità speciale la rete USB della lightgun sostituisce la sua porta seriale. Il puntamento HID continua a funzionare, ma il collegamento seriale USB della pistola, la configurazione online Web Serial e gli strumenti seriali come MAMEHOOKER non sono disponibili fino al riavvio normale.
+
+Usa una sola pagina di configurazione alla volta. Al termine salva, disconnetti l'App e **riavvia senza tenere premuti pulsanti** per tornare al funzionamento normale.
+
+<a id="modalita-speciali-allavvio"></a>
+
+### Modalità speciali all'avvio
+
+Premi i pulsanti della lightgun **prima di accendere o riavviare** e mantienili premuti per circa **2 secondi**, finché parte la modalità richiesta. Queste scorciatoie richiedono una lightgun su cui sia già presente il firmware 7.0.0 e pulsanti correttamente mappati e funzionanti.
+
+| Pulsanti tenuti premuti all'avvio | Risultato |
+| --- | --- |
+| Nessuno | Funzionamento normale. |
+| **Grilletto + A** | Modalità aggiornamento firmware; sull'OLED, se presente, compare **Ready for firmware update**. Collega la porta USB OTG della lightgun stessa e usa il [Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/). |
+| **B** | Avvia la WebApp offline integrata tramite Wi-Fi e, con il cavo USB, tramite USB NCM. Sull'OLED la barra superiore ha i colori invertiti e mostra un ingranaggio. |
+
+L'aggiornamento firmware ha la precedenza se vengono tenute premute entrambe le combinazioni. **A/B sono i pulsanti mappati della lightgun, non il pulsante fisico BOOT della scheda.** Su una scheda vuota, con un firmware precedente o quando le scorciatoie non funzionano, usa invece la procedura BOOT/RESET della scheda. Un riavvio software in modalità flashing può creare una porta seriale diversa: seleziona la nuova porta e riprova se necessario. Su una lightgun che esegue normalmente la 7.0.0, il Web Flasher può anche portarla da solo in modalità flashing: il primo tentativo riavvia la pistola e la sua porta cambia, quindi riavvia l'installazione e seleziona la nuova porta. Non si può installare il firmware attraverso il dongle wireless o la pagina di configurazione Wi-Fi.
+
+Per l'installazione scegli l'immagine corrispondente alla **scheda e alla variante flash/PSRAM**, non alla telecamera. Aggiornamento normale e installazione pulita usano la stessa immagine; l'installazione pulita elimina tutte le impostazioni e calibrazioni. Passando dalla 6.2.1 alla 7.0.0 è consigliata un'installazione pulita: annota prima le impostazioni esistenti, poi configura e calibra nuovamente.
+
+### Telecamera, display e impostazioni di avvio
+
+- **Telecamera:** in **Impostazioni Gun → Modello TELECAMERA**, scegli **DFRobot SEN0158 / Wii**, **PAJ7025R2** o **PAJ7025R3** secondo l'hardware installato (abilita **Sblocca modifica TELECAMERA** se i controlli sono bloccati). Imposta anche i pin di comunicazione nel **Layout Scheda**: SDA/SCL per I2C, oppure RX (MISO), TX (MOSI), SCK e CSn per SPI. Sono collegamenti di segnale, oltre ad alimentazione e massa. Salva per applicare la selezione; ricalibra dopo aver cambiato telecamera, lente o posizione degli emettitori. La lente più ampia della R3 aiuta a distanze ridotte, ma non garantisce maggiore precisione o portata. Dopo un'installazione pulita la telecamera selezionata è **DFRobot SEN0158 / Wii**: con una PAJ7025R2 o R3, selezionala e imposta i suoi pin SPI prima di calibrare, altrimenti la WebApp può segnalare **Errore dispositivo: Fotocamera non disponibile!**
+- **Display OLED:** il display è disabilitato in modo predefinito. Attiva **Abilita Display OLED (SSD1306 128x64)** in **Impostazioni Gun → Periferiche I2C** e, nel **Layout Scheda**, assegna **SDA periferiche** e **SCL periferiche** ai pin a cui è collegato il display; poi salva e riavvia. Se il display resta spento, prova **Usa Indirizzo Dispositivo Alternativo**.
+- **Modalità all'avvio:** scegli **Mouse assoluto** (predefinito), **Gamepad (stick destro)** o **Gamepad (stick sinistro)** in **Impostazioni Gun → Input / Output**, poi salva. La scelta vale dal successivo avvio normale; i comandi seriali del gioco possono comunque cambiarla durante l'uso.
+- **Pedale wireless** (**Impostazioni Gun → Input / Output**): abilita questa opzione solo se usi l'accessorio, lasciando non assegnati entrambi gli ingressi dei pedali cablati. Altrimenti disabilitala per evitare una ricerca inutile del pedale all'avvio. Un pedale cablato mappato ha la precedenza. Il pedale wireless funziona solo quando la pistola è collegata tramite il dongle; con la pistola collegata al computer via cavo USB, usa un pedale cablato.
 
 <a id="prima-configurazione-italiano"></a>
 
 ## Prima Configurazione
-Quando si esegue il flashing di una nuova scheda con OpenFIRE, o dopo aver formattato la memoria flash, la prima volta che la si collega verrà richiesto all'utente di premere il grilletto per avviare la calibrazione iniziale. Questo può essere fatto dall'App utilizzando uno qualsiasi dei pulsanti *Calibrate Profile*, oppure premendo il grilletto fisicamente per la calibrazione autonoma (vedi la sezione [Come Calibrare](#come-calibrare-italiano) per maggiori informazioni). Se la tua build utilizza pin personalizzati, o desideri modificare qualsiasi impostazione a questo punto, la pistola può essere collegata all'App OpenFIRE e configurata prima di avviare la calibrazione iniziale - assicurati che almeno il *Trigger* (Grilletto) e il *Button A* siano mappati e confermati come funzionanti nella scheda *Gun Tests*.
+Quando si esegue il flashing di una nuova scheda con OpenFIRE, o dopo aver formattato la memoria flash, la prima volta che la si collega verrà richiesto all'utente di premere il grilletto per avviare la calibrazione iniziale. Questo può essere fatto dalla WebApp utilizzando uno qualsiasi dei pulsanti *Calibra profilo* nella scheda *Profili di calibrazione*, oppure premendo il grilletto fisicamente per la calibrazione autonoma (vedi la sezione [Come Calibrare](#come-calibrare-italiano) per maggiori informazioni). Se la tua build utilizza pin personalizzati, o desideri modificare qualsiasi impostazione a questo punto, la pistola può essere collegata alla WebApp e configurata prima di avviare la calibrazione iniziale - assicurati che almeno il *Grilletto* (Trigger) e il *Pulsante A* siano mappati e confermati come funzionanti nella scheda *Gun Tests*. Finché non viene eseguita questa prima calibrazione la pistola resta in attesa e non muove il puntatore: il LED RGB della scheda, se presente, lampeggia di arancione. Se la telecamera non è disponibile (ad esempio perché è selezionato il modello sbagliato), premendo il grilletto la calibrazione non parte: collega prima la WebApp e correggi le impostazioni della telecamera.
 
 <a id="manuale-operativo-italiano"></a>
 
 ## Manuale Operativo
-La lightgun funziona come un mouse a posizionamento assoluto (come un pennino per tablet!) finché non viene premuto il pulsante/combinazione per entrare in modalità pausa. In alternativa, si può istruire la pistola a inviare output tramite il suo corrispondente dispositivo HID Gamepad utilizzando un programma di distribuzione di feedback seriale come MAMEHOOKER - vedi la sezione [Modalità Serial Handoff](#modalità-serial-handoff-mame-hooker-italiano) per maggiori informazioni.
+Per impostazione predefinita, la lightgun funziona come un mouse a posizionamento assoluto (come un pennino per tablet!) finché non viene premuto il pulsante/combinazione per entrare in modalità pausa. Si può scegliere un’uscita diversa salvando l’impostazione **Modalità all’avvio**. In alternativa, si può istruire la pistola a inviare output tramite il suo corrispondente dispositivo HID Gamepad utilizzando un programma di distribuzione di feedback seriale come MAMEHOOKER - vedi la sezione [Modalità Serial Handoff](#modalità-serial-handoff-mame-hooker-italiano) per maggiori informazioni.
+
+**Come il computer vede la pistola:** la lightgun, o il suo dongle, viene riconosciuta come normali dispositivi USB (un mouse a posizionamento assoluto, una tastiera e un gamepad): non servono driver e giochi ed emulatori possono usarla come un qualsiasi mouse o controller. Per far seguire a solenoide, rumble, LED e contatori dell'OLED ciò che accade nel gioco serve anche un programma di force feedback come MAMEHOOKER (vedi [Modalità Serial Handoff](#modalità-serial-handoff-mame-hooker-italiano)); senza, il force feedback reagisce solo al grilletto.
 
 Qualsiasi terminale seriale (Monitor Seriale dell'IDE Arduino, *PuTTY*, *screen*, ecc.) può essere utilizzato per visualizzare le informazioni mentre la pistola è in pausa e durante la calibrazione autonoma.
 
@@ -83,7 +142,7 @@ La pistola ha le seguenti modalità operative:
 1. **Normal** - La posizione del mouse si aggiorna a ogni frame ricevuto dalla telecamera di posizionamento IR (nessuna mediazione).
 2. **Averaging** - La posizione è calcolata tramite una media mobile su 2 frame (posizione attuale + precedente).
 3. **Averaging2** - La posizione è calcolata tramite una media ponderata del frame attuale e dei 2 frame precedenti.
-4. **Processing** - Modalità di test da utilizzare con l'App Desktop (non è possibile assegnare questa modalità a un profilo).
+4. **Processing** - Modalità di test da utilizzare con la WebApp (non è possibile assegnare questa modalità a un profilo).
 
 Le modalità *Averaging* sono sottili ma riducono un po' il jitter (tremolio) del movimento senza aggiungere lag percettibile.
 
@@ -92,7 +151,7 @@ Le modalità *Averaging* sono sottili ma riducono un po' il jitter (tremolio) de
 <a id="pulsanti-predefiniti-italiano"></a>
 
 ### Pulsanti Predefiniti
-- **Trigger (Grilletto):** Tasto sinistro del mouse
+- **Grilletto (Trigger):** Tasto sinistro del mouse
 - **A:** Tasto destro del mouse (In modalità "low buttons", agisce da Start se premuto puntando fuori dallo schermo)
 - **B:** Tasto centrale del mouse (In modalità "low buttons", agisce da Select se premuto puntando fuori dallo schermo)
 - **C/Reload:** Tasto mouse 4 / Pulsante laterale 1 / Indietro
@@ -104,28 +163,32 @@ Le modalità *Averaging* sono sottili ma riducono un po' il jitter (tremolio) de
 - **Pedale Secondario (Alt):** Tasto mouse 5 / Pulsante laterale 2 / Avanti
 - **C + Start:** Tasto Esc della tastiera
 
+La **Modalità pulsanti 'fuori schermo'** (**Impostazioni Gun → Input / Output**; in inglese *Low Buttons Mode*) è pensata per pistole con pochi pulsanti: quando è attiva, A e B premuti puntando fuori dallo schermo funzionano come Start e Select.
+
 Si può entrare in modalità Pausa premendo **C + Select** (impostazione predefinita), premendo il tasto **Home** (se presente nel layout dei pin), oppure **tenendo premuto il grilletto insieme al pulsante A senza alcun punto IR in vista** se l'opzione *hold-to-pause* è abilitata - in quest'ultimo caso si consiglia di puntare la pistola verso il pavimento.
+
+**Quale modalità di pausa è attiva?** In modo predefinito la pistola usa la modalità di pausa **Hotkey**: una volta in pausa, ogni pulsante o combinazione elencata sotto esegue direttamente la sua funzione. Per usare invece il **Menu di Pausa Semplificato** (un elenco di opzioni da scorrere con i pulsanti, più comodo con un display OLED), attiva **Menu pausa semplice** in **Impostazioni Gun → UI e UX**. Per entrare in pausa tenendo premuti Grilletto + A serve **Abilita pausa con pressione prolungata** nello stesso gruppo, dove si imposta anche il tempo di pressione. Salva dopo aver cambiato queste opzioni.
 
 <a id="pulsanti-predefiniti-in-modalità-pausa-hotkey-italiano"></a>
 
 ### Pulsanti Predefiniti in Modalità Pausa (Hotkey)
 - **A, B, Start, Select:** Seleziona un profilo.
-- **Start + Giù:** Modalità pistola Normal (Averaging disabilitato).
-- **Start + Su:** Modalità pistola Normal con Averaging, passa da una modalità di media all'altra (usa il monitor seriale per vedere l'impostazione).
+- **Start + A:** Modalità pistola Normal (Averaging disabilitato).
+- **Start + B:** Modalità pistola Normal con Averaging, passa da una modalità di media all'altra (usa il monitor seriale per vedere l'impostazione).
 - **B + Giù:** Diminuisci la sensibilità della telecamera IR (usa il monitor seriale per vedere l'impostazione).
 - **B + Su:** Aumenta la sensibilità della telecamera IR (usa il monitor seriale per vedere l'impostazione).
 - **C/Reload:** Esci dalla modalità pausa.
 - **Sinistra:** Attiva/Disattiva Rumble *(se non viene rilevato alcuno switch fisico per il rumble)*.
 - **Destra:** Attiva/Disattiva Solenoide *(se non viene rilevato alcuno switch fisico per il solenoide)*.
-- **Trigger:** Inizia la calibrazione.
+- **Grilletto:** Inizia la calibrazione.
 - **Start + Select:** Salva le impostazioni nello spazio di archiviazione flash non volatile.
 
 <a id="controlli-per-il-menu-di-pausa-semplificato-italiano"></a>
 
 #### Controlli per il Menu di Pausa Semplificato
-- **A:** Muovi il cursore Su
-- **B:** Muovi il cursore Giù
-- **Trigger:** Seleziona l'opzione
+- **A o Su:** Muovi il cursore Su
+- **B o Giù:** Muovi il cursore Giù
+- **Grilletto:** Seleziona l'opzione
 - **C:** Esci dal menu di pausa
   - *Tenendo premuto A o B per metà della durata del tempo di hold-to-pause (circa ~2 secondi di default) si uscirà anche dal menu di pausa semplice.*
   
@@ -141,9 +204,9 @@ Le opzioni disponibili nel menu di pausa semplificato sono le seguenti (dalla pr
 <a id="come-calibrare-italiano"></a>
 
 ### Come Calibrare
-*Queste istruzioni si applicano al processo di calibrazione integrato e autonomo della pistola; le schermate di Calibrazione nell'App OpenFIRE hanno una procedura simile con maggiori informazioni a schermo per guidare l'utente.*
+*Queste istruzioni si applicano al processo di calibrazione integrato e autonomo della pistola; le schermate di Calibrazione nella WebApp OpenFIRE ESP32 hanno una procedura simile con maggiori informazioni a schermo per guidare l'utente.*
 
-1. Seleziona il profilo da calibrare (tramite A/B/Start/Select nella modalità Hotkey Pause, o selezionandolo nel Menu Pausa Semplificato) e premi il grilletto per iniziare la calibrazione. In alternativa, puoi avviarla dall'App OpenFIRE.
+1. Seleziona il profilo da calibrare (tramite A/B/Start/Select nella modalità Hotkey Pause, o selezionandolo nel Menu Pausa Semplificato) e premi il grilletto per iniziare la calibrazione. In alternativa, puoi avviarla dalla WebApp (scheda *Profili di calibrazione*, pulsanti *Calibra profilo*).
 2. Punta il mirino al centro dello schermo e premi il grilletto mantenendo la mira stabile.
 3. Il cursore si sposterà sui quattro bordi dello schermo; prima in alto, poi in basso, a sinistra e a destra. Spara sul bordo dello schermo nel punto esatto in cui si trova il cursore.
 4. Quando il cursore torna al centro, spara sul cursore per terminare la calibrazione.
@@ -152,7 +215,7 @@ Le opzioni disponibili nel menu di pausa semplificato sono le seguenti (dalla pr
    - Se desideri ricominciare la calibrazione, premi il pulsante A o B nella schermata di verifica per ripartire dal punto centrale (Passo 2).
    - La calibrazione può essere annullata del tutto premendo C/Reload in qualsiasi momento, o i pulsanti A/B in qualsiasi momento prima della verifica finale.
 
-Ricordati di **salvare la calibrazione** e il profilo corrente subito dopo, inviando il segnale di salvataggio dall'app, premendo *Start+Select* nella modalità Hotkey Pause, o scegliendo la terza opzione "Save Settings" nel Menu di Pausa Semplificato.
+Ricordati di **salvare la calibrazione** e il profilo corrente subito dopo, salvando dalla WebApp, premendo *Start+Select* nella modalità Hotkey Pause, o scegliendo la terza opzione "Save Settings" nel Menu di Pausa Semplificato.
 
 <a id="sensibilità-della-telecamera-ir-italiano"></a>
 
@@ -161,7 +224,7 @@ La sensibilità della telecamera IR può essere regolata. Si consiglia di impost
 
 Un segno che la sensibilità IR è **troppo bassa** si verifica quando il puntatore si muove in modo "scattoso" e poco fluido, come se avesse una bassa risoluzione. Se noti questo problema nonostante la sensibilità sia impostata al massimo, è probabile che i tuoi emettitori IR non siano abbastanza luminosi.
 
-Un segno che la sensibilità IR è **troppo alta** si verifica quando il puntatore salta in modo irregolare ed erratico. Se ciò accade solo mentre miri a determinate aree dello schermo, è un chiaro indicatore che la telecamera sta rilevando un riflesso. Se la sensibilità è al massimo, riducila su alto o minimo. Ovviamente, la soluzione migliore rimane l'eliminazione della superficie riflettente. La Modalità Test dell'App Desktop può aiutare a diagnosticare questo problema visualizzando a schermo i 4 punti IR.
+Un segno che la sensibilità IR è **troppo alta** si verifica quando il puntatore salta in modo irregolare ed erratico. Se ciò accade solo mentre miri a determinate aree dello schermo, è un chiaro indicatore che la telecamera sta rilevando un riflesso. Se la sensibilità è al massimo, riducila su alto o minimo. Ovviamente, la soluzione migliore rimane l'eliminazione della superficie riflettente. Il test IR della WebApp (vedi [Modalità di Test](#modalità-di-test-italiano)) può aiutare a diagnosticare questo problema: mostra i punti IR visti dalla telecamera, indicando anche quanto è grande e luminoso ciascuno.
 
 <a id="profili-italiano"></a>
 
@@ -177,17 +240,58 @@ Mentre sei in modalità pausa, i controlli toggle sono i seguenti (il colore ind
 - **D-Pad Sinistra: Rumble Toggle** (Salmone) - Abilita/disabilita la funzione rumble (vibrazione). Quando abilitato, il motore si attiverà per un breve periodo come conferma.
 - **D-Pad Destra: Solenoid Toggle** (Giallo) - Abilita/disabilita il force feedback del solenoide. Quando abilitato, il solenoide scatterà per un breve periodo come conferma.
 
-Queste operazioni possono essere eseguite anche dalle rispettive opzioni nel Menu di Pausa Semplificato. Lo stato corrente di queste impostazioni (ad eccezione della modalità Offscreen Button) viene salvato nella memoria flash al momento del salvataggio manuale e ricaricato all'avvio.
+Queste operazioni possono essere eseguite anche dalle rispettive opzioni nel Menu di Pausa Semplificato. Lo stato corrente di queste impostazioni viene salvato nella memoria flash al momento del salvataggio manuale e ricaricato all'avvio.
 
 <a id="salvataggio-delle-impostazioni-nella-flash-italiano"></a>
 
 #### Salvataggio delle Impostazioni nella Flash
-I dati di calibrazione, le impostazioni dei profili e le opzioni estese della pistola (come la mappatura personalizzata dei pin e l'intensità del rumble) possono essere salvati nella memoria non volatile premendo **Start + Select** sulla pistola stessa, oppure ogni volta che vengono applicate nuove impostazioni dall'App Desktop. Il profilo di calibrazione attualmente selezionato al momento del salvataggio viene impostato come predefinito per le successive accensioni. Le impostazioni generali della pistola (mappatura pin, force feedback, ecc.) si applicano a *tutti i profili*.
+I dati di calibrazione, le impostazioni dei profili e le opzioni estese della pistola (come la mappatura personalizzata dei pin e l'intensità del rumble) possono essere salvati nella memoria non volatile premendo **Start + Select** nella modalità Hotkey Pause (oppure usando Save Settings nel Menu di Pausa Semplificato), o salvando e ricevendo conferma nella WebApp. Il profilo di calibrazione attualmente selezionato al momento del salvataggio viene impostato come predefinito per le successive accensioni. Le impostazioni generali della pistola (mappatura pin, force feedback, ecc.) si applicano a *tutti i profili*.
 
 <a id="modalità-di-test-italiano"></a>
 
 #### Modalità di Test
-La Modalità di Test ti consente di visualizzare i punti IR esattamente come vengono visti dalla telecamera attraverso la schermata "IR Test Mode" dell'App Desktop. Questo è estremamente utile per allineare la telecamera durante la costruzione della tua lightgun e per verificare che tracci correttamente tutti e 4 i punti, oltre a farti osservare eventuali riflessi fastidiosi. La validità della forma dei punti di test (un quadrato nel layout IR predefinito, un diamante nel layout IR alternativo) dipende dal profilo attualmente in uso e dalle sue impostazioni relative al layout IR.
+La Modalità di Test mostra i punti IR così come li vede la telecamera. Aprila dalla scheda *Gun Tests* della WebApp con **Apri Tester telecamera IR...**. È estremamente utile per allineare la telecamera durante la costruzione della lightgun, per verificare che tracci correttamente tutti e 4 i punti e per individuare eventuali riflessi. La validità della forma dei punti di test (un rettangolo nel layout Square, un diamante nel layout Diamond) dipende dal profilo attualmente in uso e dalla sua impostazione del layout IR. Salva le modifiche al layout IR o alla sensibilità della telecamera prima di aprire il test: il test usa le impostazioni memorizzate nella pistola.
+
+Con il firmware 7.0.0 ogni cerchio degli emettitori mostra anche ciò che la telecamera misura:
+- **Dimensione:** segue la grandezza della macchia di luce vista dalla telecamera. Allontanandosi dallo schermo di solito si riduce solo di poco, perché la grandezza della macchia dipende soprattutto dalla luminosità del LED e dall'ottica della telecamera.
+- **Riempimento:** più intenso al centro (luminosità di picco della macchia) e sfumato verso il bordo (luminosità media). Un cerchio pieno indica un LED luminoso e ben rilevato; un cerchio quasi vuoto indica un LED debole, vicino al limite di rilevamento.
+- **Cerchio tratteggiato con una X rossa:** quell'emettitore non è visto dalla telecamera; la sua posizione è solo stimata.
+
+Il cerchio grigio indica dove sta puntando la pistola e il cerchio rosso il centro dei quattro emettitori. Con la telecamera DFRobot/Wii, che non misura la luminosità, cambia solo la dimensione dei cerchi. Con firmware precedenti vengono mostrati i cerchi classici.
+
+<p align="center">
+  <img src="assets/lightgun/docs/img/webapp_ir_test.png" alt="Test della telecamera IR nella WebApp: tre emettitori visti, con cerchi di dimensione e luminosità diverse, e un emettitore non visto, segnato con una X rossa" width="70%">
+</p>
+
+<a id="problemi-comuni-italiano"></a>
+
+## Problemi Comuni
+
+- **Dopo l'installazione la pistola non fa nulla e il puntatore non si muove:** una pistola nuova o appena installata da zero attende la prima calibrazione (il LED RGB della scheda, se presente, lampeggia di arancione). Premi il grilletto per calibrare, oppure calibra dalla WebApp; vedi [Prima Configurazione](#prima-configurazione-italiano).
+- **La WebApp non trova la porta della pistola:** usa un cavo USB **dati** (alcuni cavi servono solo per la ricarica) e un browser da computer con Web Serial, come Chrome o Edge. Con i browser senza Web Serial (ad esempio Firefox, Safari o i browser dei telefoni) puoi usare la [WebApp offline](#configurazione-con-la-webapp) contenuta nella pistola; per un browser troppo vecchio per entrambe, vedi l'App desktop in [Configurazione della Scheda](#configurazione-della-scheda-italiano). Sulle schede con due connettori USB usa quello collegato all'USB nativa dell'ESP32-S3 (OTG): sulla DevKitC-1, guardandola dall'alto con i connettori rivolti in avanti, è quello a destra, davanti al LED NeoPixel integrato (l'immagine della scheda nella sezione **Layout Scheda** della WebApp lo indica come **USB OTG**). Chiudi le altre pagine della WebApp, i monitor seriali e MAMEHOOKER, che possono tenere occupata la porta. Se la pistola è stata avviata tenendo premuto **B**, la sua porta seriale è sostituita dalla rete della WebApp offline: riavvia senza tenere premuti pulsanti.
+- **Messaggio della WebApp "Errore dispositivo: Fotocamera non disponibile!":** dopo un'installazione pulita il modello di telecamera è **DFRobot SEN0158 / Wii**. Con una PAJ7025R2 o R3, selezionala in **Impostazioni Gun → Modello TELECAMERA**, imposta i suoi pin SPI nel **Layout Scheda**, poi salva e riavvia. Altrimenti controlla l'alimentazione della telecamera e che i suoi fili non siano invertiti o assegnati ad altre funzioni.
+- **Nessun punto IR nel test, o ne manca qualcuno:** controlla che gli emettitori siano accesi e adatti alla telecamera (940 nm per DFRobot/Wii, 850 nm per PAJ7025R2/R3), che la telecamera veda tutta la disposizione degli emettitori e che la sensibilità della telecamera non sia troppo bassa. Salva la sensibilità prima di aprire il test.
+- **Il puntatore salta o trema:** di solito è un riflesso o un'altra sorgente di luce (finestra, lampada, superficie lucida) vista come un punto IR in più. Cercalo nel [test IR](#modalità-di-test-italiano), eliminalo o coprilo, oppure riduci la [sensibilità della telecamera](#sensibilità-della-telecamera-ir-italiano). Ripeti la calibrazione dopo aver spostato gli emettitori.
+- **La pistola non si associa al dongle:** inserisci prima il dongle e attendi circa 15 secondi, poi accendi la pistola senza collegarla al computer via USB (con l'USB funziona via cavo). Dopo aver scollegato o riavviato il dongle, riavvia anche la pistola. Usa un dongle per ogni pistola e firmware della stessa release per lightgun e dongle ([guida dongle](Dongle_IT)).
+- **Il pedale wireless non viene trovato:** funziona solo con una pistola collegata tramite il dongle. Abilita **Pedale wireless**, lascia non assegnati entrambi gli ingressi dei pedali cablati e salva; accendi il pedale prima della pistola. Dopo aver riavviato il pedale, riavvia anche la pistola.
+- **Il display OLED resta spento:** il display è disabilitato in modo predefinito; abilitalo come spiegato in [Telecamera, display e impostazioni di avvio](#telecamera-display-e-impostazioni-di-avvio).
+- **La temperatura letta è troppo alta** (ad esempio circa 90 °C a temperatura ambiente): collega il TMP36 alla scheda con un proprio filo di massa, non condiviso con la telecamera ([consiglio di cablaggio](Lightgun_IT#moduli-opzionali)).
+
+- **Il collegamento wireless si interrompe o ha poca portata:** lascia libera una piccola area intorno all'antenna della scheda della pistola, senza fili sopra o a ridosso e senza parti metalliche che la coprano ([consiglio sull'antenna](Lightgun_IT#componenti-obbligatori-essenziali)); lo stesso vale per un dongle o un pedale autocostruiti. Usa inoltre fili di alimentazione del solenoide di almeno 24 AWG, perché fili sottili possono causare disconnessioni.
+
+Alcuni comportamenti sono limiti del sistema e non guasti: vedi [Limiti noti](#limiti-noti-italiano).
+
+<a id="limiti-noti-italiano"></a>
+
+## Limiti noti
+
+- Il tracciamento affinato vale per il layout Square; il layout Diamond usa il tracciamento originale di OpenFIRE.
+- Il gioco senza fili richiede una scheda ESP32-S3; sulle schede RP2040 il firmware funziona solo via cavo USB.
+- Si possono usare insieme fino a quattro pistole; ognuna richiede il proprio dongle, e il pedale wireless funziona solo con una pistola collegata tramite il dongle.
+- Il firmware si installa dalla porta USB di ciascun dispositivo, non tramite il dongle o la pagina di configurazione Wi-Fi.
+- Nella modalità WebApp offline via USB, la porta seriale USB della pistola, e quindi MAMEHOOKER, non è disponibile fino a un riavvio normale.
+- Le App di configurazione per firmware precedenti alla 7.0.0, comprese quelle del progetto OpenFIRE originale, non sono compatibili; usa la WebApp o l'App desktop compatibile (vedi [Configurazione della Scheda](#configurazione-della-scheda-italiano)).
+- La telecamera DFRobot/Wii non fornisce la luminosità dei punti IR, quindi il test IR ne mostra solo la dimensione.
 
 <a id="dettagli-tecnici-e-note-varie-italiano"></a>
 
@@ -196,6 +300,8 @@ La Modalità di Test ti consente di visualizzare i punti IR esattamente come ven
 <a id="modalità-serial-handoff-mame-hooker-italiano"></a>
 
 ### Modalità Serial Handoff (Mame Hooker)
+
+Usa l’avvio normale per avere la porta seriale USB della pistola: nella modalità speciale WebApp offline è sostituita dalla rete USB. Disconnetti l’App di configurazione prima di usare la stessa porta con MAMEHOOKER.
 La pistola passerà automaticamente il controllo a un'istanza in esecuzione di Mame Hooker (o app similari collegate in seriale) non appena rileverà un codice di avvio compatibile! Se disponibile, il LED integrato sulla scheda e gli eventuali NeoPixel esterni *non statici* diventeranno di colore bianco a media intensità per segnalare l'attivazione della modalità Serial Handoff (salvo modifiche in-game che impongano colori diversi).
 
 Se non hai familiarità con Mame Hooker, **avrai bisogno dei file `.ini` compatibili per ogni gioco che utilizzi** e **la porta COM della pistola dovrebbe essere impostata per corrispondere al numero del giocatore** (COM1 per il P1, COM2 per il P2, ecc.)! L'assegnazione della porta COM può essere fatta su Windows tramite "Gestione dispositivi", o su Linux tramite le impostazioni di registro di Wine nel prefisso in cui avvii il gioco/Mame Hooker. [Consulta la pagina wiki su MAMEHOOKER per maggiori informazioni!](MAMEHOOKER_Documentation_IT) Per gli utenti Linux che desiderano utilizzare la pistola con il force feedback nativo degli emulatori (attualmente MAME, Flycast o i relativi port su RetroArch), si consiglia di provare [QMamehook](https://github.com/SeongGino/QMamehook).
@@ -203,8 +309,14 @@ Se non hai familiarità con Mame Hooker, **avrai bisogno dei file `.ini` compati
 <a id="modifica-dell-id-usb-per-pistole-multiple-italiano"></a>
 
 ### Modifica dell'ID USB per Pistole Multiple
-Se intendi utilizzare più lightgun OpenFIRE contemporaneamente sullo stesso PC, dovrai modificare i dati identificativi della scheda.
+Per giocare con due (o più) lightgun OpenFIRE sullo stesso computer, ogni pistola deve presentarsi con un'identità diversa. Se più dispositivi condividono lo stesso nome e/o ID Prodotto/Venditore (PID/VID, gli **identificatori USB Implementer's Forum (USB-IF)**), le applicazioni che leggono individualmente i singoli mouse, come RetroArch e TeknoParrot, non riescono a distinguerli.
 
-Questi sono noti come **identificatori USB Implementer's Forum (USB-IF)**. Se più dispositivi condividono un nome display e/o un ID Prodotto/Venditore (PID/VID) comune, applicazioni come RetroArch e TeknoParrot (che leggono individualmente i singoli mouse) entreranno fortemente in confusione.
+1. Collega alla WebApp una pistola alla volta e apri **Impostazioni Gun → Identificatore TinyUSB**.
+2. Scegli il numero del giocatore con i pulsanti **P1**–**P4**: **P1** per la prima pistola, **P2** per la seconda, e così via. Dopo un'installazione pulita ogni pistola è **P1**. Con **Visualizzazione avanzata** puoi invece inserire un ID prodotto e un nome personalizzati.
+3. Salva e riavvia la pistola.
 
-Questi parametri possono essere modificati tramite l'App Desktop e salvati/caricati dallo spazio di archiviazione flash non appena vengono rilevati un Device Product ID (PID) e un Nome Dispositivo personalizzati.
+Il numero del giocatore cambia anche i tasti Start e Select (P1: 1 e 5, P2: 2 e 6, P3: 3 e 7, P4: 4 e 8; con un ID personalizzato restano quelli di P1), viene mostrato sui display OLED e dai LED del pedale ed è il numero da usare per la porta COM di MAMEHOOKER (COM1 per P1, COM2 per P2, ecc.).
+
+**Gioco senza fili con più pistole:** si possono usare senza fili fino a quattro pistole, ognuna con **il proprio dongle** e, se vuoi, il proprio pedale wireless; ogni dongle si associa a una sola pistola. Non importa a quale dongle si associ una pistola: il dongle assume l'identità della pistola (nome, numero del giocatore e numero di serie USB), quindi il computer vede sempre P1 come P1. L'associazione e la scelta del canale radio sono automatiche, e i dongle possono trovarsi sullo stesso canale o su canali diversi: non c'è nulla da impostare.
+
+Se vuoi, prepara una pistola alla volta: inserisci il primo dongle, attendi circa 15 secondi, accendi la prima pistola e il suo pedale, poi fai lo stesso con la successiva. Così ogni dongle sceglie il canale valutando anche le eventuali interferenze, comprese quelle prodotte dai dongle e dalle pistole già in uso, e ogni pedale wireless si associa alla pistola giusta, perché un pedale si associa alla prima pistola che lo cerca. È un consiglio, non un obbligo.
