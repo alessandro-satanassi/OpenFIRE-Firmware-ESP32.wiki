@@ -251,7 +251,6 @@ The gray circle shows where the gun is aiming and the red circle marks the centr
 - **The wireless pedal is not found:** it works only with a gun connected through the dongle. Enable **Wireless pedal**, leave both wired pedal inputs unmapped and save; switch on the pedal before the gun. After restarting the pedal, restart the gun as well.
 - **The OLED display stays blank:** the display is disabled by default; enable it as explained in [Camera, display and startup settings](#camera-display-and-startup-settings).
 - **The temperature reading is far too high** (for example about 90 °C at room temperature): give the TMP36 its own ground wire to the board, not shared with the camera ([wiring tip](Lightgun_EN#optional-modules)).
-
 - **The wireless connection drops or has a short range:** keep a small clear area around the antenna of the gun's board, with no wires over or right next to it and no metal parts covering it ([antenna tip](Lightgun_EN#mandatory-components-essentials)); the same applies to a home-made dongle or pedal. Also use solenoid power wires of at least 24 AWG, as thin wires can cause disconnections.
 
 Some behaviours are limitations of the system rather than faults: see [Known Limitations](#known-limitations).

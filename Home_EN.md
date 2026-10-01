@@ -43,7 +43,7 @@ Furthermore, the **tracking system has been refined** specifically for the "squa
 
 ## Getting Started
 
-New to OpenFIRE? Follow these steps in order; each one links to the detailed instructions.
+New to OpenFIRE? Here is what you need and the steps to follow; each step links to the detailed instructions.
 
 **What you need:** a lightgun built around an ESP32-S3 board, with an IR camera, four IR emitters and buttons. To play without cables you also need a [dongle](Dongle_EN) plugged into the computer and a battery in the gun; the [wireless pedal](Pedal_EN) is optional.
 
