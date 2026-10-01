@@ -24,7 +24,7 @@
  - [Limiti noti](#limiti-noti-italiano)
  - [Dettagli Tecnici e Note Varie](#dettagli-tecnici-e-note-varie-italiano)
    - [Modalità Serial Handoff (Mame Hooker)](#modalità-serial-handoff-mame-hooker-italiano)
-   - [Modifica dell'ID USB per Pistole Multiple](#modifica-dell-id-usb-per-pistole-multiple-italiano)
+   - [Più pistole e multigiocatore](#modifica-dell-id-usb-per-pistole-multiple-italiano)
 
 
 <a id="configurazione-emettitori-ir-italiano"></a>
@@ -68,7 +68,9 @@ La WebApp OpenFIRE ESP32 dispone di un assistente di allineamento che può aiuta
 
 ## Configurazione della Scheda
 
-Lo strumento ufficiale di configurazione per OpenFIRE ESP32 7.0.0 è la **WebApp OpenFIRE ESP32**. Permette di configurare pin, pulsanti, telecamera, profili di calibrazione e force feedback, e di eseguire i test degli ingressi e dei punti IR. Se il tuo browser non supporta Web Serial (ad esempio Firefox, Safari o i browser dei telefoni), usa la [WebApp offline](#configurazione-con-la-webapp) contenuta nella pistola: non richiede Web Serial e funziona con i browser attuali, anche da telefono. Se preferisci un programma da installare, o il tuo browser è troppo vecchio per aprire entrambe le WebApp, un'App desktop compatibile, derivata dall'App del progetto OpenFIRE originale, si può scaricare dalla [pagina Tools](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-Tools/?lang=it), raggiungibile anche dal [portale del progetto](https://alessandro-satanassi.github.io/OpenFIRE-ESP32/?lang=it); non dipende dal browser, ma richiede comunque un sistema operativo supportato dall'App. Usa la sezione **OpenFIRE App CUSTOM per firmware ESP32 7.x**: le altre build dell'App presenti in quella pagina, comprese quelle del progetto originale, usano il precedente protocollo di configurazione e non sono compatibili.
+Lo strumento ufficiale di configurazione per OpenFIRE ESP32 7.0.0 è la **WebApp OpenFIRE ESP32**. Permette di configurare pin, pulsanti, telecamera, profili di calibrazione e force feedback, e di eseguire i test degli ingressi e dei punti IR. La WebApp online richiede un browser con Web Serial, come Chrome o Edge su computer; con altri browser (ad esempio Firefox, Safari o i browser dei telefoni) usa la [WebApp offline](#configurazione-con-la-webapp) contenuta nella pistola, che non richiede Web Serial e funziona con i browser attuali, anche da telefono.
+
+Se preferisci un programma da installare, o il tuo browser è troppo vecchio per aprire entrambe le WebApp, un'App desktop compatibile, derivata dall'App del progetto OpenFIRE originale, si può scaricare dalla [pagina Tools](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-Tools/?lang=it), raggiungibile anche dal [portale del progetto](https://alessandro-satanassi.github.io/OpenFIRE-ESP32/?lang=it); non dipende dal browser, ma richiede comunque un sistema operativo supportato dall'App. Usa la sezione **OpenFIRE App CUSTOM per firmware ESP32 7.x**: le altre build dell'App presenti in quella pagina, comprese quelle del progetto originale, usano il precedente protocollo di configurazione e non sono compatibili.
 
 Collegando l'App, la pistola entra nello stato *Docked* di configurazione. Salva le modifiche e attendi la conferma prima di disconnettere o spegnere. Se un'operazione fallisce, segui le indicazioni di recupero mostrate e verifica le impostazioni dopo la riconnessione: un salvataggio non confermato non va considerato riuscito.
 
@@ -106,7 +108,7 @@ Premi i pulsanti della lightgun **prima di accendere o riavviare** e mantienili 
 | **Grilletto + A** | Modalità aggiornamento firmware; sull'OLED, se presente, compare **Ready for firmware update**. Collega la porta USB OTG della lightgun stessa e usa il [Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/). |
 | **B** | Avvia la WebApp offline integrata tramite Wi-Fi e, con il cavo USB, tramite USB NCM. Sull'OLED la barra superiore ha i colori invertiti e mostra un ingranaggio. |
 
-L'aggiornamento firmware ha la precedenza se vengono tenute premute entrambe le combinazioni. **A/B sono i pulsanti mappati della lightgun, non il pulsante fisico BOOT della scheda.** Su una scheda vuota, con un firmware precedente o quando le scorciatoie non funzionano, usa invece la procedura BOOT/RESET della scheda. Un riavvio software in modalità flashing può creare una porta seriale diversa: seleziona la nuova porta e riprova se necessario. Su una lightgun che esegue normalmente la 7.0.0, il Web Flasher può anche portarla da solo in modalità flashing: il primo tentativo riavvia la pistola e la sua porta cambia, quindi riavvia l'installazione e seleziona la nuova porta. Non si può installare il firmware attraverso il dongle wireless o la pagina di configurazione Wi-Fi.
+L'aggiornamento firmware ha la precedenza se vengono tenute premute entrambe le combinazioni. **A/B sono i pulsanti mappati della lightgun, non il pulsante fisico BOOT della scheda.** Su una scheda vuota, con un firmware precedente o quando le scorciatoie non funzionano, usa invece la procedura BOOT/RESET della scheda. Su una lightgun che esegue normalmente la 7.0.0, il Web Flasher può anche portarla da solo in modalità flashing, e la WebApp può fare lo stesso con **Riavvia il microcontrollore in modalità aggiornamento firmware** nella scheda *Gun Tests*. Dopo questo riavvio software la porta seriale cambia: riavvia l'installazione e seleziona la nuova porta. Non si può installare il firmware attraverso il dongle wireless o la pagina di configurazione Wi-Fi.
 
 Per l'installazione scegli l'immagine corrispondente alla **scheda e alla variante flash/PSRAM**, non alla telecamera. Aggiornamento normale e installazione pulita usano la stessa immagine; l'installazione pulita elimina tutte le impostazioni e calibrazioni. Passando dalla 6.2.1 alla 7.0.0 è consigliata un'installazione pulita: annota prima le impostazioni esistenti, poi configura e calibra nuovamente.
 
@@ -120,7 +122,13 @@ Per l'installazione scegli l'immagine corrispondente alla **scheda e alla varian
 <a id="prima-configurazione-italiano"></a>
 
 ## Prima Configurazione
-Quando si esegue il flashing di una nuova scheda con OpenFIRE, o dopo aver formattato la memoria flash, la prima volta che la si collega verrà richiesto all'utente di premere il grilletto per avviare la calibrazione iniziale. Questo può essere fatto dalla WebApp utilizzando uno qualsiasi dei pulsanti *Calibra profilo* nella scheda *Profili di calibrazione*, oppure premendo il grilletto fisicamente per la calibrazione autonoma (vedi la sezione [Come Calibrare](#come-calibrare-italiano) per maggiori informazioni). Se la tua build utilizza pin personalizzati, o desideri modificare qualsiasi impostazione a questo punto, la pistola può essere collegata alla WebApp e configurata prima di avviare la calibrazione iniziale - assicurati che almeno il *Grilletto* (Trigger) e il *Pulsante A* siano mappati e confermati come funzionanti nella scheda *Gun Tests*. Finché non viene eseguita questa prima calibrazione la pistola resta in attesa e non muove il puntatore: il LED RGB della scheda, se presente, lampeggia di arancione. Se la telecamera non è disponibile (ad esempio perché è selezionato il modello sbagliato), premendo il grilletto la calibrazione non parte: collega prima la WebApp e correggi le impostazioni della telecamera.
+Dopo l'installazione su una scheda nuova, o dopo un'installazione pulita, la pistola non ha ancora una calibrazione. Resta in attesa della prima calibrazione e non muove il puntatore; il LED RGB della scheda, se presente, lampeggia di arancione.
+
+1. Collega la pistola alla WebApp. Se usi pin personalizzati, assegna almeno il *Grilletto* e il *Pulsante A* nel *Layout Scheda*; scegli la telecamera e prova i pulsanti nella scheda *Gun Tests*, poi salva.
+2. Avvia la calibrazione con uno dei pulsanti *Calibra profilo* nella scheda *Profili di calibrazione*, oppure premi il grilletto per la calibrazione autonoma (vedi [Come Calibrare](#come-calibrare-italiano)).
+3. Salva la calibrazione.
+
+Se la telecamera non è disponibile (ad esempio perché è selezionato il modello sbagliato), premendo il grilletto la calibrazione non parte: correggi prima le impostazioni della telecamera nella WebApp.
 
 <a id="manuale-operativo-italiano"></a>
 
@@ -229,7 +237,7 @@ Un segno che la sensibilità IR è **troppo alta** si verifica quando il puntato
 <a id="profili-italiano"></a>
 
 ### Profili
-Le build principali di OpenFIRE sono configurate con 4 profili di calibrazione disponibili. Ogni profilo ha i propri dati di calibrazione, la modalità operativa (run mode) e le impostazioni di sensibilità della telecamera IR. Ogni profilo può essere richiamato dalla modalità pausa premendo il pulsante associato (A/B/Start/Select) o selezionandolo dal sottomenu dei profili nel menu di pausa semplificato.
+Le build principali di OpenFIRE sono configurate con 4 profili di calibrazione disponibili. Ogni profilo ha i propri dati di calibrazione, la modalità operativa (run mode) e le impostazioni di sensibilità della telecamera IR. Ogni profilo può essere richiamato dalla modalità pausa premendo il pulsante associato (A/B/Start/Select) o selezionandolo dal sottomenu dei profili nel menu di pausa semplificato. Nella WebApp la scheda **Profili di calibrazione** mostra e modifica le impostazioni di ogni profilo, comprese **Sensibilità** e **Modalità**: è il modo più semplice per controllarle, perché in modalità pausa vengono indicate solo su un monitor seriale. Salva dopo averle cambiate.
 
 <a id="interruttori-software-toggle-italiano"></a>
 
@@ -308,7 +316,7 @@ Se non hai familiarità con Mame Hooker, **avrai bisogno dei file `.ini` compati
 
 <a id="modifica-dell-id-usb-per-pistole-multiple-italiano"></a>
 
-### Modifica dell'ID USB per Pistole Multiple
+### Più pistole e multigiocatore
 Per giocare con due (o più) lightgun OpenFIRE sullo stesso computer, ogni pistola deve presentarsi con un'identità diversa. Se più dispositivi condividono lo stesso nome e/o ID Prodotto/Venditore (PID/VID, gli **identificatori USB Implementer's Forum (USB-IF)**), le applicazioni che leggono individualmente i singoli mouse, come RetroArch e TeknoParrot, non riescono a distinguerli.
 
 1. Collega alla WebApp una pistola alla volta e apri **Impostazioni Gun → Identificatore TinyUSB**.

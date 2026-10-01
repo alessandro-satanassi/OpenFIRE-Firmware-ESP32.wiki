@@ -14,7 +14,7 @@
 OpenFIRE ESP32 trasforma una scheda ESP32-S3 in una lightgun completa per TV e monitor moderni, da usare via cavo o senza fili.
 
 - **Mira precisa:** quattro emettitori IR intorno allo schermo e una telecamera nella pistola, con un tracciamento affinato per il layout Square, anche vicino allo schermo e verso i bordi.
-- **Gioco senza fili:** un piccolo dongle USB riceve i dati dalla pistola. Il computer vede normali dispositivi mouse, tastiera e gamepad, con lo stesso aggiornamento a 209 Hz del cavo USB e senza driver da installare.
+- **Gioco senza fili:** un piccolo dongle USB riceve i dati dalla pistola. Il computer vede normali dispositivi mouse, tastiera e gamepad, con lo stesso aggiornamento a 209 Hz del cavo USB e senza driver da installare. Fino a quattro pistole possono giocare insieme, ognuna con il proprio dongle.
 - **Niente da installare:** il firmware si installa dal browser con il [Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it) e la pistola si configura e si prova con la [WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it), online oppure, senza Internet e anche da telefono, con la WebApp contenuta nella pistola.
 - **Un firmware, tre telecamere:** Wii Cam / DFRobot SEN0158, PixArt PAJ7025R2 e PixArt PAJ7025R3 grandangolare.
 - **Feedback completo:** solenoide, motore rumble, LED NeoPixel e display OLED per menu, vite e munizioni, con force feedback guidato dal gioco tramite MAMEHOOKER e programmi simili.
@@ -58,7 +58,7 @@ Sei nuovo di OpenFIRE? Segui questi passi nell'ordine; ognuno rimanda alle istru
 5. **Monta i quattro emettitori IR** intorno allo schermo ([configurazione emettitori IR](Lightgun_Book_IT#configurazione-emettitori-ir-italiano)).
 6. **Calibra** ogni profilo che usi, poi salva ([come calibrare](Lightgun_Book_IT#come-calibrare-italiano)).
 7. **Prova** i pulsanti in **Gun Tests** e la telecamera con **Apri Tester telecamera IR...** ([modalità di test](Lightgun_Book_IT#modalità-di-test-italiano)).
-8. **Gioca** con il cavo USB, oppure senza fili: inserisci il [dongle](Dongle_IT) e attendi circa 15 secondi, accendi il [pedale wireless](Pedal_IT) se lo usi, poi accendi la pistola.
+8. **Gioca** con il cavo USB, oppure senza fili: inserisci il [dongle](Dongle_IT) e attendi circa 15 secondi, accendi il [pedale wireless](Pedal_IT) se lo usi, poi accendi la pistola. Per giocare da due a quattro giocatori, vedi [più pistole](Lightgun_Book_IT#modifica-dell-id-usb-per-pistole-multiple-italiano).
 
 Se qualcosa non funziona, consulta [Problemi comuni](Lightgun_Book_IT#problemi-comuni-italiano). Il [manuale operativo](Lightgun_Book_IT) spiega pulsanti, modalità pausa e profili.
 
@@ -72,7 +72,7 @@ La versione 7.0.0 introduce la **[WebApp OpenFIRE ESP32](https://alessandro-sata
 
 * **Tre modelli di telecamera in un solo firmware:** DFRobot SEN0158 / Wii Cam, PixArt PAJ7025R2 e PAJ7025R3 grandangolare. Seleziona nella WebApp il modello installato; non occorre un firmware diverso per ogni telecamera. Il firmware corregge anche la distorsione dell'ottica grandangolare della R3.
 * **Configurazione online oppure offline:** usa la WebApp online tramite USB o dongle associato, oppure tieni premuto **B all'accensione per circa 2 secondi** per avviare la WebApp contenuta nella lightgun, accessibile tramite Wi-Fi o rete USB.
-* **Aggiornamento firmware senza aprire la pistola:** su una lightgun che esegue già la 7.0.0, tieni premuti **Grilletto + A all'accensione per circa 2 secondi**, poi collega al computer la sua porta USB OTG e usa il WebFlasher.
+* **Aggiornamento firmware senza aprire la pistola:** su una lightgun che esegue già la 7.0.0, tieni premuti **Grilletto + A all'accensione per circa 2 secondi**, poi collega al computer la sua porta USB OTG e usa il Web Flasher.
 * **Un solo file firmware per scheda:** aggiornamento normale e installazione pulita usano lo stesso file; l'installazione pulita cancella tutte le impostazioni e le calibrazioni.
 * **Layout Square con LED agli angoli dello schermo:** oltre al rettangolo verticale consigliato, ora è supportato anche un rettangolo più largo con i LED agli angoli dello schermo. Ripeti la calibrazione dopo aver cambiato la disposizione degli emettitori.
 * **Test della telecamera IR più chiaro:** ogni cerchio degli emettitori mostra grandezza e luminosità della macchia di luce vista dalla telecamera, e gli emettitori non visti sono segnati con una X rossa: è più facile verificare la posizione dei LED e la sensibilità della telecamera.
@@ -127,13 +127,9 @@ Una board come la DevKitC-1, la PICO o la ZERO può essere programmata e utilizz
 ## Architettura del Sistema
 Il progetto si articola in tre componenti modulari, ognuno dei quali dispone di documentazione tecnica specifica all'interno delle relative cartelle:
 
-```mermaid
-flowchart LR
-    pedal["Pedale wireless (facoltativo)"] -- ESP-NOW --> gun["Lightgun"]
-    gun -- ESP-NOW --> dongle["Dongle"]
-    dongle -- USB --> pc["PC"]
-    gun -. "Cavo USB (gioco via cavo)" .-> pc
-```
+<p align="center">
+  <img src="assets/docs/img/architecture_it.png" alt="Architettura del sistema: il pedale wireless (facoltativo) si collega alla lightgun via ESP-NOW, la lightgun via ESP-NOW al dongle, inserito nel PC tramite USB; nel gioco via cavo la lightgun è collegata direttamente al PC con il cavo USB" width="100%">
+</p>
 
 Nel gioco senza fili il pedale comunica con la lightgun e la lightgun con il dongle inserito nel PC. Nel gioco via cavo la lightgun è collegata direttamente al PC con il cavo USB.
 

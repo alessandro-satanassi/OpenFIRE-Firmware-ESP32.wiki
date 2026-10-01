@@ -156,7 +156,7 @@ The system intelligently determines how to communicate with the PC:
 
 ### 3. Wireless Pedal Search (Optional)
 Immediately after pairing with the Dongle (with **Wireless pedal** enabled in Gun Settings and neither pedal input assigned to a wired pin), the gun opens a **10-second** window during which it searches for a free wireless Pedal on the newly agreed radio channel.
-* If it finds a Pedal, it pairs it to its profile. The LEDs on the pedal will physically indicate which Player it has been assigned to.
+* If it finds a Pedal, it pairs with it. The LEDs on the pedal will physically indicate which Player it has been assigned to.
 * If you do not use a wireless pedal, disable **Wireless pedal** and save to skip this search.
 * The wireless pedal is searched only when the gun connects through the Dongle. When the gun is connected to the computer by USB cable, use a wired pedal instead.
 * If no Pedal is found after 10 seconds, the boot process concludes normally, and you are ready to play (the pedal is entirely optional).

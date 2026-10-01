@@ -156,7 +156,7 @@ Il sistema determina in modo intelligente come comunicare con il PC:
 
 ### 3. Ricerca del Pedale Wireless (Opzionale)
 Subito dopo l'associazione con il Dongle (con **Pedale wireless** abilitato in **Impostazioni Gun** e nessuno dei due ingressi del pedale assegnato a un pin cablato), la pistola avvia una finestra di **10 secondi** in cui cerca un Pedale wireless libero sul canale radio appena concordato.
-* Se trova un Pedale, lo associa al suo profilo. I LED sul pedale indicheranno fisicamente a quale Player è stato assegnato.
+* Se trova un Pedale, si associa a quel pedale. I LED sul pedale indicheranno fisicamente a quale Player è stato assegnato.
 * Se non usi un pedale wireless, disabilita **Pedale wireless** e salva per saltare la ricerca.
 * Il pedale wireless viene cercato solo quando la pistola si collega tramite il Dongle. Se la pistola è collegata al computer con il cavo USB, usa invece un pedale cablato.
 * Se non trova alcun Pedale allo scadere dei 10 secondi, il processo di avvio si conclude regolarmente e si è pronti a giocare (il pedale è del tutto facoltativo).

@@ -14,7 +14,7 @@
 OpenFIRE ESP32 turns an ESP32-S3 board into a complete lightgun for modern TVs and monitors, for wired or wireless play.
 
 - **Accurate aiming:** four IR emitters around the screen and a camera in the gun, with tracking refined for the Square layout, also close to the screen and towards the edges.
-- **Wireless play:** a small USB dongle receives the data from the gun. The computer sees standard mouse, keyboard and gamepad devices, with the same 209 Hz update rate as the USB cable and no drivers to install.
+- **Wireless play:** a small USB dongle receives the data from the gun. The computer sees standard mouse, keyboard and gamepad devices, with the same 209 Hz update rate as the USB cable and no drivers to install. Up to four guns can play together, each with its own dongle.
 - **Nothing to install:** the firmware is installed from the browser with the [Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=en), and the gun is configured and tested with the [WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=en), online or, without Internet and even from a phone, through the WebApp stored in the gun.
 - **One firmware, three cameras:** Wii Cam / DFRobot SEN0158, PixArt PAJ7025R2 and the wide-angle PixArt PAJ7025R3.
 - **Complete feedback:** solenoid, rumble motor, NeoPixel LEDs and an OLED display for menus, life and ammo, with game-driven force feedback through MAMEHOOKER and similar programs.
@@ -58,7 +58,7 @@ New to OpenFIRE? Follow these steps in order; each one links to the detailed ins
 5. **Mount the four IR emitters** around the screen ([IR emitter setup](Lightgun_Book_EN#ir-emitter-setup)).
 6. **Calibrate** each profile you use, then save ([how to calibrate](Lightgun_Book_EN#how-to-calibrate)).
 7. **Test** the buttons in **Gun Tests** and the camera with **Open IR Camera Tester...** ([test mode](Lightgun_Book_EN#test-mode)).
-8. **Play** with the USB cable, or wirelessly: plug in the [dongle](Dongle_EN) and wait about 15 seconds, switch on the [wireless pedal](Pedal_EN) if you use one, then switch on the gun.
+8. **Play** with the USB cable, or wirelessly: plug in the [dongle](Dongle_EN) and wait about 15 seconds, switch on the [wireless pedal](Pedal_EN) if you use one, then switch on the gun. For two to four players, see [several guns](Lightgun_Book_EN#multiple-guns-and-multiplayer).
 
 If something does not work, see [Common Problems](Lightgun_Book_EN#common-problems). The [operational manual](Lightgun_Book_EN) explains buttons, pause mode and profiles.
 
@@ -72,7 +72,7 @@ Version 7.0.0 introduces the **[OpenFIRE ESP32 WebApp](https://alessandro-satana
 
 * **Three camera models in one firmware:** DFRobot SEN0158 / Wii Cam, PixArt PAJ7025R2 and wide-angle PAJ7025R3. Select the installed model in the WebApp; you do not need a different firmware for each camera. The firmware also corrects the distortion of the R3's wide-angle lens.
 * **Online or offline configuration:** use the online WebApp through USB or a paired dongle, or hold **B while powering on for about 2 seconds** to start the WebApp stored in the lightgun, accessible over Wi-Fi or USB networking.
-* **Firmware update without opening the gun:** on a lightgun already running 7.0.0, hold **Trigger + A while powering on for about 2 seconds**, then connect its own USB OTG port to the computer and use the WebFlasher.
+* **Firmware update without opening the gun:** on a lightgun already running 7.0.0, hold **Trigger + A while powering on for about 2 seconds**, then connect its own USB OTG port to the computer and use the Web Flasher.
 * **One firmware file per board:** normal updates and clean installations use the same file; a clean installation erases all settings and calibrations.
 * **Square layout with LEDs at the screen corners:** besides the recommended vertical rectangle, a wider rectangle with the LEDs at the screen corners is now supported. Recalibrate after changing the emitter layout.
 * **Clearer IR camera test:** each emitter circle shows the size and brightness of the light spot seen by the camera, and emitters that are not seen are marked with a red X, so LED placement and camera sensitivity are easier to check.
@@ -127,13 +127,9 @@ A board like the DevKitC-1, PICO, or ZERO can be programmed and used interchange
 ## System Architecture
 The project is divided into three modular components, each with specific technical documentation within their respective folders:
 
-```mermaid
-flowchart LR
-    pedal["Wireless pedal (optional)"] -- ESP-NOW --> gun["Lightgun"]
-    gun -- ESP-NOW --> dongle["Dongle"]
-    dongle -- USB --> pc["PC"]
-    gun -. "USB cable (wired play)" .-> pc
-```
+<p align="center">
+  <img src="assets/docs/img/architecture_en.png" alt="System architecture: the wireless pedal (optional) connects to the lightgun via ESP-NOW, the lightgun connects via ESP-NOW to the dongle, which is plugged into the PC by USB; for wired play the lightgun is connected to the PC directly by USB cable" width="100%">
+</p>
 
 For wireless play the pedal talks to the lightgun, and the lightgun to the dongle plugged into the PC. For wired play the lightgun is connected to the PC directly by USB cable.
 
