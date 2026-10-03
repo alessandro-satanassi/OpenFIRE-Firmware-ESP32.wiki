@@ -76,6 +76,7 @@ Version 7.0.0 introduces the **[OpenFIRE ESP32 WebApp](https://alessandro-satana
 * **One firmware file per board:** normal updates and clean installations use the same file; a clean installation erases all settings and calibrations.
 * **Square layout with LEDs at the screen corners:** besides the recommended vertical rectangle, a wider rectangle with the LEDs at the screen corners is now supported. Recalibrate after changing the emitter layout.
 * **Clearer IR camera test:** each emitter circle shows the size and brightness of the light spot seen by the camera, and emitters that are not seen are marked with a red X, so LED placement and camera sensitivity are easier to check.
+* **Calibration that checks the emitters:** in the WebApp and the desktop App, the crosshair turns green only when the camera sees all four emitters well, a small panel shows each of them, and the target shots are refused until then, so every calibration is taken with good IR readings.
 
 For migration from 6.2.1, a **clean installation is recommended**. Note your current settings first, then configure the camera and pins and recalibrate. Use lightgun, dongle and pedal firmware from the same release. Configuration Apps for earlier firmware are not compatible with the new configuration protocol.
 

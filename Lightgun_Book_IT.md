@@ -110,8 +110,6 @@ Premi i pulsanti della lightgun **prima di accendere o riavviare** e mantienili 
 
 L'aggiornamento firmware ha la precedenza se vengono tenute premute entrambe le combinazioni. **A/B sono i pulsanti mappati della lightgun, non il pulsante fisico BOOT della scheda.** Su una scheda vuota, con un firmware precedente o quando le scorciatoie non funzionano, usa invece la procedura BOOT/RESET della scheda. Su una lightgun che esegue normalmente la 7.0.0, il Web Flasher può anche portarla da solo in modalità flashing, e la WebApp può fare lo stesso con **Riavvia il microcontrollore in modalità aggiornamento firmware** nella scheda *Gun Tests*. Dopo questo riavvio software la porta seriale cambia: riavvia l'installazione e seleziona la nuova porta. Non si può installare il firmware attraverso il dongle wireless o la pagina di configurazione Wi-Fi.
 
-Per entrare manualmente in modalità download con la scheda collegata via USB: **tieni premuto BOOT, premi e rilascia RESET/EN, quindi rilascia BOOT**. Usa i pulsanti fisici sulla scheda.
-
 Per l'installazione scegli l'immagine corrispondente alla **scheda e alla variante flash/PSRAM**, non alla telecamera. Aggiornamento normale e installazione pulita usano la stessa immagine; l'installazione pulita elimina tutte le impostazioni e calibrazioni. Passando dalla 6.2.1 alla 7.0.0 è consigliata un'installazione pulita: annota prima le impostazioni esistenti, poi configura e calibra nuovamente.
 
 ### Telecamera, display e impostazioni di avvio
@@ -127,7 +125,7 @@ Per l'installazione scegli l'immagine corrispondente alla **scheda e alla varian
 Dopo l'installazione su una scheda nuova, o dopo un'installazione pulita, la pistola non ha ancora una calibrazione. Resta in attesa della prima calibrazione e non muove il puntatore; il LED RGB della scheda, se presente, lampeggia di arancione.
 
 1. Collega la pistola alla WebApp. Se usi pin personalizzati, assegna almeno il *Grilletto* e il *Pulsante A* nel *Layout Scheda*; scegli la telecamera e prova i pulsanti nella scheda *Gun Tests*, poi salva.
-2. Avvia la calibrazione con uno dei pulsanti *Calibra profilo* nella scheda *Profili di calibrazione*, oppure salva e disconnetti la WebApp, quindi premi il grilletto per avviare la calibrazione autonoma (vedi [Come Calibrare](#come-calibrare-italiano)).
+2. Avvia la calibrazione con uno dei pulsanti *Calibra profilo* nella scheda *Profili di calibrazione*, oppure premi il grilletto per la calibrazione autonoma (vedi [Come Calibrare](#come-calibrare-italiano)).
 3. Salva la calibrazione.
 
 Se la telecamera non è disponibile (ad esempio perché è selezionato il modello sbagliato), premendo il grilletto la calibrazione non parte: correggi prima le impostazioni della telecamera nella WebApp.
@@ -200,7 +198,7 @@ Si può entrare in modalità Pausa premendo **C + Select** (impostazione predefi
 - **B o Giù:** Muovi il cursore Giù
 - **Grilletto:** Seleziona l'opzione
 - **C:** Esci dal menu di pausa
-  - *Tenendo premuto A o B per metà del tempo configurato per la pausa con pressione prolungata (circa 1,25 secondi con l'impostazione predefinita di 2,5 secondi) si uscirà anche dal menu di pausa semplice.*
+  - *Tenendo premuto A o B per metà della durata del tempo di hold-to-pause (circa ~2 secondi di default) si uscirà anche dal menu di pausa semplice.*
   
 Le opzioni disponibili nel menu di pausa semplificato sono le seguenti (dalla prima all'ultima, per poi ricominciare):
 * Calibra il profilo corrente (sempre la prima opzione iniziale)
@@ -224,6 +222,17 @@ Le opzioni disponibili nel menu di pausa semplificato sono le seguenti (dalla pr
    - Se la calibrazione è buona, premi il grilletto per confermare.
    - Se desideri ricominciare la calibrazione, premi il pulsante A o B nella schermata di verifica per ripartire dal punto centrale (Passo 2).
    - La calibrazione può essere annullata del tutto premendo C/Reload in qualsiasi momento, o i pulsanti A/B in qualsiasi momento prima della verifica finale.
+
+**Calibrazione dalla WebApp o dall'App desktop.** Con il firmware 7.0.0 la finestra di calibrazione avviata dalla WebApp (o dall'App desktop compatibile) controlla anche gli emettitori IR prima di ogni tiro sui bersagli:
+- **Colore del mirino:** rosso quando la telecamera non vede tutti e quattro gli emettitori, da rosso ad arancione chiaro mentre uno di essi è debole, da verde chiaro a verde pieno quando tutti e quattro sono visti bene.
+- **Riquadro degli emettitori:** in basso a destra, i quattro emettitori nella loro disposizione (Square o Diamond) con il numero di emettitori visti. Dimensione e riempimento di ogni cerchio seguono la telecamera come nel [test IR](#modalità-di-test-italiano); un emettitore non visto è un cerchio tratteggiato con una X rossa, uno debole è mostrato in ambra.
+- **Tiri rifiutati:** ogni tiro sui bersagli (centro, i quattro bordi e il centro finale) viene accettato solo con il mirino verde. Altrimenti la calibrazione non va avanti e la finestra spiega il motivo: controlla gli emettitori, la distanza e la [sensibilità della telecamera](#sensibilità-della-telecamera-ir-italiano), poi spara di nuovo. La conferma finale nella fase di verifica non viene controllata.
+
+La calibrazione avviata dalla pistola stessa (modalità pausa) funziona come prima, senza questi controlli.
+
+<p align="center">
+  <img src="assets/lightgun/docs/img/webapp_calibration_ir.png" alt="Calibrazione nella WebApp: mirino arancione, riquadro con i quattro emettitori di cui uno debole e il messaggio di tiro rifiutato perché un emettitore IR è troppo debole" width="70%">
+</p>
 
 Ricordati di **salvare la calibrazione** e il profilo corrente subito dopo, salvando dalla WebApp, premendo *Start+Select* nella modalità Hotkey Pause, o scegliendo la terza opzione "Save Settings" nel Menu di Pausa Semplificato.
 
@@ -255,7 +264,7 @@ Queste operazioni possono essere eseguite anche dalle rispettive opzioni nel Men
 <a id="salvataggio-delle-impostazioni-nella-flash-italiano"></a>
 
 #### Salvataggio delle Impostazioni nella Flash
-I dati di calibrazione, le impostazioni dei profili e le opzioni estese della pistola (come la mappatura personalizzata dei pin e l'intensità del rumble) possono essere salvati nella memoria non volatile premendo **Start + Select** nella modalità Hotkey Pause (oppure usando Save Settings nel Menu di Pausa Semplificato), o salvando e ricevendo conferma nella WebApp. Il profilo di calibrazione attualmente selezionato al momento del salvataggio viene impostato come predefinito per le successive accensioni. Le impostazioni generali della pistola (mappatura pin, force feedback, ecc.) si applicano a *tutti i profili*.
+I dati di calibrazione, le impostazioni dei profili e le opzioni estese della pistola (come la mappatura personalizzata dei pin e l'intensità del rumble) possono essere salvati nella memoria non volatile premendo **Start + Select** nella modalità Hotkey Pause (oppure usando Save Settings nel Menu di Pausa Semplificato), o salvando e ricevendo conferma nella WebApp. Il profilo di calibrazione attualmente selezionato al momento del salvataggio viene impostato come predefinito per le successive accensioni. Le impostazioni generali della pistola (mappatura pin, force feedback, ecc.) si applicano a *tutti i profili*. Nella WebApp e nell'App desktop il pulsante **Salva e invia impostazioni** pulsa finché ci sono modifiche non salvate, per ricordare di salvare.
 
 <a id="modalità-di-test-italiano"></a>
 
@@ -267,7 +276,7 @@ Con il firmware 7.0.0 ogni cerchio degli emettitori mostra anche ciò che la tel
 - **Riempimento:** più intenso al centro (luminosità di picco della macchia) e sfumato verso il bordo (luminosità media). Un cerchio pieno indica un LED luminoso e ben rilevato; un cerchio quasi vuoto indica un LED debole, vicino al limite di rilevamento.
 - **Cerchio tratteggiato con una X rossa:** quell'emettitore non è visto dalla telecamera; la sua posizione è solo stimata.
 
-Il cerchio grigio indica dove sta puntando la pistola e il cerchio rosso il centro dei quattro emettitori. Con la telecamera DFRobot/Wii, che non misura la luminosità, cambia solo la dimensione dei cerchi. Con firmware precedenti vengono mostrati i cerchi classici.
+Il cerchio grigio indica dove sta puntando la pistola e il cerchio rosso il centro dei quattro emettitori. Con la telecamera DFRobot/Wii dimensione e luminosità arrivano dal formato dati completo della telecamera e sono convertite sulla stessa scala. Con firmware precedenti vengono mostrati i cerchi classici.
 
 <p align="center">
   <img src="assets/lightgun/docs/img/webapp_ir_test.png" alt="Test della telecamera IR nella WebApp: tre emettitori visti, con cerchi di dimensione e luminosità diverse, e un emettitore non visto, segnato con una X rossa" width="70%">
@@ -281,6 +290,7 @@ Il cerchio grigio indica dove sta puntando la pistola e il cerchio rosso il cent
 - **La WebApp non trova la porta della pistola:** usa un cavo USB **dati** (alcuni cavi servono solo per la ricarica) e un browser da computer con Web Serial, come Chrome o Edge. Con i browser senza Web Serial (ad esempio Firefox, Safari o i browser dei telefoni) puoi usare la [WebApp offline](#configurazione-con-la-webapp) contenuta nella pistola; per un browser così vecchio da non aprire nessuna delle due, vedi l'App desktop in [Configurazione della Scheda](#configurazione-della-scheda-italiano). Sulle schede con due connettori USB usa quello collegato all'USB nativa dell'ESP32-S3 (OTG): sulla DevKitC-1, guardandola dall'alto con i connettori rivolti in avanti, è quello a destra, davanti al LED NeoPixel integrato (l'immagine della scheda nella sezione **Layout Scheda** della WebApp lo indica come **USB OTG**). Chiudi le altre pagine della WebApp, i monitor seriali e MAMEHOOKER, che possono tenere occupata la porta. Se la pistola è stata avviata tenendo premuto **B**, la sua porta seriale è sostituita dalla rete della WebApp offline: riavvia senza tenere premuti pulsanti.
 - **Messaggio della WebApp "Errore dispositivo: Fotocamera non disponibile!":** dopo un'installazione pulita il modello di telecamera è **DFRobot SEN0158 / Wii**. Con una PAJ7025R2 o R3, selezionala in **Impostazioni Gun → Modello TELECAMERA**, imposta i suoi pin SPI nel **Layout Scheda**, poi salva e riavvia. Altrimenti controlla l'alimentazione della telecamera e che i suoi fili non siano invertiti o assegnati ad altre funzioni.
 - **Nessun punto IR nel test, o ne manca qualcuno:** controlla che gli emettitori siano accesi e adatti alla telecamera (940 nm per DFRobot/Wii, 850 nm per PAJ7025R2/R3), che la telecamera veda tutta la disposizione degli emettitori e che la sensibilità della telecamera non sia troppo bassa. Salva la sensibilità prima di aprire il test.
+- **La calibrazione non passa al bersaglio successivo:** in una calibrazione avviata dalla WebApp o dall'App desktop un tiro sui bersagli viene accettato solo con il mirino verde. Guarda il riquadro degli emettitori in basso a destra: un emettitore segnato con una X rossa deve tornare nel campo visivo della telecamera (allontanati se ne esce ai bordi dello schermo); per uno debole, mostrato in ambra, controlla l'emettitore, la distanza e la [sensibilità della telecamera](#sensibilità-della-telecamera-ir-italiano). Vedi [Come Calibrare](#come-calibrare-italiano).
 - **Il puntatore salta o trema:** di solito è un riflesso o un'altra sorgente di luce (finestra, lampada, superficie lucida) vista come un punto IR in più. Cercalo nel [test IR](#modalità-di-test-italiano), eliminalo o coprilo, oppure riduci la [sensibilità della telecamera](#sensibilità-della-telecamera-ir-italiano). Ripeti la calibrazione dopo aver spostato gli emettitori.
 - **La pistola non si associa al dongle:** inserisci prima il dongle e attendi circa 15 secondi, poi accendi la pistola senza collegarla al computer via USB (con l'USB funziona via cavo). Dopo aver scollegato o riavviato il dongle, riavvia anche la pistola. Usa un dongle per ogni pistola e firmware della stessa release per lightgun e dongle ([guida dongle](Dongle_IT)).
 - **Il pedale wireless non viene trovato:** funziona solo con una pistola collegata tramite il dongle. Abilita **Pedale wireless**, lascia non assegnati entrambi gli ingressi dei pedali cablati e salva; accendi il pedale prima della pistola. Dopo aver riavviato il pedale, riavvia anche la pistola.
@@ -300,7 +310,6 @@ Alcuni comportamenti sono limiti del sistema e non guasti: vedi [Limiti noti](#l
 - Il firmware si installa dalla porta USB di ciascun dispositivo, non tramite il dongle o la pagina di configurazione Wi-Fi.
 - Nella modalità WebApp offline via USB, la porta seriale USB della pistola, e quindi MAMEHOOKER, non è disponibile fino a un riavvio normale.
 - Le App di configurazione per firmware precedenti alla 7.0.0, comprese quelle del progetto OpenFIRE originale, non sono compatibili; usa la WebApp o l'App desktop compatibile (vedi [Configurazione della Scheda](#configurazione-della-scheda-italiano)).
-- La telecamera DFRobot/Wii non fornisce la luminosità dei punti IR, quindi il test IR ne mostra solo la dimensione.
 
 <a id="dettagli-tecnici-e-note-varie-italiano"></a>
 
@@ -328,4 +337,4 @@ Il numero del giocatore cambia anche i tasti Start e Select (P1: 1 e 5, P2: 2 e 
 
 **Gioco senza fili con più pistole:** si possono usare senza fili fino a quattro pistole, ognuna con **il proprio dongle** e, se vuoi, il proprio pedale wireless; ogni dongle si associa a una sola pistola. Non importa a quale dongle si associ una pistola: il dongle assume l'identità della pistola (nome, numero del giocatore e numero di serie USB), quindi il computer vede sempre P1 come P1. L'associazione e la scelta del canale radio sono automatiche, e i dongle possono trovarsi sullo stesso canale o su canali diversi: non c'è nulla da impostare.
 
-Se vuoi, prepara una pistola alla volta: inserisci il primo dongle, attendi circa 15 secondi, accendi prima il relativo pedale wireless, se presente, e poi la pistola; ripeti per la pistola successiva. Così ogni dongle sceglie il canale valutando anche le eventuali interferenze, comprese quelle prodotte dai dongle e dalle pistole già in uso, e ogni pedale wireless si associa alla pistola giusta, perché un pedale si associa alla prima pistola che lo cerca. È un consiglio, non un obbligo.
+Se vuoi, prepara una pistola alla volta: inserisci il primo dongle, attendi circa 15 secondi, accendi la prima pistola e il suo pedale, poi fai lo stesso con la successiva. Così ogni dongle sceglie il canale valutando anche le eventuali interferenze, comprese quelle prodotte dai dongle e dalle pistole già in uso, e ogni pedale wireless si associa alla pistola giusta, perché un pedale si associa alla prima pistola che lo cerca. È un consiglio, non un obbligo.

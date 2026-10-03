@@ -105,8 +105,6 @@ Press the lightgun buttons **before powering on or resetting**, and keep them he
 
 Firmware update takes priority if both combinations are held. **A/B are the lightgun's mapped buttons, not the board's physical BOOT button.** On a blank board, an older firmware or when the shortcuts cannot work, use the board's physical BOOT/RESET procedure instead. On a lightgun running 7.0.0 normally, the Web Flasher can also switch it to flashing mode by itself, and the WebApp can do the same with **Restart Microcontroller in Firmware Update Mode** in the *Gun Tests* tab. After this software restart the serial port changes: start the installation again and select the new port. The firmware cannot be flashed through the wireless dongle or the Wi-Fi configuration page.
 
-To enter download mode manually with the board connected by USB: **hold BOOT, press and release RESET/EN, then release BOOT**. Use the physical buttons on the board.
-
 For installation, select the image matching the **board and flash/PSRAM variant**, not the camera. A normal update and a clean installation use the same image; a clean installation erases all settings and calibration. When moving from 6.2.1 to 7.0.0, a clean installation is recommended: note your existing settings first, then configure and calibrate again.
 
 ### Camera, display and startup settings
@@ -120,7 +118,7 @@ For installation, select the image matching the **board and flash/PSRAM variant*
 After flashing a new board, or after a clean installation, the gun has no calibration yet. It waits for the first calibration and does not move the pointer; the board's RGB LED, if present, blinks orange.
 
 1. Connect the gun to the WebApp. If you use custom pins, map at least the *Trigger* and *Button A* in *Board Layout*; select your camera and check the buttons in the *Gun Tests* tab, then save.
-2. Start the calibration with any of the *Calibrate Profile* buttons in the *Calibration Profiles* tab, or save and disconnect the WebApp, then pull the trigger to run the standalone calibration (see [How to Calibrate](#how-to-calibrate)).
+2. Start the calibration with any of the *Calibrate Profile* buttons in the *Calibration Profiles* tab, or pull the trigger to run the standalone calibration (see [How to Calibrate](#how-to-calibrate)).
 3. Save the calibration.
 
 If the camera is not available (for example because the wrong model is selected), pulling the trigger does not start the calibration: correct the camera settings in the WebApp first.
@@ -183,7 +181,7 @@ Pause mode can be entered by either pressing C + Select by default, pressing the
 - B or Down: Navigate Cursor Down
 - Trigger: Select option
 - C: Exit pause mode
-  - Holding A or B for half the configured hold-to-pause time (about 1.25 seconds with the default 2.5-second setting) will also exit the simple pause menu.
+  - Holding A or B for half the duration of the hold-to-pause time (so ~2s by default) will also exit the simple pause menu.
 Available options in simple pause menu are as follows, from first option to last before rolling back:
 * Calibrate current profile (always the initial option)
 * Switch profiles (submenu)
@@ -203,6 +201,18 @@ Available options in simple pause menu are as follows, from first option to last
    - If the calibration is good, pull the trigger to confirm.
    - If you want to start calibration over, press the A or B button in cali verification to restart from the center point in Step 2.
    - Calibration can be canceled outright by pressing C/Reload at any time, or the A/B buttons any time before cali verification.
+
+**Calibration from the WebApp or the desktop App.** With firmware 7.0.0, the calibration window started from the WebApp (or from the compatible desktop App) also checks the IR emitters before every target shot:
+- **Crosshair colour:** red when the camera does not see all four emitters, from red to light orange while one of them is weak, from light green to full green when all four are seen well.
+- **Emitters panel:** in the bottom right corner, the four emitters in their layout (Square or Diamond) with the number of emitters seen. Size and fill of each circle follow the camera as in the [IR test](#test-mode); an emitter that is not seen is a dashed circle with a red X, a weak one is shown in amber.
+- **Shots refused:** every target shot (centre, the four edges and the final centre) is accepted only with a green crosshair. Otherwise calibration does not move on and the window explains why: check the emitters, your distance and the [camera sensitivity](#ir-camera-sensitivity), then shoot again. The final confirmation in the verification step is not checked.
+
+The calibration started from the gun itself (pause mode) works as before, without these checks.
+
+<p align="center">
+  <img src="assets/lightgun/docs/img/webapp_calibration_ir.png" alt="Calibration in the WebApp: orange crosshair, panel with the four emitters, one of them weak, and the message that the shot was refused because an IR emitter is too weak" width="70%">
+</p>
+
 Remember to save your calibration and current profile afterwards, either by saving from the WebApp, pressing Start+Select in Hotkey Pause Mode, or selecting the third "Save Settings" option in the Simple Pause Menu.
 
 ### IR Camera Sensitivity
@@ -226,7 +236,7 @@ These can also be done from the respective setting in the Simple Pause Menu.
 The current state of these settings is saved when committed to, and pulled from flash storage space at boot.
 
 #### Saving Settings to Flash
-The calibration data, profile settings, and extended gun options like custom pins mapping and rumble intensity, can be saved in non-volatile memory by pressing Start + Select while the gun is in Hotkey Pause Mode (or using Save Settings in the Simple Pause Menu), or by saving and receiving confirmation in the WebApp. The currently selected calibration profile is saved as the default for when the light gun is plugged in - gun settings (pins mapping, force feedback, etc.) applies to *all profiles.*
+The calibration data, profile settings, and extended gun options like custom pins mapping and rumble intensity, can be saved in non-volatile memory by pressing Start + Select while the gun is in Hotkey Pause Mode (or using Save Settings in the Simple Pause Menu), or by saving and receiving confirmation in the WebApp. The currently selected calibration profile is saved as the default for when the light gun is plugged in - gun settings (pins mapping, force feedback, etc.) applies to *all profiles.* In the WebApp and in the desktop App, **Save and Send Settings** pulses while there are unsaved changes, as a reminder to save.
 
 #### Test Mode
 Test Mode shows the IR points as seen by the camera. Open it from the WebApp's *Gun Tests* tab with **Open IR Camera Tester...**. It is very useful for aligning the camera when building your light gun, for testing that the camera tracks all 4 points properly, and for spotting possible reflections. The validity of the test points shape (rectangle in Square layout, diamond in Diamond layout) depends on the current profile used and its IR layout setting. Save any change to the IR layout or camera sensitivity before opening the test: the test uses the settings stored in the gun.
@@ -236,7 +246,7 @@ With firmware 7.0.0, each emitter circle also shows what the camera measures:
 - **Fill:** brightest at the centre (peak brightness of the spot) and fading towards the edge (average brightness). A full circle means a bright, well detected LED; an almost empty circle means a weak LED close to the detection limit.
 - **Dashed circle with a red X:** that emitter is not seen by the camera; its position is only estimated.
 
-The gray circle shows where the gun is aiming and the red circle marks the centre of the four emitters. With the DFRobot/Wii camera, which does not measure brightness, only the circle size changes. With older firmware the classic circles are shown.
+The gray circle shows where the gun is aiming and the red circle marks the centre of the four emitters. With the DFRobot/Wii camera, size and brightness come from the camera's full data format and are converted to the same scale. With older firmware the classic circles are shown.
 
 <p align="center">
   <img src="assets/lightgun/docs/img/webapp_ir_test.png" alt="IR camera test in the WebApp: three emitters seen, with circles of different size and brightness, and one emitter not seen, marked with a red X" width="70%">
@@ -248,6 +258,7 @@ The gray circle shows where the gun is aiming and the red circle marks the centr
 - **The WebApp does not find the gun's port:** use a USB **data** cable (some cables only charge) and a computer browser with Web Serial, such as Chrome or Edge. Browsers without Web Serial (for example Firefox, Safari or phone browsers) can use the [offline WebApp](#configuration-with-the-webapp) stored in the gun; for a browser too old for both, see the desktop App in [Board Configuration](#board-configuration). On boards with two USB connectors, use the one connected to the ESP32-S3's own USB (OTG): on the DevKitC-1, seen from above with the connectors pointing forward, it is the one on the right, in front of the built-in NeoPixel LED (the board picture in the WebApp's **Board Layout** tab labels it **USB OTG**). Close other WebApp pages, serial monitors and MAMEHOOKER, which can keep the port busy. If the gun was started holding **B**, its serial port is replaced by the offline WebApp network: restart without holding any buttons.
 - **WebApp message "Device Error: Camera not available!":** after a clean installation the camera model is **DFRobot SEN0158 / Wii**. With a PAJ7025R2 or R3, select it in **Gun Settings → CAMERA Model**, set its SPI pins in **Board Layout**, then save and restart. Otherwise check the camera power and that its wires are not swapped or assigned to other functions.
 - **No IR points in the test, or some are missing:** check that the emitters are on and suit the camera (940 nm for DFRobot/Wii, 850 nm for PAJ7025R2/R3), that the camera can see the whole emitter layout, and that the camera sensitivity is not too low. Save the sensitivity before opening the test.
+- **Calibration does not move on to the next target:** in a calibration started from the WebApp or the desktop App, a target shot is accepted only with a green crosshair. Look at the emitters panel in the bottom right corner: an emitter marked with a red X must come back into the camera view (step back if it leaves the view at the screen edges); for a weak one, shown in amber, check the emitter, the distance and the [camera sensitivity](#ir-camera-sensitivity). See [How to calibrate](#how-to-calibrate).
 - **The pointer jumps or shakes:** usually a reflection or another light source (window, lamp, shiny surface) seen as an extra IR point. Look for it in the [IR test](#test-mode), remove or cover it, or lower the [camera sensitivity](#ir-camera-sensitivity). Recalibrate after moving the emitters.
 - **The gun does not pair with the dongle:** plug in the dongle first and wait about 15 seconds, then switch on the gun while it is not connected to the computer by USB (with USB it works wired). After unplugging or restarting the dongle, restart the gun as well. Use one dongle for each gun, and lightgun and dongle firmware from the same release ([dongle guide](Dongle_EN)).
 - **The wireless pedal is not found:** it works only with a gun connected through the dongle. Enable **Wireless pedal**, leave both wired pedal inputs unmapped and save; switch on the pedal before the gun. After restarting the pedal, restart the gun as well.
@@ -265,7 +276,6 @@ Some behaviours are limitations of the system rather than faults: see [Known Lim
 - The firmware is installed through each device's own USB port, not through the dongle or the Wi-Fi configuration page.
 - In the offline WebApp mode over USB, the gun's USB serial port, and therefore MAMEHOOKER, is unavailable until a normal restart.
 - Configuration Apps for firmware older than 7.0.0, including those of the original OpenFIRE project, are not compatible; use the WebApp or the compatible desktop App (see [Board Configuration](#board-configuration)).
-- The DFRobot/Wii camera does not report the brightness of the IR points, so the IR test shows only their size.
 
 ## Technical Details & Assorted Errata
 
@@ -287,4 +297,4 @@ The player number also changes the Start and Select keys (P1: 1 and 5, P2: 2 and
 
 **Wireless play with several guns:** up to four guns can be used wirelessly, each with **its own dongle** and, if you want, its own wireless pedal; each dongle pairs with one gun only. It does not matter which dongle a gun pairs with: the dongle takes on the identity of the gun (name, player number and USB serial number), so the computer always sees P1 as P1. Pairing and the choice of radio channel are automatic, and the dongles may end up on the same channel or on different ones: there is nothing to set.
 
-If you like, set up one gun at a time: plug in the first dongle, wait about 15 seconds, switch on its wireless pedal first, if used, and then the gun; repeat for the next gun. Each dongle then chooses its channel taking into account any interference, including that produced by the dongles and guns already in use, and each wireless pedal pairs with the intended gun, because a pedal pairs with the first gun that searches for it. This is a recommendation, not a requirement.
+If you like, set up one gun at a time: plug in the first dongle, wait about 15 seconds, switch on the first gun and its pedal, then do the same for the next one. Each dongle then chooses its channel taking into account any interference, including that produced by the dongles and guns already in use, and each wireless pedal pairs with the intended gun, because a pedal pairs with the first gun that searches for it. This is a recommendation, not a requirement.
