@@ -214,6 +214,8 @@ Le opzioni disponibili nel menu di pausa semplificato sono le seguenti (dalla pr
 ### Come Calibrare
 *Queste istruzioni si applicano al processo di calibrazione integrato e autonomo della pistola; le schermate di Calibrazione nella WebApp OpenFIRE ESP32 hanno una procedura simile con maggiori informazioni a schermo per guidare l'utente.*
 
+**Prima di iniziare:** mettiti davanti allo schermo, tieni la pistola senza ruotarla attorno alla canna e mira con cura ogni bersaglio.
+
 1. Seleziona il profilo da calibrare (tramite A/B/Start/Select nella modalità Hotkey Pause, o selezionandolo nel Menu Pausa Semplificato) e premi il grilletto per iniziare la calibrazione. In alternativa, puoi avviarla dalla WebApp (scheda *Profili di calibrazione*, pulsanti *Calibra profilo*).
 2. Punta il mirino al centro dello schermo e premi il grilletto mantenendo la mira stabile.
 3. Il cursore si sposterà sui quattro bordi dello schermo; prima in alto, poi in basso, a sinistra e a destra. Spara sul bordo dello schermo nel punto esatto in cui si trova il cursore.
