@@ -34,7 +34,7 @@ Per far "comunicare" MAMEHOOKER con la gun, dovrai assicurarti che la porta COM 
   * Quando hai finito, clicca su **OK** nella finestra delle impostazioni Avanzate, e **OK** sulla finestra delle proprietà del driver.
 
 * **Per impostare una porta COM su Linux:**
-  * Il Wineprefix in cui è in esecuzione Mamehooker deve semplicemente avere queste chiavi di registro assegnate nel Registro di Wine, in `HKEY_LOCAL_MACHINE\Software\Wine\Ports` - dove `ttyACM#` è il dispositivo seriale di Arduino, e `ttyS0` è integrato in Linux per impostazione predefinita (e normalmente prende il posto della COM1, da qui la necessità di ridefinirle hier).
+  * Il Wineprefix in cui è in esecuzione Mamehooker deve semplicemente avere queste chiavi di registro assegnate nel Registro di Wine, in `HKEY_LOCAL_MACHINE\Software\Wine\Ports` - dove `ttyACM#` è il dispositivo seriale di Arduino, e `ttyS0` è integrato in Linux per impostazione predefinita (e normalmente prende il posto della COM1, da qui la necessità di ridefinirle qui).
 ![WineReg](assets/docs/img/mamehooker/133f88b9ed.png)
 
 Se stai usando questo sistema con gli output forniti da DemulShooter (assicurati che gli *Outputs* siano abilitati in `DemulShooter_GUI.exe`), Mamehooker *deve essere avviato e avere la sua icona nella barra delle applicazioni prima* che parta DS, seguito dal gioco.
@@ -175,7 +175,7 @@ Questi impostano diversi parametri sulla gun per dirle come dovrebbe comportarsi
    * `x2` - Modalità Pulsante Fuori Schermo abilitata (ovvero premere il grilletto fuori schermo genera un Clic Destro invece di un Clic Sinistro)
    * `x3` - Sparo normale (*sempre attivo quando la Modalità Pulsante Fuori Schermo non è impostata in OpenFIRE*)
  * `M2` - Mappatura Pedale
-   * `x0` - Pulsante Separato (como mappato)
+   * `x0` - Pulsante Separato (come mappato)
    * `x1` - Come Mouse Destro
    * `x2` - Come Mouse Centrale (**Esclusiva OpenFIRE**)
  * `M3` - Correzione Aspect Ratio
@@ -235,7 +235,7 @@ Questi sono i comandi che attiveranno/disattiveranno direttamente le periferiche
    * `Ax#` - Nuovo Conteggio Munizioni
    * `Lx#` - Nuovo Conteggio Vite
 
-I segnali di accensione/spegnimento delle periferiche sono semplici (tenendo presente che i Solenoidi si spegneranno forzatamente dopo un tempo preimpostato di attivazione), ma la parte degli impulsi (pulses) corrisponde a quanto la gun stessa dovrebbe "pulsare" su quella specifica periferica in autonomia - o l'azione di incremento/decremento (rampa) automatica di ciascun bit, dove appropriato. OpenFIRE supports tutti questi comandi, con gli eventi LED che si riflettono nei LED a 4 pin, nei NeoPixel integrati sulla scheda e nei NeoPixel esterni *che non sono impostati come statici*.
+I segnali di accensione/spegnimento delle periferiche sono semplici (tenendo presente che i Solenoidi si spegneranno forzatamente dopo un tempo preimpostato di attivazione), ma la parte degli impulsi (pulses) corrisponde a quanto la gun stessa dovrebbe "pulsare" su quella specifica periferica in autonomia - o l'azione di incremento/decremento (rampa) automatica di ciascun bit, dove appropriato. OpenFIRE supporta tutti questi comandi, con gli eventi LED che si riflettono nei LED a 4 pin, nei NeoPixel integrati sulla scheda e nei NeoPixel esterni *che non sono impostati come statici*.
 
 Questi comandi possono essere combinati - quindi se vuoi avere un comando che tiri il solenoide e avvii anche il motore, scriverai il comando così:
 ```
