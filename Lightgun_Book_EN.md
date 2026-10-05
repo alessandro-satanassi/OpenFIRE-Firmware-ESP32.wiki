@@ -194,7 +194,7 @@ Available options in simple pause menu are as follows, from first option to last
 ### How to calibrate
 ##### These instructions apply to the standalone on-board calibration process; the Calibration screens in the OpenFIRE WebApp have a similar procedure with more info to guide the user through the process.
 
-**Before you start:** stand in front of the screen, hold the gun without rotating it around the barrel, and aim carefully at each target.
+**Before you start:** stand in front of the centre of the screen, hold the gun without rotating it around the barrel, and aim carefully at each target. In the WebApp and desktop App, this posture reminder stays above the bottom instructions throughout calibration, including final aiming verification.
 
 1. Select the profile to calibrate - either through pressing A/B/Start/Select in the Hotkey Pause Mode, or selecting in the Simple Pause Menu - and pull the trigger to begin calibration. Alternatively, calibration can be started from the WebApp (*Calibration Profiles* tab, *Calibrate Profile* buttons). 
 2. Shoot the pointer at center of the screen and press the trigger while keeping a steady aim.
