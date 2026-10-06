@@ -203,7 +203,7 @@ Available options in simple pause menu are as follows, from first option to last
 5. The new calibration profile will be applied and you'll be able to test the tracking. A good sign of a good calibration is maintaining as close to line-of-sight accuracy as possible when aiming at the screen edges and corners.
    - If the calibration is good, pull the trigger to confirm.
    - If you want to start calibration over, press the A or B button in cali verification to restart from the center point in Step 2.
-   - Calibration can be canceled outright by pressing C/Reload at any time, or the A/B buttons any time before cali verification.
+   - Calibration can be canceled outright by pressing C/Reload at any time, or the A/B buttons any time before cali verification (during the first calibration after a clean installation, these buttons do not cancel the procedure; in the WebApp or desktop App, you can still cancel by closing the calibration window).
 
 **Moving cursor in standalone calibration.** By default, the mouse pointer continuously traces a small circle while waiting for each target shot. At the centre of the screen, aim at the centre of the circle; at the four edges, aim at its point of contact with the edge. The animation stops while travelling to the next target and during final aiming verification. It does not change the calibration calculations or the calibration interface in the WebApp or desktop App.
 
