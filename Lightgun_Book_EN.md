@@ -197,13 +197,15 @@ Available options in simple pause menu are as follows, from first option to last
 **Before you start:** stand in front of the centre of the screen, hold the gun without rotating it around the barrel, and aim carefully at each target. In the WebApp and desktop App, this posture reminder stays above the bottom instructions throughout calibration, including final aiming verification.
 
 1. Select the profile to calibrate - either through pressing A/B/Start/Select in the Hotkey Pause Mode, or selecting in the Simple Pause Menu - and pull the trigger to begin calibration. Alternatively, calibration can be started from the WebApp (*Calibration Profiles* tab, *Calibrate Profile* buttons). 
-2. Shoot the pointer at center of the screen and press the trigger while keeping a steady aim.
-3. The mouse should move to the four edges of the screen; first topmost, bottommost, leftmost, rightmost. Shoot the edge of the screen where the cursor is at.
-4. When the cursor returns to the center, shoot the cursor to finish calibration.
+2. Aim at the centre of the screen and pull the trigger while keeping a steady aim.
+3. The cursor moves to the four edges of the screen: top, bottom, left, right. At each edge it draws a small circle tangent to the edge. Shoot the point where the circle touches the screen edge, **not the centre of that circle**.
+4. When the cursor returns to the centre of the screen, aim at the centre of its small circle and shoot to finish calibration.
 5. The new calibration profile will be applied and you'll be able to test the tracking. A good sign of a good calibration is maintaining as close to line-of-sight accuracy as possible when aiming at the screen edges and corners.
    - If the calibration is good, pull the trigger to confirm.
    - If you want to start calibration over, press the A or B button in cali verification to restart from the center point in Step 2.
    - Calibration can be canceled outright by pressing C/Reload at any time, or the A/B buttons any time before cali verification.
+
+**Moving cursor in standalone calibration.** By default, the mouse pointer continuously traces a small circle while waiting for each target shot. At the centre of the screen, aim at the centre of the circle; at the four edges, aim at its point of contact with the edge. The animation stops while travelling to the next target and during final aiming verification. It does not change the calibration calculations or the calibration interface in the WebApp or desktop App.
 
 **Calibration guidance on the OLED.** If an SSD1306 display is fitted and enabled, the top status bar remains visible and the area below guides calibration. The display instructions are always in English.
 
