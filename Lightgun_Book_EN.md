@@ -205,6 +205,14 @@ Available options in simple pause menu are as follows, from first option to last
    - If you want to start calibration over, press the A or B button in cali verification to restart from the center point in Step 2.
    - Calibration can be canceled outright by pressing C/Reload at any time, or the A/B buttons any time before cali verification.
 
+**Calibration guidance on the OLED.** If an SSD1306 display is fitted and enabled, the top status bar remains visible and the area below guides calibration. The display instructions are always in English.
+
+- **Where to aim:** a small TV outline and crosshair indicate the target position on your monitor, not your live aim. Progress runs from **1/6** to **6/6**, in this order: `CENTER`, `TOP`, `BOTTOM`, `LEFT`, `RIGHT`, `CENTER` (final centre). `SHOOT` tells you to shoot the target.
+- **Final verification:** after the sixth target, `CHECK AIM` asks you to check your aim on the monitor. `TRIGGER: CONFIRM` means pull the trigger to confirm; `A/B: REPEAT` means press A or B to repeat calibration.
+- **IR points:** white points remain visible over the instructions during calibration and verification. They show both detected and reconstructed emitter positions, without distinguishing between them: four points do not necessarily mean that all four emitters are actually visible to the camera.
+
+These are visual aids only: the calibration sequence, buttons and saving procedure described in this guide are unchanged.
+
 **Calibration from the WebApp or the desktop App.** With firmware 7.0.0, the calibration window started from the WebApp (or from the compatible desktop App) also checks the IR emitters before every target shot:
 - **Crosshair colour:** red when the camera does not see all four emitters; otherwise it follows the brightness of the weakest emitter on a continuous scale, from red through orange and a light yellow-green to full green, without sudden changes.
 - **Crosshair highlight:** a thin dashed outer ring slowly rotates in the same dynamic colour as the crosshair, without pulsing or changing brightness. The original crosshair stays still and keeps its size and position, also at the screen edges. The coloured outer ring is absent during aiming verification and stays still in the WebApp when the system asks for reduced motion.
