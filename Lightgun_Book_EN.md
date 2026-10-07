@@ -264,7 +264,7 @@ With firmware 7.0.0, each emitter circle also shows what the camera measures:
 - **Fill:** brightest at the centre (peak brightness of the spot) and fading towards the edge (average brightness). A full circle means a bright, well detected LED; an almost empty circle means a weak LED close to the detection limit.
 - **Dashed circle with a red X:** that emitter is not seen by the camera; its position is only estimated.
 
-The gray circle shows where the gun is aiming and the red circle marks the centre of the four emitters. With the DFRobot/Wii camera, size and brightness come from the camera's full data format and are converted to the same scale. With older firmware the classic circles are shown.
+The gray crosshair shows where the gun is aiming and the red circle marks the centre of the four emitters. The bottom-left legend explains the symbols, brightness and size of the IR points; the layout used by the test (Square or Diamond) is underlined. Green and cyan identify emitter positions, not signal quality. With the DFRobot/Wii camera, size and brightness come from the camera's full data format and are converted to the same scale. With older firmware the classic emitter circles are shown.
 
 <p align="center">
   <img src="assets/lightgun/docs/img/webapp_ir_test.png" alt="IR camera test in the WebApp: three emitters seen, with circles of different size and brightness, and one emitter not seen, marked with a red X" width="70%">

@@ -293,7 +293,7 @@ Con il firmware 7.0.0 ogni cerchio degli emettitori mostra anche ciò che la tel
 - **Riempimento:** più intenso al centro (luminosità di picco della macchia) e sfumato verso il bordo (luminosità media). Un cerchio pieno indica un LED luminoso e ben rilevato; un cerchio quasi vuoto indica un LED debole, vicino al limite di rilevamento.
 - **Cerchio tratteggiato con una X rossa:** quell'emettitore non è visto dalla telecamera; la sua posizione è solo stimata.
 
-Il cerchio grigio indica dove sta puntando la pistola e il cerchio rosso il centro dei quattro emettitori. Con la telecamera DFRobot/Wii dimensione e luminosità arrivano dal formato dati completo della telecamera e sono convertite sulla stessa scala. Con firmware precedenti vengono mostrati i cerchi classici.
+Il mirino grigio indica dove sta puntando la pistola e il cerchio rosso il centro dei quattro emettitori. La legenda in basso a sinistra spiega i simboli, la luminosità e la dimensione dei punti IR; il layout utilizzato dal test (Square o Diamond) è sottolineato. Verde e ciano indicano la posizione degli emettitori, non la qualità del segnale. Con la telecamera DFRobot/Wii dimensione e luminosità arrivano dal formato dati completo della telecamera e sono convertite sulla stessa scala. Con firmware precedenti vengono mostrati i cerchi classici degli emettitori.
 
 <p align="center">
   <img src="assets/lightgun/docs/img/webapp_ir_test.png" alt="Test della telecamera IR nella WebApp: tre emettitori visti, con cerchi di dimensione e luminosità diverse, e un emettitore non visto, segnato con una X rossa" width="70%">
