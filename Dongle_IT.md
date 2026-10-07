@@ -1,49 +1,46 @@
 # Dongle Firmware (ESP32-S3)
 
-Il dongle permette di giocare senza fili: si inserisce in una porta USB del PC e la lightgun vi si collega tramite il protocollo wireless ESP-NOW dell'ESP32. Funziona su una scheda ESP32-S3 e lavora insieme al firmware OpenFIRE ESP32 della lightgun.
-Il codice è strutturato per rilevare automaticamente le lightgun e configurarsi in modo autonomo.
-La trasmissione tra lightgun e dongle è bidirezionale, consentendo di utilizzare la lightgun come se fosse connessa direttamente al PC via USB.
-Il PC non rileva alcuna differenza tra una connessione diretta tramite USB e una connessione wireless tramite dongle.
+Il dongle è ciò che permette di giocare senza fili. Inseriscilo in una porta USB del computer, accendi la pistola, e i due si trovano da soli tramite la radio ESP-NOW dell'ESP32. I dati viaggiano in entrambe le direzioni, force feedback e configurazione compresi, quindi il computer vede esattamente la stessa pistola che vedrebbe con il cavo USB: stessi dispositivi, stesso aggiornamento a 209 Hz, nessun driver.
 
 ## Hardware Supportato e Cablaggio
 
-Per realizzare il ricevitore Dongle, puoi optare per due strade: utilizzare una "chiavetta" pre-assemblata (la scelta più rapida e consigliata) oppure autocostruire il ricevitore partendo da una scheda di sviluppo standard.
+Ci sono due modi per avere un dongle: una chiavetta USB già pronta (la scelta più rapida e consigliata) oppure una scheda di sviluppo standard cablata da te.
 
-### 1. Soluzioni "Plug & Play" (Nessuna saldatura)
+### 1. Soluzioni "Plug & Play" (Senza saldature)
 
-Queste schede sono progettate con un connettore USB integrato direttamente nel PCB o dispongono di una porta USB maschio pronta all'uso. Non richiedono alcun tipo di saldatura o cablaggio hardware aggiuntivo.
+Queste chiavette hanno il connettore USB direttamente sulla scheda: installi il firmware e le inserisci. Niente saldature, niente cablaggi.
 
-* **LILYGO T-Dongle-S3:** Ottima scelta. È compatta, dispone di un guscio in plastica e di un piccolo display LCD a colori integrato che il firmware utilizza per mostrare lo stato della connessione e il logo del progetto.
-* **ESP32-S3 Pocket Dongle S3:** Un'altra eccellente alternativa pre-assemblata, anch'essa dotata di schermo e immediatamente pronta per essere collegata al PC o all'hub USB.
+* **LILYGO T-Dongle-S3:** un'ottima scelta. Compatta, con involucro in plastica e un piccolo display a colori che mostra lo stato della connessione e il logo del progetto.
+* **ESP32-S3 Pocket Dongle S3:** un'altra ottima soluzione già pronta, anch'essa con display, da inserire nel computer o in un hub USB.
 
 <table width="100%">
   <tr>
     <th width="33%" align="center">LILYGO T-Dongle-S3</th>
     <th width="33%" align="center">ESP32-S3 Pocket Dongle S3</th>
-    <th width="33%" align="center">Esempio Installazione</th>
+    <th width="33%" align="center">Esempio di Installazione</th>
   </tr>
   <tr>
     <td align="center"><img src="assets/dongle/docs/board_scheme/LILYGO-T-Dongle-S3-ESP32-S3.svg" width="100%" alt="LILYGO T-Dongle-S3"></td>
     <td align="center"><img src="assets/dongle/docs/board_scheme/esp32-s3-pocket-dongle-s3.svg" width="100%" alt="Pocket Dongle S3"></td>
-    <td align="center"><img src="assets/dongle/docs/img/dongle_on_PC.jpg" width="100%" alt="Esempio Dongle su PC"></td>
+    <td align="center"><img src="assets/dongle/docs/img/dongle_on_PC.jpg" width="100%" alt="Esempio dongle su PC"></td>
   </tr>
 </table>
 
-### 2. Soluzione "Fai-da-te" (Cablaggio su schede di sviluppo standard)
-Se preferisci utilizzare una scheda di sviluppo standard o vuoi integrare il ricevitore all'interno di un tuo case personalizzato, puoi utilizzare board come la **Waveshare ESP32-S3-PICO**, la compattissima **Waveshare ESP32-S3-ZERO** o la classica **ESP32-S3-DevKitC-1**.
+### 2. Soluzione "Fai-Da-Te" (Cablaggio su schede di sviluppo standard)
+Per usare una scheda standard, o per inserire il ricevitore in un involucro tuo, puoi usare la **Waveshare ESP32-S3-PICO**, la piccolissima **Waveshare ESP32-S3-ZERO** o la classica **ESP32-S3-DevKitC-1**.
 
-Essendo schede generiche, **dovrai usare un cavo USB per collegare la board al PC** (lo stesso che userai per programmarle) per la comunicazione dati (USB OTG) / alimentazione.
+Queste schede si collegano al computer con un cavo USB, lo stesso usato per programmarle, che porta sia l'alimentazione sia i dati (porta USB OTG).
 
-**Antenna:** lascia libera una piccola area intorno all'antenna della scheda (l'antenna stampata all'estremità del modulo ESP32-S3). Non far passare fili sopra o a ridosso e non coprirla con parti metalliche: fili che toccano l'antenna riducono molto la portata e l'affidabilità del collegamento wireless.
+**Antenna:** lascia libera una piccola area intorno all'antenna della scheda (l'antenna stampata all'estremità del modulo ESP32-S3). Non far passare fili sopra o a ridosso e non coprirla con metallo: fili che toccano l'antenna riducono molto la portata e l'affidabilità del collegamento wireless.
 
 | Componente Opzionale | Immagine |
 | :--- | :---: |
-| Per la visualizzazione delle informazioni si può utilizzare un **Display a colori LCD 160x80 IPS - 0,96 pollici - ST7735**. | <img src="assets/dongle/docs/img/IPS_0_96_pollici_TFT_display_LCD_ST7735_80x160.png" width="160" alt="Display ST7735 0.96 pollici"> |
+| Per mostrare le informazioni puoi aggiungere un **display LCD IPS a colori 160x80 - 0,96 pollici - ST7735**. | <img src="assets/dongle/docs/img/IPS_0_96_pollici_TFT_display_LCD_ST7735_80x160.png" width="160" alt="Display ST7735 0,96 pollici"> |
 
 > [!NOTE]
-> **Non è obbligatorio connettere un display, ma è fortemente consigliato in quanto permette di visualizzare informazioni utili quali il player assegnato, il nome della lightgun connessa, lo stato della rete, ecc.**
+> **Il display è facoltativo ma vivamente consigliato: mostra a colpo d'occhio il giocatore assegnato, il nome della pistola collegata e lo stato della connessione.**
 
-Ecco i pinout delle varie schede per l'utilizzo come ricevitore Dongle:
+Pinout delle schede supportate per l'uso come dongle:
 
 | Waveshare ESP32-S3-PICO | Waveshare ESP32-S3-ZERO | ESP32-S3-DevKitC-1 |
 | :---: | :---: | :---: |
@@ -52,64 +49,61 @@ Ecco i pinout delle varie schede per l'utilizzo come ricevitore Dongle:
 <br>
 
 <p align="center">
-  <b>Esempio pratico di cablaggio su Breadboard (Waveshare ESP32-S3-PICO):</b><br><br>
-  <img src="assets/dongle/docs/img/dongle_PICO_bb.png" width="80%" alt="Schema di collegamento su breadboard per Dongle PICO">
+  <b>Esempio di cablaggio su breadboard (Waveshare ESP32-S3-PICO):</b><br><br>
+  <img src="assets/dongle/docs/img/dongle_PICO_bb.png" width="80%" alt="Schema di cablaggio su breadboard per Dongle PICO">
 </p>
 
 ---
 
 ## Installazione e Flashing del Firmware
 
-Nel Web Flasher scegli **Dongle**, la scheda esatta e la sua variante flash/PSRAM. Usa il firmware della stessa release della lightgun (7.0.0). Installa il firmware dalla porta USB del dispositivo stesso: le combinazioni Grilletto + A / B all’avvio della lightgun non si applicano a questa scheda. Se serve la modalità download, usa i suoi comandi fisici BOOT/RESET.
+Nel Web Flasher scegli **Dongle**, la tua scheda esatta e la sua variante flash/PSRAM. Usa firmware della stessa release della pistola (7.0.0). Il dongle si programma tramite la sua porta USB; le scorciatoie all'avvio della pistola (Grilletto + A e B) non valgono per il dongle, quindi se non entra da solo in modalità aggiornamento usa i suoi pulsanti BOOT/RESET.
 
-####  WEB FLASHER (Consigliato per qualsiasi utente)
-Il modo più semplice, veloce e sicuro per installare o aggiornare il firmware. Non richiede l'installazione di driver o software esterni: viene eseguito interamente dal tuo browser.
-* **Requisiti:** PC/Mac con Google Chrome, Microsoft Edge o Opera.
+#### WEB FLASHER (Consigliato per qualsiasi utente)
+Il modo più semplice, veloce e sicuro per installare o aggiornare il firmware. Niente da installare: funziona nel browser.
+* **Requisiti:** un computer con Google Chrome, Microsoft Edge o Opera.
 
 **[AVVIA OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it)**
 
 ---
 
 #### *PER UTENTI ESPERTI:*
-Se il tuo browser non supporta il Web Flasher, o se preferisci procedere tramite riga di comando o tool esterni, puoi scaricare ed installare i file specifici.
-
-Il processo di caricamento del firmware (flashing) è identico a quello previsto per la Lightgun. 
+Se il tuo browser non supporta il Web Flasher, o preferisci la riga di comando, puoi installare manualmente i file del firmware, esattamente come per la pistola.
 
 ### Procedura Semplificata con Script
-Questo è il metodo più veloce e non richiede l'installazione di software aggiuntivi sul computer.
+Il metodo più veloce, senza nient'altro da installare sul computer.
 
 1. Vai alla pagina delle **[Releases](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/releases)**.
-2. Scarica lo ZIP "Procedura Semplificata" relativo al tuo specifico modello di ricevitore e al tuo sistema operativo (es. `OpenFIRE-DONGLE-LILYGO_T_DONGLE_S3-windows-64bit.zip`). 
-   > *Attenzione: assicurati di scegliere il file esatto per la tua scheda.*
-3. Estrai l'intero contenuto dell'archivio ZIP in una cartella sul tuo PC.
-4. Collega il dispositivo al PC tramite porta USB.
-5. Esegui lo script `flash_firmware` (su Windows sarà il file `.bat`) e segui le istruzioni a schermo.
+2. Scarica lo ZIP "Procedura Semplificata" per il tuo ricevitore e il tuo sistema operativo (es. `OpenFIRE-DONGLE-LILYGO_T_DONGLE_S3-windows-64bit.zip`).
+   > *Assicurati di scegliere il file della tua scheda esatta.*
+3. Estrai tutto lo ZIP in una cartella del computer.
+4. Inserisci il dongle nel computer.
+5. Esegui lo script `flash_firmware` (`.bat` su Windows, `.sh` su Linux e macOS) e segui le istruzioni a schermo.
 
-### Risoluzione dei Problemi (Troubleshooting)
-* **Il Flashing non parte (Connecting...):** Alcune schede e dongle USB possono essere restii a entrare automaticamente in modalità download. Se lo script si blocca ripetendo la scritta `Connecting...`, tieni premuto il piccolo pulsante fisico **BOOT** (o `B`) presente sul dispositivo finché l'installazione non inizia.
-* **Falso Positivo Antivirus (Windows):** Lo script utilizza l'utility `esptool.exe` originale di Espressif. Alcuni software antivirus potrebbero bloccarlo o segnalarlo come falso positivo. Il file è sicuro al 100%; potresti doverlo aggiungere momentaneamente alle eccezioni.
-* **Installazione Manuale:** Per gli utenti avanzati, nella pagina delle Release sono forniti anche i singoli file `.bin` da flashare manualmente utilizzando tool grafici come NodeMCU PyFlasher.
+### Risoluzione dei Problemi
+* **L'installazione non parte (`Connecting...`):** alcune schede e chiavette non entrano da sole in modalità aggiornamento. Se lo script continua a ripetere `Connecting...`, tieni premuto il piccolo pulsante **BOOT** (o `B`) del dispositivo finché l'installazione non parte.
+* **Falso positivo dell'antivirus (Windows):** lo script usa l'`esptool.exe` originale di Espressif, che alcuni antivirus possono bloccare o segnalare. Scarica il pacchetto dalla pagina Releases ufficiale e verificane la provenienza prima di consentirne l'esecuzione; non disattivare l'antivirus globalmente.
+* **Installazione manuale:** nella pagina Releases c'è anche il singolo file `.bin` di ogni scheda, per esptool o programmi grafici come NodeMCU PyFlasher (indirizzo `0x0`).
 
 ---
 
 ## Sequenza di Avvio e Sincronizzazione (Pairing)
 
-**Configurazione nella 7.0.0:** dopo l’associazione, apri la [WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it) con Chrome o Edge su computer e seleziona la porta seriale del dongle per configurare la lightgun senza fili. Le impostazioni appartengono alla lightgun: non si tratta di un aggiornamento firmware attraverso il dongle. Chiudi gli altri programmi che usano la stessa porta prima di collegarti.
+**Configurare la pistola tramite il dongle:** con la pistola associata, apri la [WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it) con Chrome o Edge su computer e scegli la porta seriale del dongle: configuri la pistola senza fili, come se fosse collegata via cavo. Il firmware invece si installa sempre dalla porta USB di ciascun dispositivo. Chiudi prima gli altri programmi che usano la stessa porta.
 
-Il Dongle è stato programmato per operare in modo del tutto invisibile all'utente. Non ci sono pulsanti da premere per avviare la ricerca: fa tutto da solo.
+Il dongle non richiede pulsanti né impostazioni: fa tutto da solo. Quando lo inserisci nel computer:
 
-Ecco cosa succede quando lo inserisci nella porta USB del PC:
-
-1. **Scansione Ambientale (Smart Channel Selection):** Appena alimentato, il Dongle analizza silenziosamente lo spettro radio dell'ambiente circostante. Seleziona in automatico il canale Wi-Fi con il minor numero di interferenze per garantire la connessione più stabile possibile (il processo dura circa 15 secondi; se è presente un display, vedrai indicate le varie fasi a schermo).
-2. **Modalità Ascolto:** Una volta scelto il canale, il Dongle si mette in ascolto in attesa di una Lightgun che trasmetta la sua presenza *(se il tuo dongle ha un display, vedrai un'icona di ricerca o di attesa)*.
-3. **Associazione (Pairing):** Quando accendi la Lightgun in modalità wireless, questa invia un segnale per pubblicizzare la sua presenza al fine di connettersi a un dongle libero. Il Dongle la rileva e i due dispositivi si "agganciano" in via esclusiva.
-4. **Operatività:** Da questo momento, il Dongle inizierà a tradurre i pacchetti ESP-NOW in arrivo dalla pistola in comandi HID standard (Mouse, Tastiera, Gamepad), gestendo inoltre la comunicazione sulla porta seriale bidirezionale. Il PC gestirà il dispositivo esattamente come se fosse un normale controller cablato.
-5. **Riconnessione Veloce:** Se per qualche motivo spegni la pistola, ma lasci il Dongle (già accoppiato) regolarmente inserito e acceso nel PC, non appena riaccenderai la lightgun la riconnessione sarà istantanea.
+1. **Scelta del canale:** il dongle controlla i canali radio intorno a sé e sceglie quello con meno interferenze (circa 15 secondi; con un display puoi seguire le fasi a schermo).
+2. **Attesa:** poi resta in attesa di una pistola *(con un display vedi un'icona di ricerca o di attesa)*.
+3. **Associazione:** quando accendi la pistola senza il cavo USB, questa si annuncia; il primo dongle libero risponde e i due si associano in modo esclusivo.
+4. **Gioco:** da questo momento il dongle trasforma i dati della pistola in normali comandi di mouse, tastiera e gamepad, e trasporta anche la porta seriale. Il computer gestisce la pistola esattamente come un controller cablato.
+5. **Riconnessione rapida:** se spegni la pistola lasciando il dongle inserito, alla riaccensione si ricollega quasi all'istante.
 
 > [!TIP]
-> **Ordine di accensione consigliato:** 1) inserisci il Dongle nel PC e attendi circa 15 secondi, finché si mette in ascolto; 2) accendi il pedale wireless, se lo usi; 3) accendi la Lightgun, senza il suo cavo USB collegato al computer. Con più pistole (fino a quattro) serve un Dongle per ogni pistola: vedi [più pistole](Lightgun_Book_IT#modifica-dell-id-usb-per-pistole-multiple-italiano).
+> **Ordine di accensione consigliato:** 1) inserisci il dongle e attendi circa 15 secondi, finché è in attesa di una pistola; 2) accendi il pedale wireless, se lo usi; 3) accendi la pistola, senza il cavo USB collegato al computer. Con più pistole (fino a quattro) usa un dongle per ogni pistola: vedi [più pistole](Lightgun_Book_IT#modifica-dell-id-usb-per-pistole-multiple-italiano).
 
 > [!IMPORTANT]
-> **Riavvio del Dongle e nuovo Pairing**
-> Ogni volta che scolleghi e ricolleghi il Dongle dal PC, questo resetta la sua memoria e fa ripartire l'intera sequenza dal Punto 1, rendendosi pronto a collegarsi a un'altra lightgun (o alla stessa, ma tramite una procedura di pairing completa).
-> *Di conseguenza, in caso di riavvio del Dongle, dovrai necessariamente **spegnere e riaccendere anche la tua Lightgun** per forzarla a trasmettere di nuovo il segnale iniziale di connessione.*
+> **Riavvio del dongle e nuova associazione**
+>
+> Ogni volta che il dongle viene scollegato e ricollegato, riparte dal passo 1, pronto ad associarsi a qualsiasi pistola (anche la stessa, con una nuova associazione).
+> *Quindi, dopo aver riavviato il dongle, **spegni e riaccendi anche la pistola**, perché torni a cercare un dongle.*

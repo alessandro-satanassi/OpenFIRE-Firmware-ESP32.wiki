@@ -1,6 +1,6 @@
 # MAMEHOOKER Documentation
 
-**OpenFIRE ESP32 7.0.0:** these game/serial commands remain separate from the new configuration App protocol. Disconnect the configuration App before using the same serial port. Start the lightgun normally for direct USB serial: the special offline WebApp USB NCM mode replaces that port with a network interface. The paired dongle retains its serial port.
+> **OpenFIRE ESP32 7.0.0:** these commands work exactly as in the original OpenFIRE. They reach the gun through its serial port: the gun's own USB port, or its dongle's port when it plays wirelessly. Only one program can use the port at a time, so close the WebApp first. Start the gun normally: in the offline WebApp mode (B held at startup) its USB serial port is not available.
 
 
 *... from the original [OpenFIRE wiki](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware/wiki/MAMEHOOKER-Documentation) project repository:*

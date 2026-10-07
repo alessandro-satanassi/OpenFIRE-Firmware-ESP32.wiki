@@ -1,92 +1,87 @@
 # Pedal Firmware (ESP32-S3)
 
-Il pedale wireless è pensato per i giochi arcade di tipo "cover shooter", come la serie *Time Crisis*, in cui il pedale serve a mettersi al riparo e a uscire per sparare. 
-Operando in modalità completamente senza fili, consente all'utente di posizionarlo liberamente sul pavimento, eliminando qualsiasi fastidioso vincolo fisico con il PC o con la pistola. Per soddisfare i severi requisiti di reattività imposti dai giochi arcade, il pedale sfrutta la potenza del protocollo ESP-NOW, garantendo latenze bassissime. 
-Il sistema è totalmente "Plug & Play" e non richiede alcun software di gestione aggiuntivo: la Lightgun riceve istantaneamente il segnale wireless dal pedale e lo traduce in un input standard, esattamente come se quest'ultimo fosse collegato fisicamente via cavo.
+Il pedale wireless è pensato per i cover shooter arcade come la serie *Time Crisis*, dove premi il pedale per uscire allo scoperto e sparare e lo rilasci per ripararti. Senza cavo puoi metterlo dove vuoi sul pavimento, e la radio ESP-NOW mantiene la risposta rapida quanto questi giochi richiedono. Sul computer non c'è nulla da configurare: la pistola riceve le pressioni del pedale e le inoltra come se il pedale fosse collegato a lei via cavo.
 
 ## Hardware Supportato e Cablaggio
 
-Per realizzare il Pedale Wireless, dovrai cablare i componenti su una scheda di sviluppo standard. Puoi utilizzare board come la compattissima **Waveshare ESP32-S3-ZERO** (la più consigliata per motivi di spazio all'interno dello chassis del pedale), la **Waveshare ESP32-S3-PICO** o la classica **ESP32-S3-DevKitC-1**.
+Il pedale si costruisce su una scheda di sviluppo standard. La piccolissima **Waveshare ESP32-S3-ZERO** è la più adatta da inserire in un pedale; funzionano anche la **Waveshare ESP32-S3-PICO** e la classica **ESP32-S3-DevKitC-1**.
 
-**Antenna:** lascia libera una piccola area intorno all'antenna della scheda (l'antenna stampata all'estremità del modulo ESP32-S3). Non far passare fili sopra o a ridosso e non coprirla con parti metalliche: fili che toccano l'antenna riducono molto la portata e l'affidabilità del collegamento wireless.
+**Antenna:** lascia libera una piccola area intorno all'antenna della scheda (l'antenna stampata all'estremità del modulo ESP32-S3). Non far passare fili sopra o a ridosso e non coprirla con metallo: fili che toccano l'antenna riducono molto la portata e l'affidabilità del collegamento wireless.
 
 ### Componenti del Pedale
 
-Il firmware gestisce fino a due pedali fisici e fornisce un feedback visivo tramite 4 LED.
+Il firmware gestisce fino a due pedali e mostra il suo stato su 4 LED.
 
-| Componente | Tipologia | Descrizione |
+| Componente | Tipo | Descrizione |
 | :--- | :---: | :--- |
-| **Pedale 1 (Principale)** | **Obbligatorio** | Il microswitch o pulsante fisico del pedale. Senza questo ingresso, il dispositivo non ha utilità. |
-| **Pedale 2 (Secondario)** | *Opzionale* | Un secondo ingresso per configurazioni a doppio pedale (es. per titoli arcade specifici o funzioni extra). |
-| **4x LED di Stato** | *Opzionali* | Quattro LED standard per visualizzare lo stato dell'avvio, la ricerca e l'avvenuta connessione. |
+| **Pedale 1 (Principale)** | **Obbligatorio** | L'interruttore azionato dal pedale principale. |
+| **Pedale 2 (Secondario)** | *Opzionale* | Un secondo ingresso, per i giochi che usano due pedali o per una funzione in più. |
+| **4x LED di Stato** | *Opzionali* | Quattro LED standard che mostrano avvio, ricerca e connessione, poi il numero del giocatore. |
 
 > [!NOTE]
-> **I LED e il secondo pedale non sono obbligatori per il funzionamento di base.** Se decidi di ometterli, assicurati comunque di non collegare i relativi contatti. 
+> **I LED e il secondo pedale sono facoltativi.** Se non li monti, lascia semplicemente scollegati i relativi pin.
 
-Ecco gli schemi grafici delle varie schede per l'utilizzo come Pedale:
+Pinout delle schede supportate per l'uso come pedale:
 
 | Waveshare ESP32-S3-PICO | Waveshare ESP32-S3-ZERO | ESP32-S3-DevKitC-1 |
 | :---: | :---: | :---: |
-| <img src="assets/pedal/docs/board_scheme/PEDAL-esp32-s3-pico.svg" width="100%" alt="Pinout Pedal PICO"> | <img src="assets/pedal/docs/board_scheme/PEDAL-esp32-s3-zero.svg" width="100%" alt="Pinout Pedal ZERO"> | <img src="assets/pedal/docs/board_scheme/PEDAL-ESP32S3-Devkit-C.svg" width="100%" alt="Pinout Pedal DevKitC"> |
+| <img src="assets/pedal/docs/board_scheme/PEDAL-esp32-s3-pico.svg" width="100%" alt="Pinout Pedale PICO"> | <img src="assets/pedal/docs/board_scheme/PEDAL-esp32-s3-zero.svg" width="100%" alt="Pinout Pedale ZERO"> | <img src="assets/pedal/docs/board_scheme/PEDAL-ESP32S3-Devkit-C.svg" width="100%" alt="Pinout Pedale DevKitC"> |
 
 <br>
 
 <p align="center">
-  <b>Esempio pratico di cablaggio su Breadboard (Waveshare ESP32-S3-ZERO):</b><br><br>
-  <img src="assets/pedal/docs/img/pedal_bb.png" width="80%" alt="Schema di collegamento su breadboard per Pedal ZERO">
+  <b>Esempio di cablaggio su breadboard (Waveshare ESP32-S3-ZERO):</b><br><br>
+  <img src="assets/pedal/docs/img/pedal_bb.png" width="80%" alt="Schema di cablaggio su breadboard per Pedale ZERO">
 </p>
 
 ---
 
 ## Installazione e Flashing del Firmware
 
-Nel Web Flasher scegli **Pedal**, la scheda esatta e la sua variante flash/PSRAM. Usa il firmware della stessa release della lightgun (7.0.0). Installa il firmware dalla porta USB del dispositivo stesso: le combinazioni Grilletto + A / B all’avvio della lightgun non si applicano a questa scheda. Se serve la modalità download, usa i suoi comandi fisici BOOT/RESET.
+Nel Web Flasher scegli **Pedal**, la tua scheda esatta e la sua variante flash/PSRAM. Usa firmware della stessa release della pistola (7.0.0). Il pedale si programma tramite la sua porta USB; le scorciatoie all'avvio della pistola (Grilletto + A e B) non valgono per il pedale, quindi se non entra da solo in modalità aggiornamento usa i suoi pulsanti BOOT/RESET.
 
-####  WEB FLASHER (Consigliato per qualsiasi utente)
-Il modo più semplice, veloce e sicuro per installare o aggiornare il firmware. Non richiede l'installazione di driver o software esterni: viene eseguito interamente dal tuo browser.
-* **Requisiti:** PC/Mac con Google Chrome, Microsoft Edge o Opera.
+#### WEB FLASHER (Consigliato per qualsiasi utente)
+Il modo più semplice, veloce e sicuro per installare o aggiornare il firmware. Niente da installare: funziona nel browser.
+* **Requisiti:** un computer con Google Chrome, Microsoft Edge o Opera.
 
 **[AVVIA OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it)**
 
 ---
 
 #### *PER UTENTI ESPERTI:*
-Se il tuo browser non supporta il Web Flasher, o se preferisci procedere tramite riga di comando o tool esterni, puoi scaricare ed installare i file specifici.
-
-Il processo di caricamento del firmware (flashing) è identico a quello previsto per la Lightgun e per il Dongle. 
+Se il tuo browser non supporta il Web Flasher, o preferisci la riga di comando, puoi installare manualmente i file del firmware, esattamente come per la pistola e il dongle.
 
 ### Procedura Semplificata con Script
-Questo è il metodo più veloce e non richiede l'installazione di software aggiuntivi sul computer.
+Il metodo più veloce, senza nient'altro da installare sul computer.
 
 1. Vai alla pagina delle **[Releases](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/releases)**.
-2. Scarica lo ZIP "Procedura Semplificata" relativo al tuo specifico modello di pedale e al tuo sistema operativo (es. `OpenFIRE-PEDAL-WAVESHARE_ESP32_S3_ZERO_N8R8-windows-64bit.zip`). 
-   > *Attenzione: assicurati di scegliere il file esatto per la tua scheda.*
-3. Estrai l'intero contenuto dell'archivio ZIP in una cartella sul tuo PC.
-4. Collega il dispositivo al PC tramite porta USB.
-5. Esegui lo script `flash_firmware` (su Windows sarà il file `.bat`) e segui le istruzioni a schermo.
+2. Scarica lo ZIP "Procedura Semplificata" per la tua scheda e il tuo sistema operativo (es. `OpenFIRE-PEDAL-WAVESHARE_ESP32_S3_ZERO_N8R8-windows-64bit.zip`).
+   > *Assicurati di scegliere il file della tua scheda esatta.*
+3. Estrai tutto lo ZIP in una cartella del computer.
+4. Collega la scheda del pedale al computer con un cavo USB.
+5. Esegui lo script `flash_firmware` (`.bat` su Windows, `.sh` su Linux e macOS) e segui le istruzioni a schermo.
 
-### Risoluzione dei Problemi (Troubleshooting)
-* **Il Flashing non parte (Connecting...):** Alcune schede possono essere restie a entrare automaticamente in modalità download. Se lo script si blocca ripetendo la scritta `Connecting...`, tieni premuto il piccolo pulsante fisico **BOOT** (o `B`) presente sul dispositivo finché l'installazione non inizia.
-* **Falso Positivo Antivirus (Windows):** Lo script utilizza l'utility `esptool.exe` originale di Espressif. Alcuni software antivirus potrebbero bloccarlo o segnalarlo come falso positivo. Il file è sicuro al 100%; potresti doverlo aggiungere momentaneamente alle eccezioni.
-* **Installazione Manuale:** Per gli utenti avanzati, nella pagina delle Release sono forniti anche i singoli file `.bin` da flashare manualmente utilizzando tool grafici come NodeMCU PyFlasher.
+### Risoluzione dei Problemi
+* **L'installazione non parte (`Connecting...`):** alcune schede non entrano da sole in modalità aggiornamento. Se lo script continua a ripetere `Connecting...`, tieni premuto il piccolo pulsante **BOOT** (o `B`) della scheda finché l'installazione non parte.
+* **Falso positivo dell'antivirus (Windows):** lo script usa l'`esptool.exe` originale di Espressif, che alcuni antivirus possono bloccare o segnalare. Scarica il pacchetto dalla pagina Releases ufficiale e verificane la provenienza prima di consentirne l'esecuzione; non disattivare l'antivirus globalmente.
+* **Installazione manuale:** nella pagina Releases c'è anche il singolo file `.bin` di ogni scheda, per esptool o programmi grafici come NodeMCU PyFlasher (indirizzo `0x0`).
 
 ---
 
 ## Sequenza di Avvio e Sincronizzazione (Pairing)
 
-**Prima dell’associazione:** nella WebApp della lightgun abilita **Pedale wireless**, lascia non assegnati entrambi gli ingressi dei pedali cablati, salva e riavvia la pistola. Un pedale cablato mappato su uno dei due ingressi impedisce la ricerca del pedale wireless. Se non usi un pedale wireless, disabilita l’opzione per saltare la ricerca. Il pedale wireless funziona solo con una pistola collegata tramite il dongle; quando la pistola è collegata al computer con il cavo USB il pedale non viene cercato, quindi usa invece un pedale cablato.
+**Prima dell'associazione:** nella WebApp attiva **Pedale wireless** nelle impostazioni della pistola, lascia non assegnati entrambi gli ingressi dei pedali cablati, salva e riavvia la pistola. Un pedale cablato assegnato a uno dei due ingressi impedisce di trovare il pedale wireless. Il pedale wireless funziona quando la pistola gioca tramite il dongle; con la pistola collegata al computer via cavo USB non viene cercato, quindi usa un pedale cablato.
 
-Il Pedale opera in totale autonomia e senza interruttori di pairing. L'associazione con la Lightgun avviene in una specifica "finestra temporale" all'avvio.
+Il pedale non ha un pulsante di associazione: si associa alla pistola durante una breve finestra all'accensione della pistola.
 
-Ecco cosa succede per instaurare la connessione:
-
-1. **Accensione del Pedale:** Appena alimentato (tramite batteria o power bank), il Pedale si mette in stato di "ascolto silenzioso" *(se hai collegato i 4 LED, vedrai un'animazione che indica lo stato di attesa, con i LED che scorrono avanti e indietro come KITT di Supercar)*.
-2. **Finestra di Ricerca della Lightgun:** Quando accendi la tua Lightgun wireless, quest'ultima si collega prima al Dongle sul PC. Immediatamente dopo, se l’opzione indicata sopra è abilitata e nessun ingresso del pedale cablato è mappato, apre una finestra di ricerca di circa **10 secondi** dedicata al pedale.
-3. **Associazione (Pairing):** Se il Pedale è acceso e nel raggio d'azione durante questi 10 secondi, la Lightgun lo rileva, si "aggancia" in via esclusiva e interrompe la ricerca *(i LED sul pedale confermeranno l'avvenuta connessione e rimarrà acceso in modo fisso il LED 1, 2, 3 o 4 a seconda del player assegnato alla lightgun)*.
-4. **Operatività:** Da questo momento, le pressioni fisiche sul pedale vengono trasmesse istantaneamente alla pistola, che le elabora e le invia al PC insieme al grilletto e al tracciamento ottico. I due ingressi del pedale funzionano come i pulsanti **Pedale** e **Pedale alternativo** della pistola: in modo predefinito tasto mouse 4 e tasto mouse 5, rimappabili nella scheda **Mappatura Pulsanti** della WebApp.
-5. **Riconnessione Veloce:** Se per qualche motivo spegni la pistola, ma lasci il Pedale e il Dongle (entrambi già accoppiati) accesi, non appena riaccenderai la lightgun la riconnessione al pedale sarà istantanea, saltando i 10 secondi di ricerca.
+1. **Pedale acceso:** appena riceve alimentazione (batteria o power bank), il pedale attende una pistola *(con i 4 LED collegati, una luce scorre avanti e indietro, come KITT di Supercar)*.
+2. **Finestra di ricerca:** quando accendi la pistola, questa si collega prima al dongle; subito dopo, con l'opzione sopra attiva e nessun pedale cablato assegnato, cerca un pedale per circa **10 secondi**.
+3. **Associazione:** se il pedale è acceso e a portata durante quei 10 secondi, la pistola lo trova, vi si associa in modo esclusivo e smette di cercare *(i LED confermano la connessione, poi resta acceso il LED 1, 2, 3 o 4, che indica il numero del giocatore della pistola)*.
+4. **Gioco:** da questo momento ogni pressione arriva all'istante alla pistola, che la invia al computer insieme al grilletto e alla mira. I due ingressi del pedale funzionano come i pulsanti **Pedale** e **Pedale alternativo** della pistola: per impostazione predefinita tasto mouse 4 e tasto mouse 5, rimappabili nella scheda **Mappatura Pulsanti** della WebApp.
+5. **Riconnessione rapida:** se spegni la pistola mentre pedale e dongle restano accesi, alla riaccensione della pistola il pedale si ricollega quasi all'istante, senza i 10 secondi di ricerca.
 
 > [!IMPORTANT]
-> **Riavvio del Pedale e nuovo Pairing**
-> Ogni volta che spegni e riaccendi il Pedale (o ne scolleghi l'alimentazione), questo resetta la sua memoria e torna al Punto 1, mettendosi in attesa.
-> *Di conseguenza, in caso di riavvio del Pedale, dovrai necessariamente **spegnere e riaccendere anche la tua Lightgun** per forzarla a riaprire la famosa "finestra di 10 secondi" e permetterle di trasmettere di nuovo il segnale iniziale di connessione.*
+> **Riavvio del pedale e nuova associazione**
+>
+> Ogni volta che il pedale viene spento e riacceso (o perde l'alimentazione), torna al passo 1 e attende una pistola.
+> *Quindi, dopo aver riavviato il pedale, **spegni e riaccendi anche la pistola**, perché riapra i 10 secondi di ricerca.*

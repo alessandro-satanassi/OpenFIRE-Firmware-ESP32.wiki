@@ -1,13 +1,13 @@
 # Comandi seriali di OpenFIRE
 
-**OpenFIRE ESP32 7.0.0:** questi comandi di gioco/seriali restano separati dal nuovo protocollo dell'App di configurazione. Disconnetti l'App prima di usare la stessa porta seriale. Per la seriale USB diretta avvia normalmente la lightgun: la modalità speciale WebApp offline USB NCM sostituisce quella porta con una rete. Il dongle associato mantiene la sua porta seriale.
+> **OpenFIRE ESP32 7.0.0:** questi comandi funzionano esattamente come nell'OpenFIRE originale. Arrivano alla pistola attraverso la sua porta seriale: la porta USB della pistola, oppure quella del suo dongle quando gioca senza fili. La porta può essere usata da un solo programma alla volta, quindi chiudi prima la WebApp. Avvia la pistola normalmente: nella modalità WebApp offline (B premuto all'avvio) la sua porta seriale USB non è disponibile.
 
 
 *... dal repository originale del progetto [OpenFIRE wiki](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware/wiki):*
 
 Se stai cercando solo informazioni sull'integrazione con MAMEHOOKER, [le trovi qui!](MAMEHOOKER_Documentation_IT)
 
-Qui è dove troverai varie informazioni correlate riguardanti OpenFIRE (all'occorrenza).
+Usa i comandi qui sotto quando un programma di avvio del gioco o uno script deve cambiare il numero del giocatore o l'intervallo dell'autofire. Per la configurazione normale usa la WebApp.
 
 ## Comandi OpenFIRE - sfrutta al massimo le tue gun!
 
@@ -18,6 +18,6 @@ Per inviare questi comandi, usa:
  - **Linux:** `echo commandsHere > /dev/ttyACM#`, dove # è il numero assegnato all'oggetto porta seriale della lightgun, ordinato dal primo all'ultimo microcontrollore collegato - questi sono *valori dinamici* e possono cambiare a seconda dell'ordine in cui le gun sono state collegate/riconosciute dal kernel.
 
 I comandi OpenFIRE sono i seguenti:
- * `XR#` - Rimappa al Giocatore (#), dove # è il numero del giocatore desiderato. Le gun usano per impostazione predefinita i rispettivi bind (tasti assegnati) della tastiera in base al Basic TinyUSB Identifier selezionato nell'App OpenFIRE, altrimenti ripiegano sui bind del Giocatore 1 `1` e `5` per Start e Select per qualsiasi Product ID personalizzato.
+ * `XR#` - Rimappa al Giocatore (#), dove # è il numero del giocatore desiderato. Le gun usano per impostazione predefinita i tasti del numero di giocatore scelto nella WebApp (**Impostazioni Gun → Identificatore TinyUSB**), e con un Product ID personalizzato ripiegano sui tasti del Giocatore 1, `1` e `5` per Start e Select.
  * `XI#` - Imposta l'intervallo dell'Autofire (impostato tramite interruttore hardware o da un comando `M8x2`/`M8x1`); 0 per tempi di attesa OFF normali, 1 per tempi di attesa OFF raddoppiati.
  
