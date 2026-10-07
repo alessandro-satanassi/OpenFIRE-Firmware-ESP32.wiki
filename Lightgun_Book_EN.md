@@ -223,6 +223,8 @@ These are visual aids only: the calibration sequence, buttons and saving procedu
 - **Emitters panel:** a square with rounded corners and no text in the bottom right corner, showing the four emitters in their layout (Square or Diamond). Size and fill of each circle follow the camera as in the [IR test](#test-mode); each emitter seen has the same colour scale as the crosshair, from its own brightness, and the crosshair follows the weakest one. An emitter that is not seen is a red dashed circle with a red X.
 - **Shots refused:** a target shot (centre, the four edges and the final centre) is refused only while the camera does not see all four emitters (red crosshair). Calibration then does not move on and the window explains why: check the emitters, your distance and the [camera sensitivity](#ir-camera-sensitivity), then shoot again. The final confirmation in the verification step is not checked. A weak emitter (orange crosshair) does not stop calibration, but the most reliable result comes with a green crosshair.
 
+The **legend in the bottom left corner**, shown throughout the procedure including aiming verification, explains the IR signal intensity (Weak → Strong), the size of the IR point (Small → Large), and the red dashed circle with an X (IR not detected). The crosshair colour indicates the emitter with the weakest signal; all four emitters must be detected to acquire each target. The legend uses a normal typeface and does not change how calibration works.
+
 The calibration started from the gun itself (pause mode) works as before, without these checks.
 
 <p align="center">
