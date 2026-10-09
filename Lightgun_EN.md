@@ -55,7 +55,7 @@ Besides the trigger, the firmware handles up to 13 buttons, all assignable in th
 * **Temperature Sensor (TMP36):** placed against the solenoid, it protects it from overheating during long sessions.
   * *Wiring tip:* give the sensor its own ground (GND) wire straight to a GND pin of the board, not shared with the camera or other modules. Current flowing through a shared ground wire makes the sensor read too high (for example about 90 °C instead of 20 °C). A 0.1 µF capacitor between its VCC and GND pins, close to the sensor, makes the reading steadier.
 * **Rumble Motor (5V):** any gamepad vibration motor with a basic driver board.
-* **2-way SPDT Switches:** to turn Rumble, Solenoid or Rapid Fire on and off with a physical switch. These switches are **not enabled in the ready-made firmware**: they require a custom build ([build guide](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/blob/main/lightgun/docs/COMPILING.md#english-version)). With the standard firmware, rumble and solenoid are controlled from the pause menu.
+* **2-way SPDT Switches:** to turn Rumble, Solenoid or Rapid Fire on and off with a physical switch. Wire each switch between its pin and GND, then assign the pin (**Rumble Switch**, **Solenoid Switch** or **Autofire Switch**) in **Board Layout**: closed is on, open is off, and the switch has priority over the pause menu. Without switches, rumble and solenoid are controlled from the pause menu.
 
 **Lighting and Display:**
 * **NeoPixel:** WS2812B NeoPixel modules for lighting that reacts to the game in real time.
