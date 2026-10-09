@@ -82,6 +82,7 @@ Version 7.0.0 introduces the **[OpenFIRE ESP32 WebApp](https://alessandro-satana
 * **Clearer IR camera test:** each emitter circle shows the size and brightness of the light spot seen by the camera, emitters that are not seen are marked with a red X, and a legend explains every symbol. LED placement and camera sensitivity are much easier to check.
 * **Calibration that checks the emitters:** in the WebApp and the desktop App the crosshair is green when the camera sees all four emitters well, orange when one is weak and red when one is missing; a panel shows each emitter, and target shots are refused while an emitter is not seen. Progress dots mark the targets, and a brief white flash on the crosshair confirms each accepted shot.
 * **Easier calibration from the gun:** the cursor traces a small circle on each target, and an OLED display shows where the target is and how far along you are.
+* **Output mode from the pause menu:** switch between absolute mouse and gamepad (aim on the right or the left stick) while you play, without serial commands: **Output Mode** in the Simple Pause Menu, or Select + Up / Select + Down in Hotkey pause mode. The change lasts until the gun is switched off; the startup mode is set in the WebApp.
 
 For migration from 6.2.1, a **clean installation is recommended**. Note your current settings first, then configure the camera and pins and calibrate again. Use lightgun, dongle and pedal firmware from the same release. Configuration Apps for earlier firmware do not work with the new configuration protocol.
 

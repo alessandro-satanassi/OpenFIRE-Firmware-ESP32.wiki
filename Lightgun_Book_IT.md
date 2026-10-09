@@ -124,7 +124,7 @@ Per l'installazione scegli il file della tua **scheda e della sua variante flash
 
 - **Telecamera:** in **Impostazioni Gun → Modello TELECAMERA** scegli **DFRobot SEN0158 / Wii**, **PAJ7025R2** o **PAJ7025R3** secondo la tua telecamera (attiva **Sblocca modifica TELECAMERA** se la scelta è bloccata). Poi assegna i suoi pin nel **Layout Scheda**: **SDA telecamera** e **SCL telecamera** per la DFRobot/Wii, oppure **SPI MISO**, **MOSI**, **SCK** e **CS telecamera** per le PixArt, oltre ad alimentazione e massa. Salva, e calibra di nuovo dopo aver cambiato telecamera, lente o posizione degli emettitori. L'ottica grandangolare della R3 aiuta quando si gioca vicino allo schermo; da sola non garantisce più precisione o portata. Dopo un'installazione pulita la telecamera impostata è **DFRobot SEN0158 / Wii**: con una PAJ7025R2 o R3 selezionala e imposta i suoi pin prima di calibrare, altrimenti la WebApp segnala **Errore dispositivo: Fotocamera non disponibile!**
 - **Display OLED:** disattivato per impostazione predefinita. Attiva **Abilita Display OLED (SSD1306 128x64)** in **Impostazioni Gun → Periferiche I2C**, assegna nel **Layout Scheda** **SDA periferiche** e **SCL periferiche** ai pin a cui è collegato il display, poi salva e riavvia. Se il display resta spento, prova **Usa Indirizzo Dispositivo Alternativo**.
-- **Modalità all'avvio:** scegli **Mouse assoluto** (predefinito), **Gamepad (stick destro)** o **Gamepad (stick sinistro)** in **Impostazioni Gun → Input / Output**, poi salva. È l'uscita usata al successivo avvio normale; un programma di force feedback può comunque cambiarla durante il gioco.
+- **Modalità all'avvio:** scegli **Mouse assoluto** (predefinito), **Gamepad (stick destro)** o **Gamepad (stick sinistro)** in **Impostazioni Gun → Input / Output**, poi salva. È l'uscita usata al successivo avvio normale; puoi comunque cambiarla dalla modalità pausa, fino allo spegnimento, e un programma di force feedback o uno script possono cambiarla con i comandi seriali `M0x0` (mouse assoluto), `M0x1` (gamepad, stick destro) e `M0x1L` (gamepad, stick sinistro).
 - **Pedale wireless** (**Impostazioni Gun → Input / Output**): attivalo solo se usi il pedale wireless e lascia non assegnati entrambi gli ingressi dei pedali cablati; altrimenti disattivalo, così la pistola non cerca un pedale a ogni avvio. Un pedale cablato mappato ha sempre la precedenza. Il pedale wireless funziona quando la pistola gioca tramite il dongle; con la pistola collegata al computer via cavo USB, usa un pedale cablato.
 
 <a id="prima-configurazione-italiano"></a>
@@ -141,7 +141,7 @@ Se la telecamera non è disponibile (ad esempio perché è selezionato il modell
 <a id="manuale-operativo-italiano"></a>
 
 ## Manuale Operativo
-La pistola funziona come un mouse a posizionamento assoluto: dove miri, va il puntatore. Con l'impostazione **Modalità all'avvio** puoi scegliere invece un'uscita gamepad, e un programma di force feedback come MAMEHOOKER può cambiarla durante il gioco (vedi [Modalità Serial Handoff](#modalità-serial-handoff-mame-hooker-italiano)).
+La pistola funziona come un mouse a posizionamento assoluto: dove miri, va il puntatore. Con l'impostazione **Modalità all'avvio** puoi scegliere invece un'uscita gamepad, e un programma di force feedback come MAMEHOOKER può cambiarla durante il gioco (vedi [Modalità Serial Handoff](#modalità-serial-handoff-mame-hooker-italiano)). Puoi cambiarla anche dalla modalità pausa, fino allo spegnimento.
 
 **Come il computer vede la pistola:** la pistola, o il suo dongle, viene riconosciuta come normali dispositivi USB (un mouse a posizionamento assoluto, una tastiera e un gamepad): non servono driver e giochi ed emulatori la usano come un qualsiasi mouse o controller. La posizione viene aggiornata 209 volte al secondo, circa ogni 4,8 ms, sia via USB sia senza fili. Per far seguire a solenoide, rumble, LED e contatori dell'OLED quello che accade nel gioco serve anche un programma di force feedback come MAMEHOOKER; senza, il force feedback reagisce solo al grilletto.
 
@@ -207,6 +207,7 @@ La **Modalità pulsanti 'fuori schermo'** (**Impostazioni Gun → Input / Output
 - **Destra:** attiva/disattiva il solenoide *(solo senza interruttore fisico per il solenoide)*.
 - **Grilletto:** avvia la calibrazione.
 - **Start + Select:** salva le impostazioni nella memoria della pistola.
+- **Select + Su / Select + Giù:** modalità di uscita successiva / precedente (Mouse assoluto, Gamepad stick destro, Gamepad stick sinistro). La riga in alto del display OLED e il LED mostrano la nuova modalità (verde: mouse, blu: stick destro, azzurro: stick sinistro); vale fino allo spegnimento e non viene salvata.
 
 <a id="controlli-per-il-menu-di-pausa-semplificato-italiano"></a>
 
@@ -221,6 +222,8 @@ Le opzioni, dalla prima all'ultima, prima che l'elenco ricominci:
 * Calibra il profilo corrente (sempre la prima opzione)
 * Cambia profilo (sottomenu)
   * Scegli il profilo 1-4 con i pulsanti di navigazione e il grilletto, oppure premi C per tornare indietro.
+* Output Mode (modalità di uscita, sottomenu)
+  * Scegli Mouse assoluto (Absolute Mouse), Gamepad stick destro (Gamepad Right Stick) o Gamepad stick sinistro (Gamepad Left Stick) con i pulsanti di navigazione e il grilletto, oppure premi C per tornare indietro. La modalità in uso è segnata con un asterisco. Vale fino allo spegnimento e Save Settings non la memorizza: la modalità all'avvio si imposta nella WebApp.
 * Save Settings (salva le impostazioni nella memoria della pistola)
 * Attiva/disattiva il rumble *(quando è abilitato e non c'è l'interruttore fisico)*
 * Attiva/disattiva il solenoide *(quando è abilitato e non c'è l'interruttore fisico)*

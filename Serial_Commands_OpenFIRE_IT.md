@@ -7,7 +7,7 @@
 
 Se stai cercando solo informazioni sull'integrazione con MAMEHOOKER, [le trovi qui!](MAMEHOOKER_Documentation_IT)
 
-Usa i comandi qui sotto quando un programma di avvio del gioco o uno script deve cambiare il numero del giocatore o l'intervallo dell'autofire. Per la configurazione normale usa la WebApp.
+Usa i comandi qui sotto quando un programma di avvio del gioco o uno script deve cambiare la modalità di uscita, il numero del giocatore o l'intervallo dell'autofire. Per la configurazione normale usa la WebApp.
 
 ## Comandi OpenFIRE - sfrutta al massimo le tue gun!
 
@@ -18,6 +18,7 @@ Per inviare questi comandi, usa:
  - **Linux:** `echo commandsHere > /dev/ttyACM#`, dove # è il numero assegnato all'oggetto porta seriale della lightgun, ordinato dal primo all'ultimo microcontrollore collegato - questi sono *valori dinamici* e possono cambiare a seconda dell'ordine in cui le gun sono state collegate/riconosciute dal kernel.
 
 I comandi OpenFIRE sono i seguenti:
+ * `M0x0` / `M0x1` / `M0x1L` - Modalità di uscita: mouse assoluto, gamepad con la mira sullo stick destro, gamepad con la mira sullo stick sinistro. Il cambio dura fino allo spegnimento o al cambio successivo. La modalità all'avvio si imposta nella WebApp (**Impostazioni Gun → Input / Output → Modalità all'avvio**) e anche il menu di pausa può cambiarla ([manuale operativo](Lightgun_Book_IT#pulsanti-predefiniti-in-modalità-pausa-hotkey-italiano)).
  * `XR#` - Rimappa al Giocatore (#), dove # è il numero del giocatore desiderato. Le gun usano per impostazione predefinita i tasti del numero di giocatore scelto nella WebApp (**Impostazioni Gun → Identificatore TinyUSB**), e con un Product ID personalizzato ripiegano sui tasti del Giocatore 1, `1` e `5` per Start e Select.
  * `XI#` - Imposta l'intervallo dell'Autofire (impostato tramite interruttore hardware o da un comando `M8x2`/`M8x1`); 0 per tempi di attesa OFF normali, 1 per tempi di attesa OFF raddoppiati.
  

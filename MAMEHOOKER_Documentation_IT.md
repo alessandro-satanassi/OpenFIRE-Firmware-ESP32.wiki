@@ -165,7 +165,7 @@ Di nuovo, fa esattamente quello che dice; segnala alla gun di uscire dalla modal
 ### `M` - Comandi Mode (Modalità)
 Questi impostano diversi parametri sulla gun per dirle come dovrebbe comportarsi nel gioco. Le diverse "modalità" sono:
  * `M0` - Modalità Output Dispositivo
-   * `x0` - Mouse & Keyboard (Tastiera)
+   * `x0` - Mouse & Keyboard (Tastiera) (su OpenFIRE ESP32 uno stick analogico usato come stick del gamepad torna anche sullo stick sinistro, come all'avvio)
    * `x1` - Gamepad, con Telecamera mappata sullo Stick Destro
      * `L` - Mappa la Telecamera sullo Stick Sinistro invece (**Esclusiva OpenFIRE**)
    * `x2` - 'Hybrid' (Ibrido)

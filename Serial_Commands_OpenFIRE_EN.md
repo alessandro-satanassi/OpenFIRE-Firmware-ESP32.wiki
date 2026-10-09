@@ -8,7 +8,7 @@
 
 If all you're looking for is information about MAMEHOOKER integration, [find it here!](MAMEHOOKER_Documentation_EN)
 
-Use the commands below when a game launcher or script needs to change the player number or autofire interval. For normal setup, use the WebApp.
+Use the commands below when a game launcher or script needs to change the output mode, the player number or the autofire interval. For normal setup, use the WebApp.
 
 ## OpenFIRE Commands - making the most of your guns!
 
@@ -19,6 +19,7 @@ To send these commands, use:
  - **Linux:** `echo commandsHere > /dev/ttyACM#`, where # is the number assigned to the lightgun's serial port object, ordered from first to last microcontroller plugged in - these are *dynamic values* and can change depending on the order the guns have been plugged in/recognized by the kernel.
 
 OpenFIRE commands are as follows:
+ * `M0x0` / `M0x1` / `M0x1L` - Output mode: absolute mouse, gamepad with the aim on the right stick, gamepad with the aim on the left stick. The change lasts until the gun is switched off or switched again. The startup mode is set in the WebApp (**Gun Settings → Input / Output → Startup mode**), and the pause menu can switch it too ([operational manual](Lightgun_Book_EN#default-buttons-in-pause-mode-hotkey)).
  * `XR#` - Remap to (#) Player, where # is the desired player number. Guns default to the keyboard binds of the player number chosen in the WebApp (**Gun Settings → TinyUSB Identifier**), falling back to the Player 1 binds `1` & `5` for Start & Select with a custom Product ID.
  * `XI#` - Sets Autofire interval (either set via hardware switch, or from an `M8x2`/`M8x1` command); 0 for normal OFF wait lengths, 1 for doubled OFF wait lengths.
  

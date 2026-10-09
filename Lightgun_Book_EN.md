@@ -119,7 +119,7 @@ When installing, choose the file for your **board and its flash/PSRAM variant**;
 
 - **Camera:** in **Gun Settings → CAMERA Model**, choose **DFRobot SEN0158 / Wii**, **PAJ7025R2** or **PAJ7025R3** to match your camera (enable **Unlock CAMERA Modification** if the choice is locked). Then assign its pins in **Board Layout**: **Camera SDA** and **Camera SCL** for the DFRobot/Wii, or **Camera SPI MISO**, **MOSI**, **SCK** and **CS** for the PixArt cameras, besides power and ground. Save, and calibrate again after changing camera, lens or emitter placement. The R3's wider lens helps when playing close to the screen; it does not by itself give more accuracy or range. After a clean installation the camera is set to **DFRobot SEN0158 / Wii**: with a PAJ7025R2 or R3, select it and set its pins before calibrating, otherwise the WebApp reports **Device Error: Camera not available!**
 - **OLED display:** disabled by default. Enable **Enable OLED Display (SSD1306 128x64)** in **Gun Settings → I2C Peripherals**, assign **Peripherals SDA** and **Peripherals SCL** in **Board Layout** to the pins the display is wired to, then save and restart. If the display stays blank, try **Use Alternative Device Address**.
-- **Startup mode:** choose **Absolute Mouse** (default), **Gamepad (right stick)** or **Gamepad (left stick)** in **Gun Settings → Input / Output**, then save. This is the output used at the next normal startup; a force feedback program can still change it during a game.
+- **Startup mode:** choose **Absolute Mouse** (default), **Gamepad (right stick)** or **Gamepad (left stick)** in **Gun Settings → Input / Output**, then save. This is the output used at the next normal startup; you can still change it from pause mode, until the gun is switched off, and a force feedback program or a script can change it with the serial commands `M0x0` (absolute mouse), `M0x1` (gamepad, right stick) and `M0x1L` (gamepad, left stick).
 - **Wireless pedal** (**Gun Settings → Input / Output**): enable it only if you use the wireless pedal, and leave both wired pedal inputs unmapped; otherwise disable it, so the gun does not search for a pedal at every start. A mapped wired pedal always takes priority. The wireless pedal works when the gun plays through the dongle; with the gun connected to the computer by USB cable, use a wired pedal.
 
 ## First-time Setup
@@ -132,7 +132,7 @@ After a new installation, or a clean installation, the gun has no calibration ye
 If the camera is not available (for example because the wrong model is selected), pulling the trigger does not start the calibration: fix the camera settings in the WebApp first.
 
 ## Operations Manual
-The gun works as an absolute-positioning mouse: wherever you aim, the pointer goes. You can choose a gamepad output instead with the **Startup mode** setting, and a force feedback program such as MAMEHOOKER can switch it during a game (see [Serial Handoff](#serial-handoff-mame-hooker-mode)).
+The gun works as an absolute-positioning mouse: wherever you aim, the pointer goes. You can choose a gamepad output instead with the **Startup mode** setting, and a force feedback program such as MAMEHOOKER can switch it during a game (see [Serial Handoff](#serial-handoff-mame-hooker-mode)). You can also switch it from pause mode, until the gun is switched off.
 
 **How the computer sees the gun:** the gun, or its dongle, appears as standard USB devices (an absolute-positioning mouse, a keyboard and a gamepad), so no drivers are needed and games and emulators use it like any mouse or controller. The position is updated 209 times per second, about every 4.8 ms, over USB and wirelessly alike. To make the solenoid, rumble, LEDs and OLED counters follow what happens in the game, you also need a force feedback program such as MAMEHOOKER; without it, force feedback reacts to the trigger only.
 
@@ -192,6 +192,7 @@ The averaging modes slightly reduce jitter without adding noticeable lag. The ES
 - Right: solenoid on/off *(only without a solenoid hardware switch)*
 - Trigger: start calibration
 - Start + Select: save settings to the gun's memory
+- Select + Up / Select + Down: next / previous output mode (Absolute Mouse, Gamepad right stick, Gamepad left stick). The top line of the OLED display and the LED show the new mode (green: mouse, blue: right stick, cyan: left stick); it lasts until the gun is switched off and is not saved.
 
 #### Controls for Simple Pause Menu
 - A or Up: move up
@@ -204,6 +205,8 @@ Options, from first to last before the list starts again:
 * Calibrate current profile (always the first option)
 * Switch profiles (submenu)
   * Choose profile 1-4 with the navigation buttons and the trigger, or press C to go back.
+* Output Mode (submenu)
+  * Choose Absolute Mouse, Gamepad Right Stick or Gamepad Left Stick with the navigation buttons and the trigger, or press C to go back. The mode in use is marked with an asterisk. It lasts until the gun is switched off and Save Settings does not store it: the startup mode is set in the WebApp.
 * Save Settings (to the gun's memory)
 * Rumble on/off *(when rumble is enabled and no switch is fitted)*
 * Solenoid on/off *(when the solenoid is enabled and no switch is fitted)*
