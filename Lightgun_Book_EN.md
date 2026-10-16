@@ -109,7 +109,7 @@ Buttons, pedals and switches are normally open: they connect their pin to GND wh
 2. Tick **Edit NC Inputs**: it unlocks the **NC** boxes next to the pins. It is not saved and goes off at every connection, so the inversions cannot be changed by mistake.
 3. Tick **NC** next to the input, then **Save and Send Settings**.
 
-The **NC** box appears only for buttons, pedals wired to the gun (not the wireless pedal) and the Rumble, Solenoid and Autofire switches. The inversion belongs to the function, so it follows it if you move it to another pin. With the board's default layout (Use Custom Pins off) no input is inverted. The inversion also applies to the startup shortcuts (Trigger + A, B).
+The **NC** box appears only for buttons, pedals wired to the gun (not the wireless pedal) and the Rumble, Solenoid and Autofire switches. The inversion belongs to the function, so it follows it if you move it to another pin. If you take the function off its pin, its NC box is cleared. With the board's default layout (Use Custom Pins off) no input is inverted. The inversion also applies to the startup shortcuts (Trigger + A, B).
 
 <a id="saving-the-pin-layout-to-a-file"></a>
 

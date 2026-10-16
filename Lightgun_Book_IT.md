@@ -114,7 +114,7 @@ Pulsanti, pedali e interruttori sono normalmente aperti: collegano il loro pin a
 2. Spunta **Modifica ingressi NC**: sblocca le caselle **NC** accanto ai pin. Non viene salvata e si spegne a ogni connessione, così le inversioni non si possono cambiare per errore.
 3. Spunta **NC** accanto all'ingresso, poi **Salva e invia impostazioni**.
 
-La casella **NC** compare solo per pulsanti, pedali collegati alla pistola (non il pedale wireless) e gli interruttori Rumble, Solenoide e Autofire. L'inversione appartiene alla funzione, quindi la segue se la sposti su un altro pin. Con il layout predefinito della scheda (Usa pin personalizzati spento) nessun ingresso è invertito. L'inversione vale anche per le scorciatoie all'avvio (Grilletto + A, B).
+La casella **NC** compare solo per pulsanti, pedali collegati alla pistola (non il pedale wireless) e gli interruttori Rumble, Solenoide e Autofire. L'inversione appartiene alla funzione, quindi la segue se la sposti su un altro pin. Se togli la funzione dal pin, la casella NC si azzera. Con il layout predefinito della scheda (Usa pin personalizzati spento) nessun ingresso è invertito. L'inversione vale anche per le scorciatoie all'avvio (Grilletto + A, B).
 
 <a id="salvare-il-layout-dei-pin-in-un-file"></a>
 
