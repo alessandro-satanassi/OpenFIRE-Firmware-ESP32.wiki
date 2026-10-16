@@ -37,7 +37,7 @@ The gun works with the trigger alone, but most lightgun games also need:
 Add whatever your build needs:
 
 **Switches (Buttons):**
-Besides the trigger, the firmware handles up to 13 buttons, all assignable in the OpenFIRE ESP32 WebApp (see the pinout pictures below for the defaults):
+Besides the trigger, the firmware handles up to 13 buttons, all assignable in the OpenFIRE ESP32 WebApp (see the pinout pictures below for the defaults); normally closed (**NC**) buttons and pedals work too:
 * **C Button:** one more button alongside A and B.
 * **D-Pad Module:** a 5-way navigation switch (Up, Down, Left, Right, and Centre, used as the Home button that enters pause mode).
 * **System Buttons:** 2 buttons for *Start* and *Select*.
@@ -55,7 +55,7 @@ Besides the trigger, the firmware handles up to 13 buttons, all assignable in th
 * **Temperature Sensor (TMP36):** placed against the solenoid, it protects it from overheating during long sessions.
   * *Wiring tip:* give the sensor its own ground (GND) wire straight to a GND pin of the board, not shared with the camera or other modules. Current flowing through a shared ground wire makes the sensor read too high (for example about 90 °C instead of 20 °C). A 0.1 µF capacitor between its VCC and GND pins, close to the sensor, makes the reading steadier.
 * **Rumble Motor (5V):** any gamepad vibration motor with a basic driver board.
-* **2-way SPDT Switches:** to turn Rumble, Solenoid or Rapid Fire on and off with a physical switch. Wire each switch between its pin and GND, then assign the pin (**Rumble Switch**, **Solenoid Switch** or **Autofire Switch**) in **Board Layout**: closed is on, open is off, and the switch has priority over the pause menu. Without switches, rumble and solenoid are controlled from the pause menu.
+* **2-way SPDT Switches:** to turn Rumble, Solenoid or Rapid Fire on and off with a physical switch. Wire each switch between its pin and GND, then assign the pin (**Rumble Switch**, **Solenoid Switch** or **Autofire Switch**) in **Board Layout**: closed is on, open is off, and the switch has priority over the pause menu. Without switches, rumble and solenoid are controlled from the pause menu. A normally closed switch can be used too: tick **NC** next to its pin (see [Normally closed (NC) inputs](Lightgun_Book_EN#normally-closed-nc-inputs)).
 
 **Lighting and Display:**
 * **NeoPixel:** WS2812B NeoPixel modules for lighting that reacts to the game in real time.
@@ -73,7 +73,7 @@ The OpenFIRE project's illustrated guide to wiring the components is also includ
 ## Default Board Pinouts
 
 The pictures below show the default pin assignment of each board.
-> **Note:** the functions of the available pins can be reassigned. If it is easier to solder a component to another suitable pin, change it in the **Board Layout** tab of the **OpenFIRE ESP32 WebApp**; leave pins reserved for USB, startup or other board functions alone.
+> **Note:** the functions of the available pins can be reassigned. If it is easier to solder a component to another suitable pin, change it in the **Board Layout** tab of the **OpenFIRE ESP32 WebApp**; leave pins reserved for USB, startup or other board functions alone. You can also save your layout to a file and load it again later (see [Saving the pin layout to a file](Lightgun_Book_EN#saving-the-pin-layout-to-a-file)).
 
 | ESP32-S3-DevKitC-1 | Waveshare ESP32-S3-PICO | Waveshare ESP32-S3-ZERO |
 | :---: | :---: | :---: |

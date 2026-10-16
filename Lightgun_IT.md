@@ -37,7 +37,7 @@ La pistola funziona anche con il solo grilletto, ma la maggior parte dei giochi 
 Aggiungi quello che serve alla tua costruzione:
 
 **Interruttori (Pulsanti):**
-Oltre al grilletto il firmware gestisce fino a 13 pulsanti, tutti assegnabili nella WebApp OpenFIRE ESP32 (vedi le immagini dei pinout più sotto per quelli predefiniti):
+Oltre al grilletto il firmware gestisce fino a 13 pulsanti, tutti assegnabili nella WebApp OpenFIRE ESP32 (vedi le immagini dei pinout più sotto per quelli predefiniti); funzionano anche pulsanti e pedali normalmente chiusi (**NC**):
 * **Pulsante C:** un pulsante in più oltre ad A e B.
 * **Modulo D-Pad:** un interruttore di navigazione a 5 vie (Su, Giù, Sinistra, Destra, e Centro, usato come pulsante Home che entra in modalità pausa).
 * **Pulsanti di Sistema:** 2 pulsanti per *Start* e *Select*.
@@ -55,7 +55,7 @@ Oltre al grilletto il firmware gestisce fino a 13 pulsanti, tutti assegnabili ne
 * **Sensore di Temperatura (TMP36):** posizionato a contatto con il solenoide, lo protegge dal surriscaldamento durante le sessioni lunghe.
   * *Consiglio di cablaggio:* collega il GND del sensore con un filo dedicato direttamente a un pin GND della scheda, non condiviso con la telecamera o altri moduli. La corrente che scorre in un filo di massa in comune fa leggere al sensore valori troppo alti (ad esempio circa 90 °C invece di 20 °C). Un condensatore da 0,1 µF tra i suoi pin VCC e GND, vicino al sensore, rende la lettura più stabile.
 * **Motore Rumble (5V):** qualsiasi motorino di vibrazione per gamepad con una semplice scheda driver.
-* **Interruttori SPDT a 2 vie:** per accendere e spegnere Rumble, Solenoide o Fuoco Rapido con un interruttore fisico. Collega ogni interruttore tra il suo pin e GND, poi assegna il pin (**Interruttore Rumble**, **Interruttore Solenoide** o **Interruttore Autofire**) in **Layout Scheda**: chiuso è acceso, aperto è spento, e l'interruttore ha la precedenza sul menu di pausa. Senza interruttori, rumble e solenoide si comandano dal menu di pausa.
+* **Interruttori SPDT a 2 vie:** per accendere e spegnere Rumble, Solenoide o Fuoco Rapido con un interruttore fisico. Collega ogni interruttore tra il suo pin e GND, poi assegna il pin (**Interruttore Rumble**, **Interruttore Solenoide** o **Interruttore Autofire**) in **Layout Scheda**: chiuso è acceso, aperto è spento, e l'interruttore ha la precedenza sul menu di pausa. Senza interruttori, rumble e solenoide si comandano dal menu di pausa. Si può usare anche un interruttore normalmente chiuso: spunta **NC** accanto al suo pin (vedi [Ingressi normalmente chiusi (NC)](Lightgun_Book_IT#ingressi-normalmente-chiusi-nc)).
 
 **Illuminazione e Display:**
 * **NeoPixel:** moduli NeoPixel WS2812B per luci che reagiscono al gioco in tempo reale.
@@ -73,7 +73,7 @@ Link per l'acquisto dei componenti e istruzioni di montaggio passo per passo son
 ## Pinout Predefiniti delle Schede
 
 Le immagini qui sotto mostrano l'assegnazione predefinita dei pin di ogni scheda.
-> **Nota:** puoi riassegnare le funzioni dei pin disponibili. Se è più comodo saldare un componente su un altro pin adatto, cambialo nella sezione **Layout Scheda** della **WebApp OpenFIRE ESP32**; lascia liberi i pin riservati a USB, avvio o altre funzioni della scheda.
+> **Nota:** puoi riassegnare le funzioni dei pin disponibili. Se è più comodo saldare un componente su un altro pin adatto, cambialo nella sezione **Layout Scheda** della **WebApp OpenFIRE ESP32**; lascia liberi i pin riservati a USB, avvio o altre funzioni della scheda. Puoi anche salvare il layout in un file e ricaricarlo in seguito (vedi [Salvare il layout dei pin in un file](Lightgun_Book_IT#salvare-il-layout-dei-pin-in-un-file)).
 
 | ESP32-S3-DevKitC-1 | Waveshare ESP32-S3-PICO | Waveshare ESP32-S3-ZERO |
 | :---: | :---: | :---: |

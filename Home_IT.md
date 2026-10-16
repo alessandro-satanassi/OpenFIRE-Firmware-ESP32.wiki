@@ -8,6 +8,7 @@
   &nbsp;&nbsp;&nbsp;
   <a href="https://youtu.be/Lfmg6ow8PW4"><img src="https://img.youtube.com/vi/Lfmg6ow8PW4/maxresdefault.jpg" alt="OpenFIRE ESP32 Video Showcase 3" width="260"></a>
 </p>
+
 ## In breve
 
 OpenFIRE ESP32 trasforma una scheda ESP32-S3 in una lightgun completa per TV e monitor moderni, da usare via cavo o senza fili.
@@ -83,8 +84,9 @@ La versione 7.0.0 introduce la **[WebApp OpenFIRE ESP32](https://alessandro-sata
 * **Calibrazione che controlla gli emettitori:** nella WebApp e nell'App desktop il mirino è verde quando la telecamera vede bene tutti e quattro gli emettitori, arancione quando uno è debole e rosso quando ne manca uno; un riquadro mostra ogni emettitore e i tiri sui bersagli vengono rifiutati finché non sono visibili tutti e quattro gli emettitori. I pallini indicano l'avanzamento tra i bersagli e un breve lampo bianco sul mirino conferma ogni tiro accettato.
 * **Calibrazione dalla pistola più semplice:** il cursore descrive un piccolo cerchio su ogni bersaglio, e un display OLED mostra dove si trova il bersaglio e a che punto sei.
 * **Modalità di uscita dal menu di pausa:** passa da mouse assoluto a gamepad (mira sullo stick destro o sinistro) mentre giochi, senza comandi seriali: **Output Mode** nel Menu di Pausa Semplificato, oppure Select + Su / Select + Giù nella pausa Hotkey. Il cambio dura fino allo spegnimento; la modalità all'avvio si imposta nella WebApp.
+* **Ingressi normalmente chiusi (NC):** pulsanti, pedali e interruttori con contatto normalmente chiuso, come il caricatore della Blamcon Vyper, funzionano spuntando **NC** accanto al loro pin in **Layout Scheda** (solo con i pin personalizzati).
 
-Per il passaggio dalla 6.2.1 è consigliata un'**installazione pulita**. Annota prima le impostazioni attuali, poi configura telecamera e pin e calibra di nuovo. Usa firmware della stessa release per lightgun, dongle e pedale. Le App di configurazione dei firmware precedenti non funzionano con il nuovo protocollo di configurazione.
+Per il passaggio dalla 6.2.1 è consigliata un'**installazione pulita**. Annota prima le impostazioni attuali, poi configura telecamera e pin e calibra di nuovo. Usa firmware della stessa release per lightgun, dongle e pedale. Le App di configurazione dei firmware precedenti non funzionano con il nuovo protocollo di configurazione. I file di layout dei pin esportati con la 6.2.1 non si possono importare: reimposta i pin ed esporta un nuovo file.
 
 [Apri il portale dell'ecosistema](https://alessandro-satanassi.github.io/OpenFIRE-ESP32/?lang=it) per configurazione, installazione firmware e download. La [guida lightgun](Lightgun_IT) spiega collegamenti e modalità di avvio. La [cronologia modifiche](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/blob/main/CHANGELOG.md#versione-italiana) elenca ogni cambiamento.
 

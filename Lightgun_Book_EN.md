@@ -8,6 +8,8 @@ This manual takes you from a freshly flashed gun to your first game: placing the
  - [IR Emitter Setup](#ir-emitter-setup)
  - [Board Configuration](#board-configuration)
    - [Configuration with the WebApp](#configuration-with-the-webapp)
+   - [Normally closed (NC) inputs](#normally-closed-nc-inputs)
+   - [Saving the pin layout to a file](#saving-the-pin-layout-to-a-file)
    - [Special boot modes](#special-boot-modes)
    - [Camera, display and startup settings](#camera-display-and-startup-settings)
  - [First-time Setup](#first-time-setup)
@@ -96,6 +98,28 @@ Switch on the gun holding **B** for about 2 seconds (see [Special boot modes](#s
 - **Serial port:** in this mode the gun's USB serial port is replaced by the network connection. Online configuration and serial programs such as MAMEHOOKER are not available on the gun's USB port until you restart the gun normally. The dongle keeps its serial port, but do not use it with another program while the WebApp is connected to the gun.
 
 Use one configuration page at a time. When you have finished, save, close the page and **restart the gun without holding any buttons** to return to normal play.
+
+<a id="normally-closed-nc-inputs"></a>
+
+### Normally closed (NC) inputs
+
+Buttons, pedals and switches are normally open: they connect their pin to GND when pressed or on. A **normally closed** device, such as the loader switch of the Blamcon Vyper, does the opposite. To use one, in **Board Layout** of the WebApp or the desktop App:
+
+1. Tick **Use Custom Pins**.
+2. Tick **Edit NC Inputs**: it unlocks the **NC** boxes next to the pins. It is not saved and goes off at every connection, so the inversions cannot be changed by mistake.
+3. Tick **NC** next to the input, then **Save and Send Settings**.
+
+The **NC** box appears only for buttons, pedals wired to the gun (not the wireless pedal) and the Rumble, Solenoid and Autofire switches. The inversion belongs to the function, so it follows it if you move it to another pin. With the board's default layout (Use Custom Pins off) no input is inverted. The inversion also applies to the startup shortcuts (Trigger + A, B).
+
+<a id="saving-the-pin-layout-to-a-file"></a>
+
+### Saving the pin layout to a file
+
+With **Use Custom Pins** ticked, **User Layouts → Export Custom Layout...** in **Board Layout** saves your pin assignment, NC boxes included, to a file. **Import Custom Layout...** loads it back, for example after a clean installation or on another gun with the same board. Importing replaces the pin assignment and the NC boxes with those in the file; then check the pins and click **Save and Send Settings**. The WebApp and the desktop App use the same files.
+
+A file that cannot be used is refused and nothing is changed: **Board Doesn't Match** usually means it was made for another board, **File Read Error** that it is damaged or incomplete.
+
+**Coming from 6.2.1:** version 7.0.0 stores layouts in a new, sturdier format, so layout files exported with 6.2.1 cannot be imported (**File Read Error**). Note your pins before updating, set them again in **Board Layout**, then export a new file.
 
 <a id="special-boot-modes"></a>
 
@@ -302,6 +326,8 @@ The grey crosshair shows where the gun is aiming and the red circle marks the ce
 - **The OLED display stays blank:** it is disabled by default; enable it as explained in [Camera, display and startup settings](#camera-display-and-startup-settings).
 - **The temperature reading is far too high** (for example about 90 °C at room temperature): give the TMP36 its own ground wire to the board, not shared with the camera ([wiring tip](Lightgun_EN#optional-modules)).
 - **The wireless connection drops or has a short range:** keep a small clear area around the antenna of the gun's board, with no wires over or right next to it and no metal covering it ([antenna tip](Lightgun_EN#mandatory-components-essentials)); the same applies to a home-made dongle or pedal. Also use solenoid power wires of at least 24 AWG, as thinner wires can cause disconnections.
+- **A button always reads as pressed, or a switch works the other way round:** it probably has a normally closed (NC) contact. Tick **NC** next to its pin; see [Normally closed (NC) inputs](#normally-closed-nc-inputs).
+- **Importing a layout file gives "File Read Error" or "Board Doesn't Match":** the file is damaged, was exported with 6.2.1, or was made for another board. Set the pins again and export a new file; see [Saving the pin layout to a file](#saving-the-pin-layout-to-a-file).
 
 Some behaviours are limits of the system rather than faults: see [Known Limitations](#known-limitations).
 
