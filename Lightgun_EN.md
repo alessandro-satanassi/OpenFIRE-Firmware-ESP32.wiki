@@ -22,10 +22,10 @@ To aim and shoot you need:
   * *Waveshare ESP32-S3-PICO*
   * *Waveshare ESP32-S3-ZERO (Mini)*
   * **Antenna:** keep a small clear area around the board's antenna (the printed antenna at the end of the ESP32-S3 module). Do not route wires over it or right next to it, and do not cover it with metal: wires touching the antenna greatly reduce the wireless range and reliability.
-* **Optical Sensor:** a **DFRobot SEN0158 / Wii Cam**, a **PixArt PAJ7025R2** or a **PixArt PAJ7025R3** (wide-angle lens). The same firmware works with all three: select yours in **Gun Settings → CAMERA Model**, assign its pins in **Board Layout**, then save. Calibrate again after changing the camera or lens.
+* **Optical Sensor:** a **DFRobot SEN0158 / Wii Cam**, a **PixArt PAJ7025R2** or a **PixArt PAJ7025R3** (wide-angle lens). The same firmware works with all three: select yours in **Gun Settings → CAMERA Model** (after enabling **Unlock CAMERA Modification**), assign its pins in **Board Layout**, then save. Calibrate again after changing the camera or lens.
   * DFRobot / Wii Cam connects over **I2C** (**Camera SDA**, **Camera SCL**). A bare Wii camera, without the DFRobot board, also needs a clock signal: the gun generates it on the pin you assign to **Wii Cam Clock**.
   * PAJ7025R2 / R3 connect over **SPI** (**Camera SPI MISO**, **MOSI**, **SCK** and **CS**), besides power and ground; follow the wiring and supply of your camera module.
-  * **Which one to choose?** The DFRobot SEN0158 is no longer made; a Wii camera can take its place, with the same **DFRobot SEN0158 / Wii** setting (the default after a clean installation). The PixArt PAJ7025R2 and R3 are the newer, high-performance cameras: they need SPI wiring and 850 nm emitters, and they also measure the brightness of each IR point, shown in the WebApp IR test. The R3's wide-angle lens suits playing close to the screen, though by itself it does not give more accuracy or range. Purchase links and wiring for the supported cameras are on the [PICON-AS site](https://alessandro-satanassi.github.io/OpenFIRE-PICON-AS-ESP32/) (currently in Italian).
+  * **Which one to choose?** The DFRobot SEN0158 is no longer made; a Wii camera can take its place, with the same **DFRobot SEN0158 / WiiCam** setting (the default after a clean installation). The PixArt PAJ7025R2 and R3 are the newer, high-performance cameras: they need SPI wiring and 850 nm emitters, and they also measure the brightness of each IR point, shown in the WebApp IR test. The R3's wide-angle lens suits playing close to the screen, though by itself it does not give more accuracy or range. Purchase links and wiring for the supported cameras are on the [PICON-AS site](https://alessandro-satanassi.github.io/OpenFIRE-PICON-AS-ESP32/) (currently in Italian).
 * **IR Emitters:** 4 infrared LEDs, **940 nm for DFRobot / Wii Cam** and **850 nm for PixArt PAJ7025R2 / R3**. Wii sensor bars suit the DFRobot/Wii camera only. Give your LEDs a suitable supply and current limiting. Example: the OSRAM SFH 4547 (940 nm) suits DFRobot/Wii, not the PixArt cameras.
 * **Primary Input:** at least 1 switch, used as the trigger.
 
@@ -73,7 +73,9 @@ The OpenFIRE project's illustrated guide to wiring the components is also includ
 ## Default Board Pinouts
 
 The pictures below show the default pin assignment of each board.
-> **Note:** the functions of the available pins can be reassigned. If it is easier to solder a component to another suitable pin, change it in the **Board Layout** tab of the **OpenFIRE ESP32 WebApp**; leave pins reserved for USB, startup or other board functions alone. You can also save your layout to a file and load it again later (see [Saving the pin layout to a file](Lightgun_Book_EN#saving-the-pin-layout-to-a-file)).
+> **Note:** the functions of the available pins can be reassigned. If it is easier to solder a component to another suitable pin, change it in the **Board Layout** tab of the **OpenFIRE ESP32 WebApp**; leave pins reserved for USB, startup or other board functions alone.
+> * **SPI Cameras and OLED on compact boards:** the ESP32-S3-DevKitC-1 includes default pins for both I2C and SPI cameras (PAJ7025 R2/R3). On the Waveshare ESP32-S3-PICO and Waveshare ESP32-S3-ZERO, only the I2C camera pins are mapped by default; if you use a PixArt PAJ7025 R2/R3 SPI camera—or an OLED display on the ZERO—tick **Use Custom Pins** in **Board Layout** and assign them to free pins.
+> * You can also save your layout to a file and load it again later (see [Saving the pin layout to a file](Lightgun_Book_EN#saving-the-pin-layout-to-a-file)).
 
 | ESP32-S3-DevKitC-1 | Waveshare ESP32-S3-PICO | Waveshare ESP32-S3-ZERO |
 | :---: | :---: | :---: |
@@ -85,7 +87,7 @@ The pictures below show the default pin assignment of each board.
 
 #### WEB FLASHER (Recommended for all users)
 The easiest, fastest and safest way to install or update the firmware. Nothing to install: it runs in your browser.
-* **Requirements:** a computer with Google Chrome, Microsoft Edge or Opera.
+* **Requirements:** a computer with Google Chrome, Microsoft Edge or Opera. On boards with two USB ports (such as the *ESP32-S3-DevKitC-1*), connect to the **USB OTG** port (labelled **USB**, in front of the RGB LED) using a USB data cable.
 
 **[LAUNCH OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=en)**
 
@@ -105,7 +107,7 @@ The fastest way, with nothing else to install. Packages are available for **Wind
 
 1. On the **[Releases](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/releases)** page, download the "Simplified Procedure" ZIP for your board and operating system (e.g. `OpenFIRE-LIGHTGUN-ESP32_S3_WROOM1_DevKitC_1_N16R8-windows-64bit.zip`).
 2. Extract the whole ZIP into a folder on your computer.
-3. Connect the board with a USB cable *(a data cable, not a charge-only one)*.
+3. Connect the board with a USB cable *(a data cable, not a charge-only one; on dual-port boards such as DevKitC-1, use the **USB OTG** port labelled **USB**)*.
 4. Run the `flash_firmware` script (`.bat` on Windows, `.sh` on Linux and macOS).
 5. The script finds the serial port by itself and guides you through the installation.
 

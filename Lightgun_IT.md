@@ -22,10 +22,10 @@ Per mirare e sparare servono:
   * *Waveshare ESP32-S3-PICO*
   * *Waveshare ESP32-S3-ZERO (Mini)*
   * **Antenna:** lascia libera una piccola area intorno all'antenna della scheda (l'antenna stampata all'estremità del modulo ESP32-S3). Non far passare fili sopra o a ridosso e non coprirla con metallo: fili che toccano l'antenna riducono molto la portata e l'affidabilità del collegamento wireless.
-* **Sensore Ottico:** una **DFRobot SEN0158 / Wii Cam**, una **PixArt PAJ7025R2** o una **PixArt PAJ7025R3** (ottica grandangolare). Lo stesso firmware funziona con tutte e tre: seleziona la tua in **Impostazioni Gun → Modello TELECAMERA**, assegna i suoi pin nel **Layout Scheda**, poi salva. Ripeti la calibrazione dopo aver cambiato telecamera o lente.
+* **Sensore Ottico:** una **DFRobot SEN0158 / Wii Cam**, una **PixArt PAJ7025R2** o una **PixArt PAJ7025R3** (ottica grandangolare). Lo stesso firmware funziona con tutte e tre: seleziona la tua in **Impostazioni Gun → Modello TELECAMERA** (dopo aver attivato **Sblocca modifica TELECAMERA**), assegna i suoi pin nel **Layout Scheda**, poi salva. Ripeti la calibrazione dopo aver cambiato telecamera o lente.
   * DFRobot / Wii Cam si collega in **I2C** (**SDA telecamera**, **SCL telecamera**). Una telecamera Wii senza la scheda DFRobot richiede anche un segnale di clock: la pistola lo genera sul pin a cui assegni **Clock Wii Cam**.
   * PAJ7025R2 / R3 si collegano in **SPI** (**SPI MISO**, **MOSI**, **SCK** e **CS telecamera**), oltre ad alimentazione e massa; rispetta cablaggio e alimentazione del tuo modulo telecamera.
-  * **Quale scegliere?** La DFRobot SEN0158 non è più in produzione; al suo posto si può usare una telecamera Wii, con la stessa impostazione **DFRobot SEN0158 / Wii** (quella predefinita dopo un'installazione pulita). Le PixArt PAJ7025R2 e R3 sono le telecamere più recenti e prestanti: richiedono il collegamento SPI ed emettitori da 850 nm, e misurano anche la luminosità di ogni punto IR, mostrata nel test IR della WebApp. L'ottica grandangolare della R3 è adatta a chi gioca vicino allo schermo, anche se da sola non dà più precisione o portata. Link per l'acquisto e collegamenti delle telecamere supportate sono sul [sito PICON-AS](https://alessandro-satanassi.github.io/OpenFIRE-PICON-AS-ESP32/).
+  * **Quale scegliere?** La DFRobot SEN0158 non è più in produzione; al suo posto si può usare una telecamera Wii, con la stessa impostazione **DFRobot SEN0158 / WiiCam** (quella predefinita dopo un'installazione pulita). Le PixArt PAJ7025R2 e R3 sono le telecamere più recenti e prestanti: richiedono il collegamento SPI ed emettitori da 850 nm, e misurano anche la luminosità di ogni punto IR, mostrata nel test IR della WebApp. L'ottica grandangolare della R3 è adatta a chi gioca vicino allo schermo, anche se da sola non dà più precisione o portata. Link per l'acquisto e collegamenti delle telecamere supportate sono sul [sito PICON-AS](https://alessandro-satanassi.github.io/OpenFIRE-PICON-AS-ESP32/).
 * **Emettitori IR:** 4 LED infrarossi, **da 940 nm per DFRobot / Wii Cam** e **da 850 nm per PixArt PAJ7025R2 / R3**. Le barre sensore Wii vanno bene solo con la telecamera DFRobot/Wii. Dai ai LED un'alimentazione e una limitazione di corrente adatte. Esempio: l'OSRAM SFH 4547 (940 nm) è adatto a DFRobot/Wii, non alle telecamere PixArt.
 * **Input Primario:** almeno 1 interruttore, usato come grilletto.
 
@@ -73,7 +73,9 @@ Link per l'acquisto dei componenti e istruzioni di montaggio passo per passo son
 ## Pinout Predefiniti delle Schede
 
 Le immagini qui sotto mostrano l'assegnazione predefinita dei pin di ogni scheda.
-> **Nota:** puoi riassegnare le funzioni dei pin disponibili. Se è più comodo saldare un componente su un altro pin adatto, cambialo nella sezione **Layout Scheda** della **WebApp OpenFIRE ESP32**; lascia liberi i pin riservati a USB, avvio o altre funzioni della scheda. Puoi anche salvare il layout in un file e ricaricarlo in seguito (vedi [Salvare il layout dei pin in un file](Lightgun_Book_IT#salvare-il-layout-dei-pin-in-un-file)).
+> **Nota:** puoi riassegnare le funzioni dei pin disponibili. Se è più comodo saldare un componente su un altro pin adatto, cambialo nella sezione **Layout Scheda** della **WebApp OpenFIRE ESP32**; lascia liberi i pin riservati a USB, avvio o altre funzioni della scheda.
+> * **Telecamere SPI e OLED su schede compatte:** l'ESP32-S3-DevKitC-1 include pin predefiniti sia per la telecamera I2C sia per quella SPI (PAJ7025 R2/R3). Sulle Waveshare ESP32-S3-PICO ed ESP32-S3-ZERO sono mappati di default solo i pin per la telecamera I2C; se usi una telecamera SPI PixArt PAJ7025 R2/R3—o un display OLED sulla ZERO—attiva **Usa pin personalizzati** in **Layout Scheda** e assegna i pin desiderati tra quelli liberi.
+> * Puoi anche salvare il layout in un file e ricaricarlo in seguito (vedi [Salvare il layout dei pin in un file](Lightgun_Book_IT#salvare-il-layout-dei-pin-in-un-file)).
 
 | ESP32-S3-DevKitC-1 | Waveshare ESP32-S3-PICO | Waveshare ESP32-S3-ZERO |
 | :---: | :---: | :---: |
@@ -85,7 +87,7 @@ Le immagini qui sotto mostrano l'assegnazione predefinita dei pin di ogni scheda
 
 #### WEB FLASHER (Consigliato per qualsiasi utente)
 Il modo più semplice, veloce e sicuro per installare o aggiornare il firmware. Niente da installare: funziona nel browser.
-* **Requisiti:** un computer con Google Chrome, Microsoft Edge o Opera.
+* **Requisiti:** un computer con Google Chrome, Microsoft Edge o Opera. Sulle schede con due porte USB (come l'*ESP32-S3-DevKitC-1*), collegati alla porta **USB OTG** (etichettata **USB**, di fronte al LED RGB) con un cavo dati USB.
 
 **[AVVIA OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it)**
 
@@ -105,7 +107,7 @@ Il metodo più veloce, senza nient'altro da installare. I pacchetti sono disponi
 
 1. Nella pagina delle **[Releases](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/releases)** scarica lo ZIP "Procedura Semplificata" per la tua scheda e il tuo sistema operativo (es. `OpenFIRE-LIGHTGUN-ESP32_S3_WROOM1_DevKitC_1_N16R8-windows-64bit.zip`).
 2. Estrai tutto lo ZIP in una cartella del computer.
-3. Collega la scheda con un cavo USB *(un cavo dati, non solo di ricarica)*.
+3. Collega la scheda con un cavo USB *(un cavo dati, non solo di ricarica; su schede con due porte come la DevKitC-1, usa la porta **USB OTG** etichettata **USB**)*.
 4. Esegui lo script `flash_firmware` (`.bat` su Windows, `.sh` su Linux e macOS).
 5. Lo script trova da solo la porta seriale e ti guida nell'installazione.
 
@@ -195,4 +197,4 @@ Il **Manuale Operativo** spiega:
 
 ## Informazioni Tecniche per gli Sviluppatori
 
-Questa guida è per chi costruisce e usa la pistola. Per modificare il firmware o contribuire al progetto, consulta la [guida alla compilazione](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/blob/main/lightgun/docs/COMPILING.md): il firmware si compila con **PlatformIO**, usando la configurazione inclusa in questo repository.
+Questa guida è per chi costruisce e usa la pistola. Per modificare il firmware o contribuire al progetto, consulta la [guida alla compilazione](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/blob/main/lightgun/docs/COMPILING.md#versione-italiana): il firmware si compila con **PlatformIO**, usando la configurazione inclusa in questo repository.

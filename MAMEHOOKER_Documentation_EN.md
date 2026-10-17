@@ -56,8 +56,6 @@ output                    windows
  * DemulShooter is needed to provide outputs for PC/Windows-based arcade games and other compatible things. Games in DemulShooter will usually provide a `PX_CtmRecoil` & `PX_Damaged` (PX = player number, i.e. P1 or P2); the former intended for solenoid, the latter intended for rumble.
  * Supermodel & native Flycast *technically* provides outputs natively, but it only provides lamp control and no other significant peripheral functionality.
 
-<a id="how-does-configuration-files-work"></a>
-
 ## How do configuration files work?
 
 This is the basic anatomy of a MAMEHOOKER-compatible ini file - games can have either all of or less outputs available, and depends on the game whether they provide that output channel or not, but these are what you'll want to focus on mainly:

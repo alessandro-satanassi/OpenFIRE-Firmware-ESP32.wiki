@@ -28,7 +28,8 @@ Per far "comunicare" MAMEHOOKER con la gun, dovrai assicurarti che la porta COM 
 * **Per impostare una porta COM su Windows:**
   * Mentre il dispositivo è collegato, vai su Gestione dispositivi e sotto la categoria *"Porte (COM e LPT)"*, fai clic con il tasto destro su quella che probabilmente è la tua gun (nel mio caso, era mappata di default su COM5/6), e clicca su **Proprietà**
 ![Win1](assets/docs/img/mamehooker/1543d0b2fe.png)
-  * Naviga nella scheda **Impostazioni della porta** nella finestra che appare, e clicca su **Avanzate...** ![Win2](assets/docs/img/mamehooker/73de58f681.png)
+  * Naviga nella scheda **Impostazioni della porta** nella finestra che appare, e clicca su **Avanzate...**
+![Win2](assets/docs/img/mamehooker/73de58f681.png)
   * Infine, clicca sul menu a tendina **Numero porta COM**, e impostala sulla porta del giocatore che desideri per la tua gun.
 ![Win3](assets/docs/img/mamehooker/22c9ddf96c.png)
   * Quando hai finito, clicca su **OK** nella finestra delle impostazioni Avanzate, e **OK** sulla finestra delle proprietà del driver.
@@ -43,7 +44,7 @@ Nota a margine: se hai solo bisogno del force feedback per le lightgun, consider
 ___
 ## Come funziona MAMEHOOKER?
 
-I giochi che devono essere gestiti da MAMEHOOKER hanno un file .ini che prende il nome dalla loro rom MAME - o in mancanza di questo, il nome abbreviato *del parametro `-rom`* usato da DemulShooter for quel gioco. Quindi, se stai configurando per *Terminator 2 - Judgement Day* in MAME, il file utilizzato sarà `term2.ini` nella directory `MAMEHOOKER/ini/MAME` - allo stesso modo, se stai configurando per *Sega Golden Gun* eseguito in JConfig con DemulShooter, il file utilizzato sarà `sgg.ini`, per corrispondere alla riga di comando di DS `demulshooter.exe -target=ringwide -rom=sgg`.
+I giochi che devono essere gestiti da MAMEHOOKER hanno un file .ini che prende il nome dalla loro rom MAME - o in mancanza di questo, il nome abbreviato *del parametro `-rom`* usato da DemulShooter per quel gioco. Quindi, se stai configurando per *Terminator 2 - Judgement Day* in MAME, il file utilizzato sarà `term2.ini` nella directory `MAMEHOOKER/ini/MAME` - allo stesso modo, se stai configurando per *Sega Golden Gun* eseguito in JConfig con DemulShooter, il file utilizzato sarà `sgg.ini`, per corrispondere alla riga di comando di DS `demulshooter.exe -target=ringwide -rom=sgg`.
 
  * MAME fornisce gli output nativamente, e sono ciò che MAMEHOOKER indirizza ai dispositivi PC, ma devono essere abilitati manualmente cambiando la seguente impostazione nel `mame.ini` in:
 ```
@@ -115,7 +116,7 @@ Correlato al ***feedback personalizzato del solenoide*** della gun del rispettiv
 Correlato al **feedback di vibrazione quando subiscono danni** della gun del rispettivo giocatore, *fornito da DemulShooter.* Se il tuo gioco usa già `GunMotor`, probabilmente vorrai sceglierne uno o l'altro, altrimenti non sarai in grado di notare la differenza!
 
 ### `PX_Ammo/Life`
-Correlato ai **valori di stato del rispettivo giocatore,** *forniti da DemulShooter.* Ammo indica le munizioni attuali dell'arma del giocatore, e Life per il conteggio delle vite (0-9+) o la percentuale di vita (0-100), a seconda del sistema vitale del gioco - ad es. quelli con le *icone della vita* contro le barre/percentuale su 100%. Questo è usato principalmente per rappresentare questi valori sui display OLED, si disponibili.
+Correlato ai **valori di stato del rispettivo giocatore,** *forniti da DemulShooter.* Ammo indica le munizioni attuali dell'arma del giocatore, e Life per il conteggio delle vite (0-9+) o la percentuale di vita (0-100), a seconda del sistema vitale del gioco - ad es. quelli con le *icone della vita* contro le barre/percentuale su 100%. Questo è usato principalmente per rappresentare questi valori sui display OLED, se disponibili.
 
 ## Aprire, scrivere e chiudere le porte COM
 
@@ -256,7 +257,7 @@ Questo agirà essenzialmente sia come `F0x0` (disabilita solenoide) *sia* come `
 
 Tutto bellissimo per il Force Feedback, ma per quanto riguarda i LED? E se volessi farli *pulsare*? Beh, un gioco normalmente non fornisce un bit di stato `2` (per quanto ne so), ma noi *possiamo* sostituire ciò che fanno le funzioni "on" e "off" senza dover necessariamente corrispondere al bit di stato inviato dal gioco!
 
-Questo è il motivo per cui esiste `|` (la barra verticale o pipe); quando usata, indicherà a MAMEHOOKER che questi sono comandi diversi utilizzati per stati diversi di quel canale di output, e possiamo definire singolarmente cosa fanno questi stati. Quindi, si vuoi che il LED verde pulsi solo quando la lampada del pulsante start è impostata su on, faresti così:
+Questo è il motivo per cui esiste `|` (la barra verticale o pipe); quando usata, indicherà a MAMEHOOKER che questi sono comandi diversi utilizzati per stati diversi di quel canale di output, e possiamo definire singolarmente cosa fanno questi stati. Quindi, se vuoi che il LED verde pulsi solo quando la lampada del pulsante start è impostata su on, faresti così:
 ```
 cmw 1 F3x0|cmw 1 F3x2x1
 ```

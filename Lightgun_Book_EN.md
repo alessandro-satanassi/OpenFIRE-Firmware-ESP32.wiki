@@ -141,7 +141,7 @@ When installing, choose the file for your **board and its flash/PSRAM variant**;
 
 ### Camera, display and startup settings
 
-- **Camera:** in **Gun Settings → CAMERA Model**, choose **DFRobot SEN0158 / Wii**, **PAJ7025R2** or **PAJ7025R3** to match your camera (enable **Unlock CAMERA Modification** if the choice is locked). Then assign its pins in **Board Layout**: **Camera SDA** and **Camera SCL** for the DFRobot/Wii, or **Camera SPI MISO**, **MOSI**, **SCK** and **CS** for the PixArt cameras, besides power and ground. Save, and calibrate again after changing camera, lens or emitter placement. The R3's wider lens helps when playing close to the screen; it does not by itself give more accuracy or range. After a clean installation the camera is set to **DFRobot SEN0158 / Wii**: with a PAJ7025R2 or R3, select it and set its pins before calibrating, otherwise the WebApp reports **Device Error: Camera not available!**
+- **Camera:** in **Gun Settings → CAMERA Model**, choose **DFRobot SEN0158 / WiiCam**, **PixArt PAJ7025 R2** or **PixArt PAJ7025 R3** to match your camera (enable **Unlock CAMERA Modification** if the choice is locked). Then assign its pins in **Board Layout**: **Camera SDA** and **Camera SCL** for the DFRobot/Wii, or **Camera SPI MISO**, **MOSI**, **SCK** and **CS** for the PixArt cameras, besides power and ground. Save, and calibrate again after changing camera, lens or emitter placement. The R3's wider lens helps when playing close to the screen; it does not by itself give more accuracy or range. After a clean installation the camera is set to **DFRobot SEN0158 / WiiCam**: with a PAJ7025R2 or R3, select it and set its pins before calibrating, otherwise the WebApp reports **Device Error: Camera not available!**
 - **OLED display:** disabled by default. Enable **Enable OLED Display (SSD1306 128x64)** in **Gun Settings → I2C Peripherals**, assign **Peripherals SDA** and **Peripherals SCL** in **Board Layout** to the pins the display is wired to, then save and restart. If the display stays blank, try **Use Alternative Device Address**.
 - **Startup mode:** choose **Absolute Mouse** (default), **Gamepad (right stick)** or **Gamepad (left stick)** in **Gun Settings → Input / Output**, then save. This is the output used at the next normal startup; you can still change it from pause mode, until the gun is switched off, and a force feedback program or a script can change it with the serial commands `M0x0` (absolute mouse), `M0x1` (gamepad, right stick) and `M0x1L` (gamepad, left stick).
 - **Wireless pedal** (**Gun Settings → Input / Output**): enable it only if you use the wireless pedal, and leave both wired pedal inputs unmapped; otherwise disable it, so the gun does not search for a pedal at every start. A mapped wired pedal always takes priority. The wireless pedal works when the gun plays through the dongle; with the gun connected to the computer by USB cable, use a wired pedal.
@@ -178,8 +178,8 @@ You do not need MAMEHOOKER just to aim and shoot. Set up [game-driven force feed
 ### Run Modes
 Each profile has one of these modes:
 1. **Normal** - the position follows every frame of the camera, with no averaging.
-2. **Averaging** - the position is the average of the current and the previous frame.
-3. **Averaging2** - the position is a weighted average of the current frame and the two previous ones.
+2. **Averaging** (**1-Frame Avg** in the WebApp) - the position is the average of the current and the previous frame.
+3. **Averaging2** (**2-Frame Avg** in the WebApp) - the position is a weighted average of the current frame and the two previous ones.
 
 The averaging modes slightly reduce jitter without adding noticeable lag. The ESP32 port already filters jitter on its own, so **Normal** is the recommended mode.
 
@@ -226,15 +226,15 @@ The averaging modes slightly reduce jitter without adding noticeable lag. The ES
   - Holding A or B for half the hold-to-pause time (just over a second with the default 2.5 seconds) also exits the menu.
 
 Options, from first to last before the list starts again:
-* Calibrate current profile (always the first option)
-* Switch profiles (submenu)
+* **Calibrate** - calibrate the current profile (always the first option)
+* **Profile Select** (submenu)
   * Choose profile 1-4 with the navigation buttons and the trigger, or press C to go back.
-* Output Mode (submenu)
-  * Choose Absolute Mouse, Gamepad Right Stick or Gamepad Left Stick with the navigation buttons and the trigger, or press C to go back. The mode in use is marked with an asterisk. It lasts until the gun is switched off and Save Settings does not store it: the startup mode is set in the WebApp.
-* Save Settings (to the gun's memory)
-* Rumble on/off *(when rumble is enabled and no switch is fitted)*
-* Solenoid on/off *(when the solenoid is enabled and no switch is fitted)*
-* Send the Esc key to the PC
+* **Output Mode** (submenu)
+  * Choose Absolute Mouse, Gamepad Right Stick or Gamepad Left Stick with the navigation buttons and the trigger, or press C to go back. The mode in use is marked with an asterisk. It lasts until the gun is switched off and Save Gun Settings does not store it: the startup mode is set in the WebApp.
+* **Save Gun Settings** - save settings to the gun's memory
+* **Rumble Toggle** - rumble on/off *(when rumble is enabled and no switch is fitted)*
+* **Solenoid Toggle** - solenoid on/off *(when the solenoid is enabled and no switch is fitted)*
+* **Send Escape Keypress** - send the Esc key to the PC
 
 ### How to Calibrate
 
@@ -316,7 +316,7 @@ The grey crosshair shows where the gun is aiming and the red circle marks the ce
 
 - **After the installation the gun does nothing and the pointer does not move:** a new or clean-installed gun waits for its first calibration (the board's RGB LED, if present, blinks orange). Pull the trigger to calibrate, or calibrate from the WebApp; see [First-time Setup](#first-time-setup).
 - **The WebApp does not find the gun's port:** use a USB **data** cable (some cables only charge) and Chrome or Edge on a computer; other browsers can use the [offline WebApp](#configuration-with-the-webapp), and for a browser too old for both see the desktop App in [Board Configuration](#board-configuration). On boards with two USB connectors use the one wired to the ESP32-S3's own USB (OTG): on the DevKitC-1, seen from above with the connectors pointing away from you, it is the one on the right, in front of the built-in NeoPixel LED (the board picture in the WebApp's **Board Layout** tab labels it **USB OTG**). Close other WebApp pages, serial monitors and MAMEHOOKER, which can keep the port busy. If the gun was started holding **B**, its serial port is replaced by the offline WebApp network: restart without holding any buttons.
-- **WebApp message "Device Error: Camera not available!":** after a clean installation the camera is set to **DFRobot SEN0158 / Wii**. With a PAJ7025R2 or R3, select it in **Gun Settings → CAMERA Model**, set its pins in **Board Layout**, then save and restart. Otherwise check the camera power and that its wires are neither swapped nor assigned to other functions.
+- **WebApp message "Device Error: Camera not available!":** after a clean installation the camera is set to **DFRobot SEN0158 / WiiCam**. With a PAJ7025R2 or R3, select it in **Gun Settings → CAMERA Model**, set its pins in **Board Layout**, then save and restart. Otherwise check the camera power and that its wires are neither swapped nor assigned to other functions.
 - **No IR points in the test, or some are missing:** check that the emitters are on and suit the camera (940 nm for DFRobot/Wii, 850 nm for PAJ7025R2/R3), that the camera can see the whole layout, and that the sensitivity is not too low. Save the sensitivity before opening the test.
 - **Calibration does not move on to the next target:** in the WebApp or desktop App a target shot is refused while the camera does not see all four emitters (red crosshair). In the IR LEDs panel, an emitter marked with a red X must come back into view (step back if it leaves the view at the screen edges); also check that emitter, your distance and the [camera sensitivity](#ir-camera-sensitivity). See [How to calibrate](#how-to-calibrate).
 - **The pointer does not follow the sight:** calibrate again standing in front of the centre of the screen, without rotating the gun, and check that the profile uses the right IR layout (Square or Diamond).
