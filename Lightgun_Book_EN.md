@@ -106,7 +106,7 @@ Use one configuration page at a time. When you have finished, save, close the pa
 Buttons, pedals and switches are normally open: they connect their pin to GND when pressed or on. A **normally closed** device, such as the loader switch of the Blamcon Vyper, does the opposite. To use one, in **Board Layout** of the WebApp or the desktop App:
 
 1. Tick **Use Custom Pins**.
-2. Turn on **View > Show Unsafe Settings**, then tick **Edit NC Inputs**: it shows the **NC** boxes next to the pins. When it is off, the inverted pins only show the word **NC**. It is not saved and goes off at every connection and when **Show Unsafe Settings** is turned off, so the inversions cannot be changed by mistake.
+2. Turn on **View > Show Unsafe Settings**, then tick **Edit NC Inputs**: it shows the **NC** boxes next to the pins. When it is off, the inverted pins only show the word **NC**. It is not saved and goes off at every connection and when **Show Unsafe Settings** is turned off, so the inversions cannot be changed by mistake. Turning it off does not clear the inversions already set.
 3. Tick **NC** next to the input, then **Save and Send Settings**.
 
 The **NC** box appears only for buttons, pedals wired to the gun (not the wireless pedal) and the Rumble, Solenoid and Autofire switches. The inversion belongs to the function, so it follows it if you move it to another pin. If you take the function off its pin, its NC box is cleared. With the board's default layout (Use Custom Pins off) no input is inverted. The inversion also applies to the startup shortcuts (Trigger + A, B).
