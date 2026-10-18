@@ -111,7 +111,7 @@ Usa una sola pagina di configurazione alla volta. Al termine salva, chiudi la pa
 Pulsanti, pedali e interruttori sono normalmente aperti: collegano il loro pin a GND quando sono premuti o accesi. Un dispositivo **normalmente chiuso**, come l'interruttore del caricatore della Blamcon Vyper, fa il contrario. Per usarlo, in **Layout Scheda** della WebApp o dell'App desktop:
 
 1. Spunta **Usa pin personalizzati**.
-2. Spunta **Modifica ingressi NC**: fa comparire le caselle **NC** accanto ai pin. Quando è spenta, sui pin invertiti compare solo la scritta **NC**. Non viene salvata e si spegne a ogni connessione, così le inversioni non si possono cambiare per errore.
+2. Attiva **Visualizza > Mostra Impostazioni Non Sicure**, poi spunta **Modifica ingressi NC**: fa comparire le caselle **NC** accanto ai pin. Quando è spenta, sui pin invertiti compare solo la scritta **NC**. Non viene salvata e si spegne a ogni connessione e quando spegni **Mostra Impostazioni Non Sicure**, così le inversioni non si possono cambiare per errore.
 3. Spunta **NC** accanto all'ingresso, poi **Salva e invia impostazioni**.
 
 La casella **NC** compare solo per pulsanti, pedali collegati alla pistola (non il pedale wireless) e gli interruttori Rumble, Solenoide e Autofire. L'inversione appartiene alla funzione, quindi la segue se la sposti su un altro pin. Se togli la funzione dal pin, la casella NC si azzera. Con il layout predefinito della scheda (Usa pin personalizzati spento) nessun ingresso è invertito. L'inversione vale anche per le scorciatoie all'avvio (Grilletto + A, B).
