@@ -11,14 +11,14 @@ Usa i comandi qui sotto quando un programma di avvio del gioco o uno script deve
 
 ## Comandi OpenFIRE - sfrutta al massimo le tue gun!
 
-Di seguito è riportato un elenco di tutti i comandi seriali comuni che OpenFIRE riconosce e che possono essere utilizzati al di fuori dell'integrazione di tipo MAMEHOOKER. Questi possono essere lanciati singolarmente tramite riga di comando su Windows o Linux, oppure in una sorta di script batch, per modificare alcuni aspetti di qualsiasi lightgun.
+Di seguito trovi i comandi seriali comuni di OpenFIRE utilizzabili anche senza MAMEHOOKER. Puoi inviarli singolarmente dalla riga di comando su Windows o Linux, oppure inserirli in uno script per modificare le impostazioni della lightgun.
 
 Per inviare questi comandi, usa:
  - **Windows:** `echo commandsHere > COM#`, dove # è la porta COM assegnata alla lightgun, in base a Gestione dispositivi di Windows - questi sono *valori fissi*.
- - **Linux:** `echo commandsHere > /dev/ttyACM#`, dove # è il numero assegnato all'oggetto porta seriale della lightgun, ordinato dal primo all'ultimo microcontrollore collegato - questi sono *valori dinamici* e possono cambiare a seconda dell'ordine in cui le gun sono state collegate/riconosciute dal kernel.
+ - **Linux:** `echo commandsHere > /dev/ttyACM#`, dove # è il numero assegnato alla porta seriale della lightgun, ordinato dal primo all'ultimo microcontrollore collegato - questi sono *valori dinamici* e possono cambiare a seconda dell'ordine in cui le pistole sono state collegate o riconosciute dal kernel.
 
 I comandi OpenFIRE sono i seguenti:
  * `M0x0` / `M0x1` / `M0x1L` - Modalità di uscita: mouse assoluto, gamepad con la mira sullo stick destro, gamepad con la mira sullo stick sinistro. Il cambio dura fino allo spegnimento o al cambio successivo. La modalità all'avvio si imposta nella WebApp (**Impostazioni Gun → Input / Output → Modalità all'avvio**) e anche il menu di pausa può cambiarla ([manuale operativo](Lightgun_Book_IT#pulsanti-predefiniti-in-modalità-pausa-hotkey-italiano)).
- * `XR#` - Rimappa al Giocatore (#), dove # è il numero del giocatore desiderato. Le gun usano per impostazione predefinita i tasti del numero di giocatore scelto nella WebApp (**Impostazioni Gun → Identificatore TinyUSB**), e con un Product ID personalizzato ripiegano sui tasti del Giocatore 1, `1` e `5` per Start e Select.
+ * `XR#` - Rimappa al Giocatore (#), dove # è il numero del giocatore desiderato. Le pistole usano per impostazione predefinita i tasti del numero di giocatore scelto nella WebApp (**Impostazioni Gun → Identificatore TinyUSB**), e con un Product ID personalizzato usano i tasti del Giocatore 1, `1` e `5` per Start e Select.
  * `XI#` - Imposta l'intervallo dell'Autofire (impostato tramite interruttore hardware o da un comando `M8x2`/`M8x1`); 0 per tempi di attesa OFF normali, 1 per tempi di attesa OFF raddoppiati.
  

@@ -164,7 +164,7 @@ Termina la modalità seriale e restituisce alla pistola il controllo del force f
  * `E` - Termina la comunicazione seriale
 
 ### `M` - Comandi Mode (Modalità)
-Questi impostano diversi parametri sulla pistola per dirle come dovrebbe comportarsi nel gioco. Le diverse "modalità" sono:
+Questi comandi impostano il comportamento della pistola durante il gioco. Le modalità disponibili sono:
  * `M0` - Modalità Output Dispositivo
    * `x0` - Mouse & Keyboard (Tastiera) (su OpenFIRE ESP32 uno stick analogico usato come stick del gamepad torna anche sullo stick sinistro, come all'avvio)
    * `x1` - Gamepad, con Telecamera mappata sullo Stick Destro
@@ -220,18 +220,18 @@ Questi comandi attivano e disattivano direttamente le periferiche della pistola:
  * `F0` - Solenoide
    * `x0` - Spento (Off)
    * `x1` - Acceso (On)
-   * `x2x#` - Impulso (la pistola gestisce on/off), dove # è il numero di impulsi da mettere in coda (da 0 a 255). NOTA: un conteggio di 0 equivale a richiedere un conteggio di 1, a patto che non ci siano impulsi attualmente in coda.
+   * `x2x#` - Impulso (la pistola gestisce on/off), dove # è il numero di impulsi da mettere in coda (da 0 a 255). NOTA: il valore 0 richiede 1 impulso, purché non ce ne siano già in coda.
  * `F1` - Rumble
    * `x0` - Spento (Off)
    * `x1` - Acceso (On)
-   * `x2x#` - Impulso (la pistola gestisce on/off), dove # è il numero di impulsi da mettere in coda (da 0 a 255). NOTA: un conteggio di 0 equivale a richiedere un conteggio di 1, a patto che non ci siano impulsi attualmente in coda.
+   * `x2x#` - Impulso (la pistola gestisce on/off), dove # è il numero di impulsi da mettere in coda (da 0 a 255). NOTA: il valore 0 richiede 1 impulso, purché non ce ne siano già in coda.
  * `F2` - Canale RGB Rosso
  * `F3` - Canale RGB Verde
  * `F4` - Canale RGB Blu
    * (Per TUTTI i comandi RGB:)
    * `x0` - Spento (Off)
    * `x1x#` - Acceso, dove # determina l'intensità del colore (da 0=spento a 255=max)
-   * `x2x#` - Impulso (la pistola gestisce on/off), dove # è il numero di impulsi da mettere in coda (da 0 a 255). NOTA: un conteggio di 0 equivale a richiedere un conteggio di 1, a patto che non ci siano impulsi attualmente in coda.
+   * `x2x#` - Impulso (la pistola gestisce on/off), dove # è il numero di impulsi da mettere in coda (da 0 a 255). NOTA: il valore 0 richiede 1 impulso, purché non ce ne siano già in coda.
  * `FD` - Evento Display (**Esclusiva OpenFIRE**)
    * `Ax#` - Nuovo Conteggio Munizioni
    * `Lx#` - Nuovo Conteggio Vite
