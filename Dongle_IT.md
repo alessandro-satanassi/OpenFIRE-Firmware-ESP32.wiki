@@ -60,7 +60,7 @@ Pinout delle schede supportate per l'uso come dongle:
 Nel Web Flasher scegli **Dongle**, la tua scheda esatta e la sua variante flash/PSRAM. Usa firmware della stessa release della pistola (7.0.0). Il dongle si programma tramite la sua porta USB; le scorciatoie all'avvio della pistola (Grilletto + A e B) non valgono per il dongle, quindi se non entra da solo in modalità aggiornamento usa i suoi pulsanti BOOT/RESET.
 
 #### WEB FLASHER (Consigliato per qualsiasi utente)
-Il modo più semplice, veloce e sicuro per installare o aggiornare il firmware. Niente da installare: funziona nel browser.
+Il modo consigliato per installare o aggiornare il firmware. Niente da installare: funziona nel browser.
 * **Requisiti:** un computer con Google Chrome, Microsoft Edge o Opera.
 
 **[AVVIA OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it)**

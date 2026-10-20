@@ -41,7 +41,7 @@ Pinout delle schede supportate per l'uso come pedale:
 Nel Web Flasher scegli **Pedal**, la tua scheda esatta e la sua variante flash/PSRAM. Usa firmware della stessa release della pistola (7.0.0). Il pedale si programma tramite la sua porta USB; le scorciatoie all'avvio della pistola (Grilletto + A e B) non valgono per il pedale, quindi se non entra da solo in modalità aggiornamento usa i suoi pulsanti BOOT/RESET.
 
 #### WEB FLASHER (Consigliato per qualsiasi utente)
-Il modo più semplice, veloce e sicuro per installare o aggiornare il firmware. Niente da installare: funziona nel browser.
+Il modo consigliato per installare o aggiornare il firmware. Niente da installare: funziona nel browser.
 * **Requisiti:** un computer con Google Chrome, Microsoft Edge o Opera.
 
 **[AVVIA OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it)**
@@ -77,7 +77,7 @@ Il pedale non ha un pulsante di associazione: si associa alla pistola durante un
 1. **Pedale acceso:** appena riceve alimentazione (batteria o power bank), il pedale attende una pistola *(con i 4 LED collegati, una luce scorre avanti e indietro, come KITT di Supercar)*.
 2. **Finestra di ricerca:** quando accendi la pistola, questa si collega prima al dongle; subito dopo, con l'opzione sopra attiva e nessun pedale cablato assegnato, cerca un pedale per circa **10 secondi**.
 3. **Associazione:** se il pedale è acceso e a portata durante quei 10 secondi, la pistola lo trova, vi si associa in modo esclusivo e smette di cercare *(i LED confermano la connessione, poi resta acceso il LED 1, 2, 3 o 4, che indica il numero del giocatore della pistola)*.
-4. **Gioco:** da questo momento ogni pressione arriva all'istante alla pistola, che la invia al computer insieme al grilletto e alla mira. I due ingressi del pedale funzionano come i pulsanti **Pedale** e **Pedale alternativo** della pistola: per impostazione predefinita tasto mouse 4 e tasto mouse 5, rimappabili nella scheda **Mappatura Pulsanti** della WebApp.
+4. **Gioco:** da questo momento la pistola riceve ogni pressione del pedale e la invia al computer insieme al grilletto e alla mira. I due ingressi del pedale funzionano come i pulsanti **Pedale** e **Pedale alternativo** della pistola: per impostazione predefinita tasto mouse 4 e tasto mouse 5, rimappabili nella scheda **Mappatura Pulsanti** della WebApp.
 5. **Riconnessione rapida:** se spegni la pistola mentre pedale e dongle restano accesi, alla riaccensione della pistola il pedale si ricollega quasi all'istante, senza i 10 secondi di ricerca.
 
 > [!IMPORTANT]

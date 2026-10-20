@@ -41,7 +41,7 @@ Pinouts of the supported boards for use as a pedal:
 In the Web Flasher choose **Pedal**, your exact board and its flash/PSRAM variant. Use firmware from the same release as the gun (7.0.0). The pedal is programmed through its own USB port; the gun's Trigger + A and B startup shortcuts do not apply to it, so if it does not enter update mode by itself, use its BOOT/RESET buttons.
 
 #### WEB FLASHER (Recommended for all users)
-The easiest, fastest and safest way to install or update the firmware. Nothing to install: it runs in your browser.
+The recommended way to install or update the firmware. Nothing to install: it runs in your browser.
 * **Requirements:** a computer with Google Chrome, Microsoft Edge or Opera.
 
 **[LAUNCH OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=en)**
@@ -77,7 +77,7 @@ The pedal has no pairing button: it pairs with the gun during a short window whe
 1. **Pedal on:** as soon as it is powered (battery or power bank), the pedal waits for a gun *(with the 4 LEDs connected, a light runs back and forth, like KITT from Knight Rider)*.
 2. **Search window:** when you switch on the gun, it first connects to the dongle; right after that, with the option above enabled and no wired pedal mapped, it looks for a pedal for about **10 seconds**.
 3. **Pairing:** if the pedal is on and in range during those 10 seconds, the gun finds it, pairs with it exclusively and stops searching *(the LEDs confirm the connection, then LED 1, 2, 3 or 4 stays on, showing the gun's player number)*.
-4. **Play:** from now on every press reaches the gun instantly, and the gun sends it to the computer together with the trigger and the aim. The two pedal inputs work like the gun's **Pedal** and **Alt Pedal** buttons: mouse button 4 and mouse button 5 by default, remappable in the WebApp's **Button Mapping** tab.
+4. **Play:** the gun receives each pedal press and forwards it to the computer together with the trigger and the aim. The two pedal inputs work like the gun's **Pedal** and **Alt Pedal** buttons: mouse button 4 and mouse button 5 by default, remappable in the WebApp's **Button Mapping** tab.
 5. **Fast reconnection:** if you switch the gun off while the pedal and the dongle stay on, the pedal reconnects almost instantly when you switch the gun back on, without the 10-second search.
 
 > [!IMPORTANT]

@@ -69,6 +69,8 @@ New to OpenFIRE? Here is what you need and the steps to follow; each step links 
 7. **Test** the buttons in **Gun Tests** and the camera with **Open IR Camera Tester...** ([test mode](Lightgun_Book_EN#test-mode)).
 8. **Play** with the USB cable, or wirelessly: plug in the [dongle](Dongle_EN) and wait about 15 seconds, switch on the [wireless pedal](Pedal_EN) if you use one, then switch on the gun. [Your First Game](Lightgun_Book_EN#your-first-game) explains how to leave configuration and set up the game's inputs. For two to four players, see [several guns](Lightgun_Book_EN#multiple-guns-and-multiplayer).
 
+For a first test after calibration, try [OpenFIRE ShootingGallery](https://alessandro-satanassi.itch.io/openfire-shootinggallery), a mini-game created for testing your lightgun, playable online or available to download for Windows, Linux and macOS.
+
 If something does not work, see [Common Problems](Lightgun_Book_EN#common-problems). The [operational manual](Lightgun_Book_EN) explains buttons, pause mode and profiles.
 
 ## What's New in 7.0.0
@@ -157,7 +159,7 @@ For wireless play the pedal talks to the lightgun, and the lightgun to the dongl
 
 ## Quick Installation (Web Flasher)
 
-The easiest, fastest and safest way to install or update the firmware of any module (Lightgun, Dongle or Pedal) is the Web Flasher. No drivers and no programs: everything runs in your browser.
+The recommended way to install or update the firmware of any module (Lightgun, Dongle or Pedal) is the Web Flasher. No drivers and no programs: everything runs in your browser.
 
 * **Requirements:** a computer with Google Chrome, Microsoft Edge or Opera.
 

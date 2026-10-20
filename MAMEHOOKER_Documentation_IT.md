@@ -15,38 +15,38 @@
 
 ## Guida all'installazione di MAMEHOOKER
 
-[MAMEHOOKER](http://dragonking.arcadecontrols.com/static.php?page=aboutmamehooker) è... *complicato,* poiché le funzionalità di force feedback sono tutte controllate da file .ini (qui definiti "file di configurazione") situati in `MAMEHOOKER/ini/MAME`. E piuttosto che mantenere i codici in chiaro un *segreto*, manteniamo qui una documentazione estensiva su tutti i dettagli per ottenere il force feedback controllato dai giochi per i sistemi di lightgun attualmente compatibili — concentrandoci principalmente su OpenFIRE, sebbene gran parte di questo valga ancora per alcuni altri sistemi, a meno che non sia specificato diversamente.
+[MAMEHOOKER](http://dragonking.arcadecontrols.com/static.php?page=aboutmamehooker) usa file di configurazione .ini, nella cartella `MAMEHOOKER/ini/MAME`, per associare gli eventi del gioco agli effetti di force feedback. Questa guida spiega come configurarli per OpenFIRE. Gran parte delle istruzioni vale anche per altri sistemi di lightgun compatibili; le differenze sono indicate dove necessario.
 
 ###### ([Link di download diretto per MameHooker 5.1 in caso di problemi](http://dragonking.arcadecontrols.com/files/mamehooker5.1.rar))
 
 ### Setup:
 * Su Windows, MAMEHOOKER richiede l'esecuzione con i privilegi di Amministratore - altrimenti, riceverai un errore generico riguardante un file DLL.
-* Su Linux, MAMEHOOKER richiede un wineprefix con il verbo winetricks `vbrun6` (Visual Basic 6 Runtime). Questo funzionerà solo con i giochi in esecuzione *nello stesso prefix* e, ovviamente, funziona solo con i giochi Windows eseguiti tramite Wine (per quanto ne so, non esiste alcun supporto per gli output in nessun programma o emulatore nativo per Linux... almeno per i due programmi che lo utilizzerebbero, MAME e RetroArch).
+* Su Linux, esegui MAMEHOOKER tramite Wine e installa `vbrun6` (Visual Basic 6 Runtime) con winetricks. Il gioco Windows deve essere eseguito nello stesso prefisso Wine. Per gli emulatori Linux nativi, consulta l'alternativa QMamehook indicata sotto e il manuale operativo.
 
-Per far "comunicare" MAMEHOOKER con la gun, dovrai assicurarti che la porta COM del microcontrollore sia mappata in relazione al numero del giocatore previsto - quindi se la tua gun deve essere il Giocatore 1, deve essere la COM1, il Giocatore 2 è la COM2, ecc. Mamehooker vedrà solo fino alla COM4, ed è previsto che la tua gun sia assegnata allo slot appropriato.
+Per usare MAMEHOOKER, assegna alla porta COM della pistola il numero del giocatore: COM1 per il Giocatore 1, COM2 per il Giocatore 2, e così via. MAMEHOOKER gestisce le porte da COM1 a COM4, quindi ogni pistola deve essere assegnata alla porta corrispondente.
 
 * **Per impostare una porta COM su Windows:**
-  * Mentre il dispositivo è collegato, vai su Gestione dispositivi e sotto la categoria *"Porte (COM e LPT)"*, fai clic con il tasto destro su quella che probabilmente è la tua gun (nel mio caso, era mappata di default su COM5/6), e clicca su **Proprietà**
+  * Con la pistola collegata, apri Gestione dispositivi ed espandi *"Porte (COM e LPT)"*. Fai clic con il tasto destro sulla porta della pistola e scegli **Proprietà**.
 ![Win1](assets/docs/img/mamehooker/1543d0b2fe.png)
-  * Naviga nella scheda **Impostazioni della porta** nella finestra che appare, e clicca su **Avanzate...**
+  * Apri la scheda **Impostazioni della porta** e fai clic su **Avanzate...**
 ![Win2](assets/docs/img/mamehooker/73de58f681.png)
-  * Infine, clicca sul menu a tendina **Numero porta COM**, e impostala sulla porta del giocatore che desideri per la tua gun.
+  * Nel menu **Numero porta COM**, scegli la porta corrispondente al giocatore.
 ![Win3](assets/docs/img/mamehooker/22c9ddf96c.png)
-  * Quando hai finito, clicca su **OK** nella finestra delle impostazioni Avanzate, e **OK** sulla finestra delle proprietà del driver.
+  * Conferma con **OK** in entrambe le finestre.
 
 * **Per impostare una porta COM su Linux:**
-  * Il Wineprefix in cui è in esecuzione Mamehooker deve semplicemente avere queste chiavi di registro assegnate nel Registro di Wine, in `HKEY_LOCAL_MACHINE\Software\Wine\Ports` - dove `ttyACM#` è il dispositivo seriale di Arduino, e `ttyS0` è integrato in Linux per impostazione predefinita (e normalmente prende il posto della COM1, da qui la necessità di ridefinirle qui).
+  * Nel registro del prefisso Wine usato da MAMEHOOKER, configura le associazioni mostrate sotto in `HKEY_LOCAL_MACHINE\Software\Wine\Ports`. `ttyACM#` è il dispositivo seriale della scheda; `ttyS0` è normalmente associato a COM1, perciò occorre ridefinire l'associazione.
 ![WineReg](assets/docs/img/mamehooker/133f88b9ed.png)
 
-Se stai usando questo sistema con gli output forniti da DemulShooter (assicurati che gli *Outputs* siano abilitati in `DemulShooter_GUI.exe`), Mamehooker *deve essere avviato e avere la sua icona nella barra delle applicazioni prima* che parta DS, seguito dal gioco.
+Se usi gli output di DemulShooter, abilita gli *Outputs* in `DemulShooter_GUI.exe`. Avvia prima MAMEHOOKER e attendi che compaia la sua icona nell'area di notifica; poi avvia DemulShooter e infine il gioco.
 
-Nota a margine: se hai solo bisogno del force feedback per le lightgun, considera l'utilizzo dell'utility [QMamehook](https://github.com/SeongGino/QMamehook) di @SeongGino; un server in background compattato e modernizzato, creato per essere più facile da usare e multipiattaforma. Nessuna delle configurazioni descritte sopra si applica a QMH, ma il resto di questo documento sì!
+Se ti serve solo il force feedback per le lightgun, puoi usare [QMamehook](https://github.com/SeongGino/QMamehook) di @SeongGino: un programma leggero, moderno e multipiattaforma che funziona in background. Le istruzioni di configurazione di MAMEHOOKER riportate sopra non si applicano a QMH; il resto della guida resta valido.
 ___
 ## Come funziona MAMEHOOKER?
 
-I giochi che devono essere gestiti da MAMEHOOKER hanno un file .ini che prende il nome dalla loro rom MAME - o in mancanza di questo, il nome abbreviato *del parametro `-rom`* usato da DemulShooter per quel gioco. Quindi, se stai configurando per *Terminator 2 - Judgement Day* in MAME, il file utilizzato sarà `term2.ini` nella directory `MAMEHOOKER/ini/MAME` - allo stesso modo, se stai configurando per *Sega Golden Gun* eseguito in JConfig con DemulShooter, il file utilizzato sarà `sgg.ini`, per corrispondere alla riga di comando di DS `demulshooter.exe -target=ringwide -rom=sgg`.
+Ogni gioco usa un file .ini con il nome della sua ROM MAME oppure con il nome indicato dal parametro `-rom` di DemulShooter. Per *Terminator 2 - Judgement Day* in MAME, il file è `term2.ini` nella cartella `MAMEHOOKER/ini/MAME`. Per *Sega Golden Gun* eseguito in JConfig con DemulShooter, è `sgg.ini`, come nella riga di comando `demulshooter.exe -target=ringwide -rom=sgg`.
 
- * MAME fornisce gli output nativamente, e sono ciò che MAMEHOOKER indirizza ai dispositivi PC, ma devono essere abilitati manualmente cambiando la seguente impostazione nel `mame.ini` in:
+ * MAME fornisce gli output che MAMEHOOKER inoltra ai dispositivi, ma occorre prima abilitarli in `mame.ini`:
 ```
 #
 # OSD OUTPUT OPTIONS
@@ -58,7 +58,7 @@ output                    windows
 
 ## Come funzionano i file di configurazione?
 
-Questa è l'anatomia di base di un file ini compatibile con MAMEHOOKER - i giochi possono avere tutti gli output disponibili o solo alcuni, e dipende dal gioco se forniscono quel determinato canale di output o meno, ma questi sono quelli su cui dovrai concentrarti principalmente:
+L'esempio seguente elenca gli output più comuni in un file ini compatibile con MAMEHOOKER. Ogni gioco ne supporta un insieme diverso, quindi potrebbero servirtene solo alcuni:
 
 ```
 [General]
@@ -91,65 +91,65 @@ P2_Damaged=
 ## `[General]`
 Qui ci interessano solo due elementi:
 ### `MameStart`
-I comandi inviati quando il programma viene agganciato inizialmente e il gioco viene avviato. È qui che stabiliamo le porte COM utilizzate, le apriamo e inviamo i codici per segnalare che la gun è in modalità di controllo seriale - rigorosamente in quest'ordine.
+Questi comandi vengono eseguiti all'avvio del gioco: aprono le porte COM e poi passano al programma il controllo del force feedback della pistola, in quest'ordine.
 
 ### `MameStop`
-I comandi inviati quando il programma viene chiuso. Qui vengono inviati i segnali per terminare la comunicazione seriale con la gun e chiudere la porta COM - rigorosamente in quest'ordine.
+Questi comandi vengono eseguiti alla chiusura del gioco: terminano la modalità di controllo seriale e poi chiudono la porta COM, in quest'ordine.
 
 Gli altri in questa sezione non hanno importanza, almeno per le Lightgun.
 
 ## `[Output]`
-Il cuore della configurazione, è qui che associamo i comandi con i 'canali' di output che il gioco utilizza.
+In questa sezione si associano i comandi ai canali di output del gioco.
 ### `PX_LmpStart/LmpPanel`, `LmpBillboard`
-Questi sono correlati alle lampade/LED dei rispettivi pulsanti Start o al Pannello del cabinato arcade originale corrispondente al lato del giocatore, e all'illuminazione del marquee (l'insegna del cabinato). Per le gun, probabilmente vorrai impostare il *LmpStart* per i LED.
+Questi output controllano le lampade o i LED dei pulsanti Start, del pannello del giocatore e dell'insegna del cabinato (marquee). Sulla pistola puoi usare *LmpStart* per comandare i LED.
 
 ### `PX_GunRecoil`
-Correlato al **feedback del rinculo** della gun del rispettivo giocatore, (di solito) sotto forma di solenoide, *fornito nativamente dal gioco.* Nota che per alcuni giochi con force feedback fornito da DemulShooter, questo canale di output potrebbe non avere l'effetto previsto (*Operation G.H.O.S.T.* è un esempio in cui questo non funziona bene).
+Indica il **rinculo della pistola** del giocatore, di solito prodotto da un solenoide, *fornito direttamente dal gioco*. Con alcuni giochi gestiti da DemulShooter, come *Operation G.H.O.S.T.*, questo canale potrebbe non dare l'effetto previsto.
 
 ### `PX_GunMotor`
-Correlato al **motore rumble (vibrazione)** della gun del rispettivo giocatore, *fornito nativamente dal gioco.* Questa può essere la forma primaria di force feedback in alcuni giochi (come *Kidou Senshi Gundam: Spirits of Zeon*), o utilizzata in modo più convenzionale come feedback sottile durante determinati eventi di gioco (come nel caso dei giochi *Haunted Museum*).
+Indica la **vibrazione della pistola** del giocatore, *fornita direttamente dal gioco*. Può essere l'effetto principale, come in *Kidou Senshi Gundam: Spirits of Zeon*, oppure una vibrazione leggera associata a determinati eventi, come nei giochi *Haunted Museum*.
 
 ### `PX_CtmRecoil`
-Correlato al ***feedback personalizzato del solenoide*** della gun del rispettivo giocatore, *fornito da DemulShooter.* Questo è il canale di feedback per i solenoidi che vorrai usare se stai giocando a un gioco nativo di Windows/dump arcade.
+Indica il ***rinculo personalizzato del solenoide***, *fornito da DemulShooter*. È il canale da usare per il solenoide nei giochi Windows e nei dump arcade gestiti da DemulShooter.
 
 ### `PX_Damaged`
-Correlato al **feedback di vibrazione quando subiscono danni** della gun del rispettivo giocatore, *fornito da DemulShooter.* Se il tuo gioco usa già `GunMotor`, probabilmente vorrai sceglierne uno o l'altro, altrimenti non sarai in grado di notare la differenza!
+Indica la **vibrazione quando il giocatore subisce danni**, *fornita da DemulShooter*. Se il gioco usa già `GunMotor`, scegli quale dei due effetti utilizzare, per evitare di confonderli.
 
 ### `PX_Ammo/Life`
-Correlato ai **valori di stato del rispettivo giocatore,** *forniti da DemulShooter.* Ammo indica le munizioni attuali dell'arma del giocatore, e Life per il conteggio delle vite (0-9+) o la percentuale di vita (0-100), a seconda del sistema vitale del gioco - ad es. quelli con le *icone della vita* contro le barre/percentuale su 100%. Questo è usato principalmente per rappresentare questi valori sui display OLED, se disponibili.
+Questi output, *forniti da DemulShooter*, indicano **munizioni e vite del giocatore**. Ammo è il numero di munizioni rimaste; Life è il numero di vite (0-9+) oppure la percentuale di vita (0-100), secondo il gioco. Servono soprattutto a mostrare questi valori sul display OLED, se presente.
 
 ## Aprire, scrivere e chiudere le porte COM
 
-Ora che sai a cosa sono collegati gli output, come li usiamo?
+I comandi si inviano attraverso la porta seriale della pistola.
 
-Se desideri inviare comandi singoli *senza* usare alcuna utility, questo può essere fatto con il comando `echo x > y` - dove `x` è la stringa da inviare, e `y` è il percorso del dispositivo a cui inviarla; per i percorsi dei dispositivi, Windows usa `COM#` (dove `#` è la porta COM della gun, come indicato in Gestione dispositivi), e Linux *normalmente* usa un percorso come `/dev/ttyACM#` (dove `#` è un numero progressivo assegnato dal kernel, dal primo all'ultimo dispositivo collegato).
+Per inviare comandi singoli *senza* un programma dedicato, usa `echo x > y`: `x` è il comando e `y` il percorso del dispositivo. Su Windows usa `COM#`, dove `#` è il numero della porta della pistola in Gestione dispositivi. Su Linux il percorso è normalmente `/dev/ttyACM#`, dove `#` è assegnato dal kernel in base all'ordine di collegamento dei dispositivi.
 
-Per MAMEHOOKER, qualsiasi output desideriamo verrà inviato a una porta COM, e farlo è piuttosto semplice: ogni comando deve iniziare con una porta COM **OPEN** (apri) (`cmo #`), **WRITE** (scrivi) (`cmw #`), o **CLOSE** (chiudi) (`cmc #`) - dove # è la porta a cui è indirizzato. I comandi devono essere inseriti uno alla volta, con la `,` (virgola) che dice a MAMEHOOKER di eseguirli in successione.
+In MAMEHOOKER, ogni comando specifica la porta COM e l'operazione: **OPEN** (apri) con `cmo #`, **WRITE** (scrivi) con `cmw #`, oppure **CLOSE** (chiudi) con `cmc #`. Il simbolo # indica la porta. Separa i comandi con una `,` (virgola) per eseguirli in successione.
 
-I comandi di **OPEN** (apertura) della porta COM iniziano con `cmo`, seguiti dal numero di porta, e poi da una stringa che inizializza l'ambiente della porta com. Per semplicità,
+Per **aprire** la porta COM, usa `cmo` seguito dal numero della porta e dai parametri di comunicazione. Per esempio:
 ```
 cmo 1 baud=9600_parity=N_data=8_stop=1, cmo 2 baud=9600_parity=N_data=8_stop=1,
 ```
-...è quello che userai in `MameStart` per aprire la COM1 e la COM2. Ma questo da solo non farà nulla - dobbiamo poter inviare effettivamente dei comandi.
+Inserisci questa sequenza in `MameStart` per aprire COM1 e COM2. Puoi quindi inviare i comandi alle pistole.
 
-I comandi di **WRITE** (scrittura) della porta COM iniziano con `cmw`, seguiti dal numero di porta, e poi dal "messaggio" che invierai affinché la gun lo elabori. Alla gun deve essere segnalato che il PC vuole prendere il controllo, quindi dopo i comandi di apertura COM `cmo`, scriviamo:
+Per **scrivere** sulla porta COM, usa `cmw` seguito dal numero della porta e dal messaggio da inviare alla pistola. Dopo aver aperto le porte con `cmo`, invia il comando che passa al PC il controllo del force feedback:
 ```
 cmw 1 S, cmw 2 S,
 ```
-...questo invia un comando base di Start alla gun, che le segnala di entrare nella modalità di controllo seriale. Facciamo la stessa cosa, solo con un comando diverso, per la riga `MameStop` per quando stiamo *terminando* la comunicazione...
+Questa sequenza avvia la modalità di controllo seriale. Per terminarla, inserisci nella riga `MameStop` la sequenza seguente.
 
-I comandi di **CLOSE** (chiusura) della porta COM, pertanto, fanno esattamente questo; iniziando con `cmc`, seguiti dal numero di porta, chiudono il canale di comunicazione per la porta. Quindi per `MameStop`, useremo invece:
+Per **chiudere** una porta COM usa `cmc` seguito dal numero della porta. In `MameStop`, invia il comando di fine prima di chiudere la porta:
 ```
 cmw 1 E, cmw 2 E, cmc 1, cmc 2
 ```
-...questo invia il comando seriale END alla gun, dicendole che il PC ha finito di gestire il force feedback e restituisce il controllo delle sue funzioni alla gun stessa, chiudendo poi correttamente il canale.
+Questa sequenza invia il comando seriale END, restituisce alla pistola il controllo del force feedback e infine chiude la porta.
 
 ## Comandi seriali della Lightgun
 
-Altri sistemi di lightgun hanno già stabilito un 'linguaggio' comune, ovvero un set standardizzato di stringhe abbreviate che una gun cerca e a cui risponde. *OpenFIRE* segue la sintassi preesistente e aggiunge alcuni comandi extra specifici per questo sistema; a scopo di documentazione pubblica, l'intero 'linguaggio' verrà riportato qui, con note specifiche per OpenFIRE dove necessario.
+OpenFIRE usa la sintassi dei comandi condivisa da altri sistemi di lightgun e aggiunge alcuni comandi propri. L'elenco seguente include i comandi comuni e le note specifiche per OpenFIRE.
 
 ### `S` - Comandi di Start (Avvio)
-Fa esattamente quello che dice, *avvia* la modalità seriale sulla gun - OpenFIRE lo rileverà, attiverà l'interruttore `serialMode` e accenderà il LED integrato e/o esterno della scheda (se presente) con un'intensità di grigio media per indicare questo passaggio. Il comando START tecnicamente definisce delle "modalità":
+Avvia la modalità seriale (`serialMode`) e passa al programma il controllo del force feedback. Il LED integrato e/o esterno della scheda, se presente, si illumina di grigio a media intensità per segnalare il cambio. Il comando START prevede queste modalità:
  * `S0` - Avvio con solenoide abilitato
  * `S1` - Avvio con rumble abilitato
  * `S2` - Avvio con LED ROSSO abilitato
@@ -157,14 +157,14 @@ Fa esattamente quello che dice, *avvia* la modalità seriale sulla gun - OpenFIR
  * `S4` - Avvio con LED BLU abilitato
  * `S6` - Avvio con tutto abilitato
 
-...ma sembra più un *suggerimento* che altro, poiché, ancora una volta, è compito della configurazione determinare quali dispositivi utilizzare. L'unica cosa che OpenFIRE cerca è la `S`; tutto il resto è irrilevante.
+OpenFIRE riconosce solo la `S` e ignora il numero della modalità che segue. I dispositivi di feedback utilizzati dipendono dalla configurazione.
 
 ### `E` - Comando End (Fine)
-Di nuovo, fa esattamente quello che dice; segnala alla gun di uscire dalla modalità seriale e tornare a gestire il force feedback internamente. Qualsiasi force feedback in corso verrà spento e anche il LED si spegnerà. C'è solo un tipo di comando END:
+Termina la modalità seriale e restituisce alla pistola il controllo del force feedback. Gli effetti in corso si interrompono e il LED si spegne. Il comando END è uno solo:
  * `E` - Termina la comunicazione seriale
 
 ### `M` - Comandi Mode (Modalità)
-Questi impostano diversi parametri sulla gun per dirle come dovrebbe comportarsi nel gioco. Le diverse "modalità" sono:
+Questi impostano diversi parametri sulla pistola per dirle come dovrebbe comportarsi nel gioco. Le diverse "modalità" sono:
  * `M0` - Modalità Output Dispositivo
    * `x0` - Mouse & Keyboard (Tastiera) (su OpenFIRE ESP32 uno stick analogico usato come stick del gamepad torna anche sullo stick sinistro, come all'avvio)
    * `x1` - Gamepad, con Telecamera mappata sullo Stick Destro
@@ -177,8 +177,8 @@ Questi impostano diversi parametri sulla gun per dirle come dovrebbe comportarsi
    * `x3` - Sparo normale (*sempre attivo quando la Modalità Pulsante Fuori Schermo non è impostata in OpenFIRE*)
  * `M2` - Mappatura Pedale
    * `x0` - Pulsante Separato (come mappato)
-   * `x1` - Come Mouse Destro
-   * `x2` - Come Mouse Centrale (**Esclusiva OpenFIRE**)
+   * `x1` - Come pulsante destro del mouse
+   * `x2` - Come pulsante centrale del mouse (**Esclusiva OpenFIRE**)
  * `M3` - Correzione Aspect Ratio
    * `x0` - Fullscreen (Schermo intero)
    * `x1` - Correzione 4:3
@@ -194,7 +194,7 @@ Questi impostano diversi parametri sulla gun per dirle come dovrebbe comportarsi
  * `M8` - Modalità Autofire
    * `x0` - Disabilitata (*il fuoco prolungato viene mantenuto abilitato in OpenFIRE*) 
    * `x1` - Autofire on (*abilita il Burst Fire in OpenFIRE*)
-   * `x2` - Autofire sempre attivo su rapid fire
+   * `x2` - Fuoco rapido continuo
  * `MD` - Modalità Display (**Esclusiva OpenFIRE**)
    * `x1` - Solo Vite
    * `x2` - Solo Munizioni
@@ -204,67 +204,67 @@ Questi impostano diversi parametri sulla gun per dirle come dovrebbe comportarsi
 OpenFIRE rileva tutti questi comandi tranne la Ricarica Automatica e qualsiasi modalità Fuori Schermo diversa da `M1x2` (Modalità Pulsante Fuori Schermo). La `B` in `MDx#` serve per determinare se l'elemento Vita è una Barra della Vita (un elemento visivo di riempimento da 0 a 100%) o Glifi della Vita (icone mostrate in quantità, da 0 a 10).
 
 ### `R` - Comandi di Sovrascrittura degli Impulsi (Pulse Override)
-Quando si utilizzano i dispositivi di force feedback in modalità Pulse (Impulso - maggiori dettagli nella sezione successiva), questi impostano delle sovrascritture personalizzate su come gli impulsi si comportano per la sessione seriale corrente:
+Questi comandi impostano durate personalizzate per gli impulsi dei dispositivi di force feedback, valide per la sessione seriale corrente. La modalità a impulsi è descritta nella sezione successiva:
  * `R0` - Solenoide
  * `R1` - Motore Rumble
  * `R2` - LED RGB Rosso
  * `R3` - LED RGB Verde
  * `R4` - LED RGB Blu
    * (Per QUALUNQUE dei dispositivi sopra elencati:) 
-   * `x0x#` - Lunghezza impulso "ON", dove # è la quantità di tempo (in ms) in cui il dispositivo FFB è ATTIVATO (assorbe corrente) in un evento impulsivo.
-   * `x1x#` - Lunghezza impulso "OFF", dove # è la quantità di tempo (in ms) in cui il dispositivo FFB è DISATTIVATO (non assorbe corrente) tra un impulso e l'altro.
+   * `x0x#` - Durata dell'impulso "ON", dove # è il tempo (in ms) in cui il dispositivo FFB è ATTIVATO (assorbe corrente) durante un impulso.
+   * `x1x#` - Durata della pausa "OFF", dove # è il tempo (in ms) in cui il dispositivo FFB è DISATTIVATO (non assorbe corrente) tra un impulso e l'altro.
    * `x2x#` - Output "Analogico", che sembra rimanere inutilizzato per quanto ne sappiamo.
 
 ### `F` - Comandi di Force Feedback
-Questi sono i comandi che attiveranno/disattiveranno direttamente le periferiche della gun. Sono i seguenti:
+Questi comandi attivano e disattivano direttamente le periferiche della pistola:
  * `F0` - Solenoide
    * `x0` - Spento (Off)
    * `x1` - Acceso (On)
-   * `x2x#` - Impulso (la gun gestisce on/off), dove # è il numero di impulsi da mettere in coda (da 0 a 255). NOTA: un conteggio di 0 equivale a richiedere un conteggio di 1, a patto che non ci siano impulsi attualmente in coda.
+   * `x2x#` - Impulso (la pistola gestisce on/off), dove # è il numero di impulsi da mettere in coda (da 0 a 255). NOTA: un conteggio di 0 equivale a richiedere un conteggio di 1, a patto che non ci siano impulsi attualmente in coda.
  * `F1` - Rumble
    * `x0` - Spento (Off)
    * `x1` - Acceso (On)
-   * `x2x#` - Impulso (la gun gestisce on/off), dove # è il numero di impulsi da mettere in coda (da 0 a 255). NOTA: un conteggio di 0 equivale a richiedere un conteggio di 1, a patto che non ci siano impulsi attualmente in coda.
+   * `x2x#` - Impulso (la pistola gestisce on/off), dove # è il numero di impulsi da mettere in coda (da 0 a 255). NOTA: un conteggio di 0 equivale a richiedere un conteggio di 1, a patto che non ci siano impulsi attualmente in coda.
  * `F2` - Canale RGB Rosso
  * `F3` - Canale RGB Verde
  * `F4` - Canale RGB Blu
    * (Per TUTTI i comandi RGB:)
    * `x0` - Spento (Off)
    * `x1x#` - Acceso, dove # determina l'intensità del colore (da 0=spento a 255=max)
-   * `x2x#` - Impulso (la gun gestisce on/off), dove # è il numero di impulsi da mettere in coda (da 0 a 255). NOTA: un conteggio di 0 equivale a richiedere un conteggio di 1, a patto che non ci siano impulsi attualmente in coda.
+   * `x2x#` - Impulso (la pistola gestisce on/off), dove # è il numero di impulsi da mettere in coda (da 0 a 255). NOTA: un conteggio di 0 equivale a richiedere un conteggio di 1, a patto che non ci siano impulsi attualmente in coda.
  * `FD` - Evento Display (**Esclusiva OpenFIRE**)
    * `Ax#` - Nuovo Conteggio Munizioni
    * `Lx#` - Nuovo Conteggio Vite
 
-I segnali di accensione/spegnimento delle periferiche sono semplici (tenendo presente che i Solenoidi si spegneranno forzatamente dopo un tempo preimpostato di attivazione), ma la parte degli impulsi (pulses) corrisponde a quanto la gun stessa dovrebbe "pulsare" su quella specifica periferica in autonomia - o l'azione di incremento/decremento (rampa) automatica di ciascun bit, dove appropriato. OpenFIRE supporta tutti questi comandi, con gli eventi LED che si riflettono nei LED a 4 pin, nei NeoPixel integrati sulla scheda e nei NeoPixel esterni *che non sono impostati come statici*.
+I comandi di accensione e spegnimento impostano direttamente lo stato della periferica; il solenoide si spegne comunque dopo il tempo massimo previsto. Nei comandi a impulsi, il numero indica quanti impulsi la pistola deve generare autonomamente, con variazioni graduali dove previste. Gli effetti LED si applicano ai LED RGB a 4 pin, ai NeoPixel integrati e a quelli esterni *non impostati come statici*.
 
-Questi comandi possono essere combinati - quindi se vuoi avere un comando che tiri il solenoide e avvii anche il motore, scriverai il comando così:
+Puoi combinare i comandi. Per esempio, per attivare insieme solenoide e motore:
 ```
 cmw # F0x1xF1x1
 ```
 
-Tuttavia, questi servono solo per stati prestabiliti - molti di questi giochi hanno diversi stati in cui ogni canale di output può trovarsi. Ed è qui che vorrai usare...
+Gli esempi precedenti impostano stati fissi. Per far variare gli effetti in base allo stato comunicato dal gioco, usa i modificatori descritti sotto.
 
 ## Modificatori Pipe e di Stato di MAMEHOOKER
 
-Ad esempio, vuoi che `P1_CtmRecoil` accenda e spenga il solenoide a seconda che avvenga uno sparo. È un output molto semplice, ma ha due stati - *acceso* (on) e *spento* (off). MAMEHOOKER si occupa sia di *attivare* che di *disabilitare* le periferiche, ma c'è solo una riga per ogni canale, giusto?
+Per esempio, `P1_CtmRecoil` deve accendere il solenoide durante uno sparo e spegnerlo al termine. I due stati, acceso e spento, si possono gestire nella stessa riga di configurazione.
 
-È qui che torna utile il modificatore `%s%`; quando utilizzato, MAMEHOOKER sostituirà automaticamente `%s%` con il bit di accensione/spegnimento (on/off) di quel canale di output. Quindi il nostro canale base per il solenoide apparirebbe più o meno così:
+Il modificatore `%s%` rappresenta lo stato del canale: MAMEHOOKER sostituisce `%s%` con il valore di accensione o spegnimento ricevuto dal gioco. Per il solenoide:
 ```
 cmw 1 F0x%s%
 ```
-Questo agirà essenzialmente sia come `F0x0` (disabilita solenoide) *sia* come `F0x1` (abilita solenoide), in base allo stato in cui dovrebbe trovarsi come determinato dal gioco.
+Il comando diventa `F0x0` (spegni il solenoide) oppure `F0x1` (accendi il solenoide), secondo lo stato comunicato dal gioco.
 
-Tutto bellissimo per il Force Feedback, ma per quanto riguarda i LED? E se volessi farli *pulsare*? Beh, un gioco normalmente non fornisce un bit di stato `2` (per quanto ne so), ma noi *possiamo* sostituire ciò che fanno le funzioni "on" e "off" senza dover necessariamente corrispondere al bit di stato inviato dal gioco!
+Per far lampeggiare un LED non è necessario che il gioco invii lo stato `2`. Puoi associare un comando diverso a ciascuno stato ricevuto, anziché usarne direttamente il valore.
 
-Questo è il motivo per cui esiste `|` (la barra verticale o pipe); quando usata, indicherà a MAMEHOOKER che questi sono comandi diversi utilizzati per stati diversi di quel canale di output, e possiamo definire singolarmente cosa fanno questi stati. Quindi, se vuoi che il LED verde pulsi solo quando la lampada del pulsante start è impostata su on, faresti così:
+La barra verticale `|` (pipe) separa i comandi da eseguire per i diversi stati del canale. Per far lampeggiare il LED verde quando si accende la lampada del pulsante Start:
 ```
 cmw 1 F3x0|cmw 1 F3x2x1
 ```
-Il lato sinistro in questo caso corrisponde a "spento", il lato destro ad "acceso". Quindi, quando la lampada del pulsante Start si accenderà, invierà un segnale a impulsi al canale di emissione RGB verde - altrimenti, invierà un comando di spegnimento RGB verde. Oppure, se vuoi che il LED venga utilizzato per corrispondere alla salute del giocatore, come per il canale di output `P1_Health` di DemulShooter, faresti:
+Il comando a sinistra corrisponde allo stato "spento", quello a destra allo stato "acceso": quando si accende la lampada Start, il LED verde emette un impulso; quando si spegne, si spegne anche il LED. Puoi associare più comandi anche a un valore come la vita del giocatore, per esempio al canale `P1_Health` di DemulShooter:
 ```
 cmw 1 F2x1x255|cmw 1 F2x1x150|cmw 1 F2x1x50|cmw 1 F3x1x100|cmw 1 F3x1x255
 ```
-Questo significa, da sinistra a destra: imposta il LED Rosso tutto acceso, semi-acceso, debolmente illuminato, poi il LED Verde diventa semi-acceso, poi tutto acceso per corrispondere al giocatore che ha da 1 a 5 punti ferita rimasti in quell'ordine.
+Da sinistra a destra, i comandi impostano il LED rosso a luminosità piena, media e bassa, poi il verde a luminosità media e piena. Corrispondono rispettivamente a un livello di vita da 1 a 5.
 
-Come fai a scoprire quali canali di feedback sono disponibili? DemulShooter li esporrà tutti quando si aggancia inizialmente a un gioco compatibile, e MAMEHOOKER/QMamehook compileranno automaticamente queste righe nel file di configurazione per quel gioco. In mancanza di questo, per MAME, i canali di feedback verranno esposti man mano che il gioco viene giocato, e qualsiasi nuovo canale trovato verrà registrato nel file di configurazione.
+Per trovare i canali disponibili, avvia un gioco compatibile: DemulShooter li rende disponibili al collegamento e MAMEHOOKER/QMamehook compilano le relative righe nel file di configurazione. Con MAME, i canali vengono rilevati durante il gioco e aggiunti al file quando compaiono per la prima volta.

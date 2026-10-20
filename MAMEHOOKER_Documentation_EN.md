@@ -15,18 +15,18 @@
 
 ## MAMEHOOKER Setup Guide
 
-[MAMEHOOKER](http://dragonking.arcadecontrols.com/static.php?page=aboutmamehooker) is... *complicated,* as the force feedback capabilities are all controlled from ini files (herein referred to as "configuration files") in `MAMEHOOKER/ini/MAME`. And rather than keeping plaintext codes a *secret*, we maintain extensive documentation here about all the odds and ends of getting game-controlled force feedback for the currently compatible gun systems--primarily focusing on OpenFIRE, though most of this still applies to certain other systems, unless otherwise noted.
+[MAMEHOOKER](http://dragonking.arcadecontrols.com/static.php?page=aboutmamehooker) uses .ini configuration files in `MAMEHOOKER/ini/MAME` to connect game events to force feedback effects. This guide explains how to set them up for OpenFIRE. Much of it also applies to other compatible lightgun systems; differences are noted where needed.
 
 ###### ([Direct DL link for MameHooker 5.1 in case of issues](http://dragonking.arcadecontrols.com/files/mamehooker5.1.rar))
 
 ### Setup:
 * On Windows, MAMEHOOKER requires running with Administrative privileges - otherwise, you'll have an abstract error regarding a DLL file.
-* On Linux, MAMEHOOKER requires a wineprefix with the `vbrun6` (Visual Basic 6 Runtime) winetricks verb. This will only work with games running *in the same prefix* and, obviously, only works with Windows games run through Wine (afaik, there is no such outputs support in any native Linux program or emulator... for the two programs that would use it, MAME & RetroArch, anyways).
+* On Linux, run MAMEHOOKER through Wine with `vbrun6` (Visual Basic 6 Runtime) installed using winetricks. The Windows game must run in the same Wine prefix. For native Linux emulators, see the QMamehook alternative below and the operating manual.
 
-To have MAMEHOOKER "communicate" with the gun, you'll have to make sure the microcontroller's COM port is mapped relative to its intended player number - so if your gun is intended to be Player 1, it has to be COM1, Player 2 is COM2, etc. Mamehook will only see up to COM4, and it's expected that your gun is dedicated to the appropriate slot.
+To use MAMEHOOKER, assign the gun's COM port to its player number: COM1 for Player 1, COM2 for Player 2, and so on. MAMEHOOKER supports COM1 through COM4, so each gun needs the corresponding port.
 
 * **To set a COM port on Windows:**
-  * While the device is plugged in, go to Device Manager and under the *"Ports (COM & LPT)"* device category, right click on the one that's likely to be your gun (for me, it mapped by default to COM5/6), and click on **Properties**
+  * With the gun connected, open Device Manager and expand *"Ports (COM & LPT)"*. Right-click the gun's port and select **Properties**.
 ![Win1](assets/docs/img/mamehooker/1543d0b2fe.png)
   * Navigate to the **Port Settings** tab on the window that pops up, and click on **Advanced...** 
 ![Win2](assets/docs/img/mamehooker/73de58f681.png)
@@ -35,18 +35,18 @@ To have MAMEHOOKER "communicate" with the gun, you'll have to make sure the micr
   * When finished, click **OK** on the Advanced settings window, and **OK** on the driver properties window.
 
 * **To set a COM port on Linux:**
-  * The Wineprefix that Mamehook's running in just needs to have these assigned registry keys in the Wine Registry, in `HKEY_LOCAL_MACHINE\Software\Wine\Ports` - where `ttyACM#` is the serial device of the Arduino, and `ttyS0` is built into Linux by default (and normally takes the place of COM1, hence the need to redefine them here).
+  * In the registry of the Wine prefix used by MAMEHOOKER, set the port mappings shown below under `HKEY_LOCAL_MACHINE\Software\Wine\Ports`. `ttyACM#` is the board's serial device; `ttyS0` normally occupies COM1, so that mapping needs to be changed.
 ![WineReg](assets/docs/img/mamehooker/133f88b9ed.png)
 
-If you're using this with outputs provided by DemulShooter (make sure *Outputs* are enabled in `DemulShooter_GUI.exe`), Mamehook *needs to start and have its icon in the system tray first* before DS starts, followed by the game.
+If you use DemulShooter outputs, enable *Outputs* in `DemulShooter_GUI.exe`. Start MAMEHOOKER first and wait for its system tray icon, then start DemulShooter and finally the game.
 
-On a sidenote: if you happen to only need feedback for lightguns, consider using @SeongGino's own [QMamehook](https://github.com/SeongGino/QMamehook) utility; a minified, modernized background server made to be easier to use and cross-platform. None of the above setup applies to QMH, but the rest of the document does!
+If you only need force feedback for lightguns, consider @SeongGino's [QMamehook](https://github.com/SeongGino/QMamehook), a lightweight, modern, cross-platform background utility. The MAMEHOOKER setup steps above do not apply to QMH, but the rest of this guide does.
 ___
 ## How does MAMEHOOKER work?
 
-Games to be hooked into by MAMEHOOKER have an .ini file named after their MAME rom name - or failing that, the shorthand name *of the `-rom`* used by DemulShooter for that game. So if you're configuring for *Terminator 2 - Judgement Day* in MAME, the file used will be `term2.ini`  in the `MAMEHOOKER/ini/MAME` directory - likewise, if you're configuring for *Sega Golden Gun* being run in JConfig w/ DemulShooter, the file used will be `sgg.ini`, to match the DS commandline `demulshooter.exe -target=ringwide -rom=sgg`.
+Each game uses an .ini file named after its MAME ROM or the name supplied to DemulShooter's `-rom` parameter. For *Terminator 2 - Judgement Day* in MAME, the file is `term2.ini` in `MAMEHOOKER/ini/MAME`. For *Sega Golden Gun* running in JConfig with DemulShooter, it is `sgg.ini`, matching the command `demulshooter.exe -target=ringwide -rom=sgg`.
 
- * MAME provides outputs natively, and are what MAMEHOOKER routes to PC devices, but it has to be manually enabled by changing the following setting in `mame.ini` to:
+ * MAME provides outputs that MAMEHOOKER routes to your devices. Enable them in `mame.ini`:
 ```
 #
 # OSD OUTPUT OPTIONS
@@ -54,11 +54,11 @@ Games to be hooked into by MAMEHOOKER have an .ini file named after their MAME r
 output                    windows
 ```
  * DemulShooter is needed to provide outputs for PC/Windows-based arcade games and other compatible things. Games in DemulShooter will usually provide a `PX_CtmRecoil` & `PX_Damaged` (PX = player number, i.e. P1 or P2); the former intended for solenoid, the latter intended for rumble.
- * Supermodel & native Flycast *technically* provides outputs natively, but it only provides lamp control and no other significant peripheral functionality.
+ * Supermodel and native Flycast provide outputs, but only for lamp control, without other significant peripheral functions.
 
 ## How do configuration files work?
 
-This is the basic anatomy of a MAMEHOOKER-compatible ini file - games can have either all of or less outputs available, and depends on the game whether they provide that output channel or not, but these are what you'll want to focus on mainly:
+The example below lists common outputs in a MAMEHOOKER-compatible ini file. Each game supports a different set, so you may only need some of them:
 
 ```
 [General]
@@ -94,12 +94,12 @@ We only care about two pieces here:
 The commands sent when the program is initially hooked and the game is started, and where we establish com ports used, open them, and send the codes to signal that the gun is in serial handoff mode - in that order.
 
 ### `MameStop`
-The commands sent when the program is closed, where the signals are sent to end serial communication with the gun and closes the COM port - in that order.
+These commands run when the program closes. They end serial communication with the gun, then close the COM port, in that order.
 
 The others in this section don't matter, for Lightguns at least.
 
 ## `[Output]`
-The meat and potatoes of the configuration, this is where we associate commands with the output 'channels' the game uses here.
+This section associates commands with the game's output channels.
 ### `PX_LmpStart/LmpPanel`, `LmpBillboard`
 These correlate to the lamps/LEDs of the respective Start Buttons or the Panel of the original arcade cabinet corresponding to the player side, and the marquee lighting. For guns, you'll probably like to set the *LmpStart* for the LEDs.
 
@@ -116,15 +116,15 @@ Correlates to the respective player's gun's ***custom solenoid feedback***, *pro
 Correlates to the respective player's gun's **vibration feedback when they're damaged,** *provided by DemulShooter.* If your game uses `GunMotor` already, you'll probably want to pick either one or the other, or else you won't be able to tell the difference!
 
 ### `PX_Ammo/Life`
-Correlates to **the number of the respective player's status,** *provided by DemulShooter.* Ammo is for current ammo on the player's weapon, and Life for the player's lives count (0-9+) or life percentage (0-100), depending on the game's life system - i.e. those with *life icons* vs. life bars/percentage out of 100%. This is used mainly for representing these values on OLED displays, if available.
+These outputs, *provided by DemulShooter*, report the player's **ammo and life values**. Ammo is the remaining ammunition; Life is either a life count (0-9+) or a percentage (0-100), depending on the game. They are mainly used to show these values on an OLED display, if fitted.
 
 ## Opening, Writing to, and Closing COM Ports
 
-Now that you know what the outputs are connected to, how do we use them?
+Commands are sent through the gun's serial port.
 
-If you'd like to send one-off commands *without* using any utility, this can be done with the `echo x > y` command - where `x` is the string to send, and `y` is the device path to send it to; for device paths, Windows uses `COM#` (where `#` is the gun's COM port, as denoted in Device Manager), and Linux *normally* uses a path like `/dev/ttyACM#` (where `#` is an ascending number assigned by the kernel, from first to last plugged in device).
+To send one-off commands *without* a dedicated utility, use `echo x > y`: `x` is the command and `y` is the device path. On Windows, use `COM#`, where `#` is the gun's port number in Device Manager. On Linux, the path is normally `/dev/ttyACM#`, where `#` is assigned by the kernel in the order devices are connected.
 
-For MAMEHOOKER, any output we want will be sent to a COM port, and doing that is pretty simple: every command needs to start with either a COM port **OPEN** (`cmo #`), **WRITE** (`cmw #`), or **CLOSE** (`cmc #`) - where # is the port that it's directed to. Commands need to be done one at a time, with `,` (comma) telling MAMEHOOKER to do these in succession.
+In MAMEHOOKER, each command specifies a COM port and an operation: **OPEN** (`cmo #`), **WRITE** (`cmw #`) or **CLOSE** (`cmc #`). The # symbol is the port number. Separate commands with `,` (a comma) to run them in sequence.
 
 COM port **OPEN** commands start with `cmo`, followed by the port number, then followed by a string that initializes the com port environment. For simplicity sake,
 ```
@@ -138,18 +138,18 @@ cmw 1 S, cmw 2 S,
 ```
 ...this sends a basic start command to the gun, which signals it to enter serial handoff mode. We do the same, only with a different command, for the `MameStop` line for when we're *ending* communication...
 
-COM port **CLOSE** commands, therefore, does exactly that; starting with `cmc`, followed by the port number, this closes the communication channel for the port. So for `MameStop`, we'll instead use:
+To **CLOSE** a COM port, use `cmc` followed by the port number. For `MameStop`, send the end command before closing the port:
 ```
 cmw 1 E, cmw 2 E, cmc 1, cmc 2
 ```
-...this sends the serial END command to the gun, telling it that the PC is done handling force feedback and relents control over FF back to the gun's own routines, and then properly closes the channel thereafter.
+This sends the serial END command, returns control of force feedback to the gun and then closes the port.
 
 ## Light Gun Serial Commands
 
-Other gun systems have already established a common 'language', or a standardized set of shorthand strings that a gun looks for and responds to. *OpenFIRE* follows the preexisting syntax, and adds a few extra commands specific to this system; for public documentation purposes, the entire 'language' will be inscribed here, with OpenFIRE-specific notes where needed.
+OpenFIRE uses the command syntax shared by other lightgun systems and adds a few commands of its own. The list below includes the common commands and notes specific to OpenFIRE.
 
 ### `S` - Start Commands
-Does what it says on the tin, *starts* the serial mode on the gun - OpenFIRE will detect this, flip the `serialMode` switch on, and light the board's builtin &/or external LED (if any) with a mid-intensity gray to indicate this switchover. The START command technically has "modes" that it defines:
+Starts serial mode (`serialMode`) and lets the program control force feedback. The board's built-in LED and/or external LED, if fitted, turns a mid-intensity gray to indicate the change. The START command defines these modes:
  * `S0` - Start with solenoid enabled
  * `S1` - Start with rumble enabled
  * `S2` - Start with the RED LED enabled
@@ -157,10 +157,10 @@ Does what it says on the tin, *starts* the serial mode on the gun - OpenFIRE wil
  * `S4` - Start with the BLUE LED enabled
  * `S6` - Start with everything enabled
 
-...but it seems more like a *suggestion* than anything else as, again, it's the configuration's job to determine what devices it uses. The only thing OpenFIRE looks for is the `S`; everything else is irrelevant.
+OpenFIRE only checks for `S`; the following mode number is ignored. The configuration determines which feedback devices are used.
 
 ### `E` - End Command
-Again, does what it says on the tin; signals the gun to exit serial mode and go back to handling its force feedback internally. Any force feedback ongoing will get shut off, and the LED will likewise turn off. There's only one kind of END command:
+Ends serial mode and returns control of force feedback to the gun. Any effect in progress stops, and the LED turns off. There is one END command:
  * `E` - Ends serial communication
 
 ### `M` - Mode Commands
@@ -204,7 +204,7 @@ These set different parameters on the gun to tell it how it should behave in the
 OpenFIRE detects all of these commands except for Auto Reload and any Offscreen mode other than `M1x2` (Offscreen Button Mode). The `B` in `MDx#` is for determining whether the Life element is a Life Bar (a filled display element from 0-100%) or Life Glyphs (icons that display, from 0-10)
 
 ### `R` - Pulse Override Commands
-When using force feedback devices in Pulse mode (more in the next section), these set custom overrides on how the pulses behave for the current serial session:
+These commands set custom timings for force feedback pulses during the current serial session. Pulse mode is described in the next section:
  * `R0` - Solenoid
  * `R1` - Rumble Motor
  * `R2` - RGB Red LED
@@ -238,26 +238,26 @@ These are the commands that will directly activate/deactivate the gun's peripher
 
 The peripheral on/off signals are straightforward (keeping in mind that Solenoids will forcefully shut off after a set time of being enabled), but the pulses bit is the amount that the gun itself is supposed to "pulse" the specific peripheral for on its own - or an automated ramping/descending action of each bit, where appropriate. OpenFIRE supports all of these commands, with LED events being reflected in 4-pin LEDs, onboard NeoPixels, and external NeoPixels *that aren't marked as static*.
 
-These commands can be combined - so if you want to have a command both pull the solenoid and start the motor, you'll make that command:
+You can combine commands. For example, to activate the solenoid and motor together:
 ```
 cmw # F0x1xF1x1
 ```
 
-However, these are just for set states - many of these games have different states that each output channel can be in. This is where you'll want to use...
+The examples above set fixed states. To vary the effects according to the state reported by the game, use the modifiers below.
 
 ## MAMEHOOKER's Pipe & State Modifiers
 
-For example, you want the `P1_CtmRecoil` to flip the solenoid on and off, depending on if a shot is happening. It's a very straightforward output, but it has two states - *on* and *off*. MAMEHOOKER takes care of both *engaging* and *disabling* peripherals, but there's only one line for each channel, right?
+For example, `P1_CtmRecoil` should turn the solenoid on during a shot and off afterwards. Both states can be handled on the same configuration line.
 
-This is where the `%s%` modifier comes in handy; when used, MAMEHOOKER will automatically substitute `%s%` for the on/off bit of that output channel. So our basic solenoid channel would look something like:
+The `%s%` modifier represents the channel state: MAMEHOOKER replaces `%s%` with the on/off value received from the game. For the solenoid:
 ```
 cmw 1 F0x%s%
 ```
 This will essentially act as *both* `F0x0` (solenoid disable) *and* `F0x1` (solenoid enable), determined by the state it should be in as determined by the game.
 
-That's great and all for the FF, but what about the LEDs? What if you want them to *pulse*? Well, a game doesn't normally provide a `2` state bit (as far as I'm aware), but we *can* substitute what the "on" and "off" functions do without necessarily having to match the state bit sent by the game!
+To pulse an LED, the game does not need to send state `2`. You can associate a different command with each received state instead of using its value directly.
 
-This is why `|` exists; when used, it will indicate to MAMEHOOKER that these are different commands used for different states of this output channel, and we can individually define what these states do. So if you want the green LED to only pulse when the start button lamp is set on, you would do:
+The vertical bar `|` (pipe) separates the commands for the channel's different states. To pulse the green LED when the Start button lamp turns on:
 ```
 cmw 1 F3x0|cmw 1 F3x2x1
 ```

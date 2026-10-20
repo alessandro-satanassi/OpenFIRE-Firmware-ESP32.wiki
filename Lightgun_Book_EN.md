@@ -33,7 +33,7 @@ This manual takes you from a freshly flashed gun to your first game: placing the
 
 ## IR Emitter Setup
 
-The gun aims by watching four infrared emitters placed around the screen. They can be arranged in two ways:
+The gun tracks its aim using four infrared emitters placed around the screen. They can be arranged in two ways:
 
  - **Square / rectangular layout (recommended):** two LEDs at the top and two at the bottom of the display, aligned in two columns. The best arrangement uses two pairs centred on the top and bottom edges, forming a vertical rectangle (narrower than it is tall), as shown by the alignment assistant. A wider rectangle with the four LEDs at the screen corners also works. Avoid a perfect square.
  - **Diamond layout:** one LED at the centre of each side of the display (top, bottom, left and right), not at the corners.
@@ -92,7 +92,7 @@ While a configuration page is connected, the gun is in configuration mode and do
 
 Switch on the gun holding **B** for about 2 seconds (see [Special boot modes](#special-boot-modes)). No Internet connection and nothing to download.
 
-- **Wi-Fi, phones included:** join the **OpenFIRE_Config** network. If a welcome page appears, choose to stay connected even without Internet (on some Android phones, the menu option to use the network as it is). Then open your **normal browser**, not the welcome window, and go to **http://openfire.local/**, or to **http://192.168.4.1/** if the name does not open.
+- **Wi-Fi, phones included:** join the **OpenFIRE_Config** network. If a welcome page appears, choose to stay connected even without Internet (on some Android phones, the menu option to use the network as it is). Then open your **normal browser**, not the welcome window, and go to **http://openfire.local/**, or to **http://192.168.4.1/** if that address does not work.
 - **USB cable:** on a computer that supports USB networking (NCM), connect the gun directly and open **http://192.168.7.1/** (**http://openfire.local/** may also work). Wi-Fi is not needed.
 - **Battery-powered gun:** keep the dongle plugged in and paired: without a USB cable, the gun completes its startup, and turns on the **OpenFIRE_Config** network, only after connecting to the dongle. No USB cable is needed to configure it over Wi-Fi. Connecting the WebApp puts the gun in configuration mode: normal play is suspended until you disconnect.
 - **Serial port:** in this mode the gun's USB serial port is replaced by the network connection. Online configuration and serial programs such as MAMEHOOKER are not available on the gun's USB port until you restart the gun normally. The dongle keeps its serial port, but do not use it with another program while the WebApp is connected to the gun.
@@ -106,7 +106,7 @@ Use one configuration page at a time. When you have finished, save, close the pa
 Buttons, pedals and switches are normally open: they connect their pin to GND when pressed or on. A **normally closed** device, such as the loader switch of the Blamcon Vyper, does the opposite. To use one, in **Board Layout** of the WebApp or the desktop App:
 
 1. Tick **Use Custom Pins**.
-2. Turn on **View > Show Unsafe Settings**, then tick **Edit NC Inputs**: it shows the **NC** boxes next to the pins. When it is off, the inverted pins only show the word **NC**. It is not saved and goes off at every connection and when **Show Unsafe Settings** is turned off, so the inversions cannot be changed by mistake. Turning it off does not clear the inversions already set.
+2. Turn on **View > Show Unsafe Settings**, then tick **Edit NC Inputs** to show the **NC** boxes next to the pins. When this option is disabled, inverted pins only show the label **NC**. The option is not saved: it is disabled whenever you connect or turn off **Show Unsafe Settings**, to prevent accidental changes. Existing inversions are kept.
 3. Tick **NC** next to the input, then **Save and Send Settings**.
 
 The **NC** box appears only for buttons, pedals wired to the gun (not the wireless pedal) and the Rumble, Solenoid and Autofire switches. The inversion belongs to the function, so it follows it if you move it to another pin. If you take the function off its pin, its NC box is cleared. With the board's default layout (Use Custom Pins off) no input is inverted. The inversion also applies to the startup shortcuts (Trigger + A, B).
@@ -119,7 +119,7 @@ With **Use Custom Pins** ticked, **User Layouts → Export Custom Layout...** in
 
 A file that cannot be used is refused and nothing is changed: **Board Doesn't Match** usually means it was made for another board, **File Read Error** that it is damaged or incomplete.
 
-**Coming from 6.2.1:** version 7.0.0 stores layouts in a new, sturdier format, so layout files exported with 6.2.1 cannot be imported (**File Read Error**). Note your pins before updating, set them again in **Board Layout**, then export a new file.
+**Coming from 6.2.1:** version 7.0.0 stores layouts in a new file format, so layout files exported with 6.2.1 cannot be imported (**File Read Error**). Note your pins before updating, set them again in **Board Layout**, then export a new file.
 
 <a id="special-boot-modes"></a>
 
@@ -172,6 +172,12 @@ For a first test, use one gun with the default **Absolute Mouse** output:
 2. Aim at the desktop to check that the pointer follows your aim, then open your game or emulator.
 3. In the game's input settings, enable mouse/lightgun input and select the gun as Player 1's aiming device, if the game offers a device selector. Map the trigger to fire and A/B to reload or the actions the game needs. By default they send the left, right and middle mouse buttons respectively; see [Default Buttons](#default-buttons).
 4. Test aiming and the buttons in the game. Some games have their own calibration or require a particular input mode: follow their instructions. If aiming works on the desktop but not in the game, check the game's input settings before repeating the gun's calibration.
+
+**Try your gun with OpenFIRE ShootingGallery**
+
+After configuring and calibrating your gun, save the settings and close the WebApp. Try **OpenFIRE ShootingGallery**, an arcade mini-game created specifically to test aiming and shooting. Use **Absolute Mouse** mode: with the default button mappings, the trigger fires and A reloads.
+
+[Play online or download for Windows, Linux and macOS](https://alessandro-satanassi.itch.io/openfire-shootinggallery) · [Watch the demo](https://youtu.be/WzNxs4hhthE)
 
 You do not need MAMEHOOKER just to aim and shoot. Set up [game-driven force feedback](#serial-handoff-mame-hooker-mode) afterwards, if you want the recoil, lights and counters to follow the game. For more than one gun, see [Multiple Guns and Multiplayer](#multiple-guns-and-multiplayer).
 
@@ -353,7 +359,7 @@ When MAMEHOOKER, or a similar program, sends its start code, the gun hands contr
 If you are new to MAMEHOOKER: **you need a compatible ini file for each game**, and **the gun's COM port must match the player number** (COM1 for P1, COM2 for P2, etc.). Set the COM port in the Windows Device Manager, or on Linux in the Wine registry of the prefix where the game and MAMEHOOKER run. Windows keeps the same COM port for the same gun, even through another USB port or its dongle. [The MAMEHOOKER wiki page explains everything step by step.](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/wiki/MAMEHOOKER_Documentation_EN) On Linux, to use the force feedback of native emulators (currently MAME, Flycast or their RetroArch cores), try [QMamehook](https://github.com/SeongGino/QMamehook).
 
 ### Multiple Guns and Multiplayer
-To play with two or more guns on the same computer, each gun must have its own identity. If several guns share the same name and/or USB Product/Vendor ID, programs that read each mouse separately, such as RetroArch and TeknoParrot, cannot tell them apart.
+To play with several guns on the same computer, assign each one a different player number in the WebApp: P1, P2, P3 or P4. This sets a different Product ID for each gun so programs such as RetroArch and TeknoParrot can distinguish them. You do not need to change the Vendor ID.
 
 1. Connect one gun at a time to the WebApp and open **Gun Settings → TinyUSB Identifier**.
 2. Choose the player with the **P1**–**P4** buttons: **P1** for the first gun, **P2** for the second, and so on. After a clean installation every gun is **P1**. **Advanced View** lets you enter a custom Product ID and name instead.
