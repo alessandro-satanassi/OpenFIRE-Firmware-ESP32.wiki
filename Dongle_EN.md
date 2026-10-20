@@ -106,4 +106,4 @@ The dongle needs no buttons and no setup: it does everything by itself. When you
 > **Dongle restart and new pairing**
 >
 > Every time the dongle is unplugged and plugged in again, it starts over from step 1, ready to pair with any gun (the same one too, with a new pairing).
-> *So after restarting the dongle, **switch the gun off and on again** as well, so that it looks for a dongle again.*
+> *After restarting the dongle, **switch off the gun and the wireless pedal, if used**. Wait until the dongle is ready to pair, then **switch on the pedal first and the gun afterwards**. The dongle may have selected a different radio channel, so the pedal must also start a new pairing.*

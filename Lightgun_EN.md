@@ -168,7 +168,7 @@ Right after pairing with the dongle (with **Wireless pedal** enabled in Gun Sett
 
 ### 4. Fast Reconnection
 If only the gun is switched off and on again (for example when the battery runs low), it first looks for the dongle and pedal it was paired with, and reconnects almost instantly.
-* *Note:* this works only if the dongle and the pedal stayed on in the meantime. If they were restarted, they wait for a new pairing and the gun performs a full search.
+* *Note:* this works only if the dongle and the pedal stayed on in the meantime. After restarting the dongle, restart the wireless pedal too, if used, and then the gun: the dongle may have selected a different radio channel. If you restart only the pedal, restart the gun too.
 
 ### 5. Connection Status (Visual Feedback)
 With an OLED display, an icon at the top shows the connection:

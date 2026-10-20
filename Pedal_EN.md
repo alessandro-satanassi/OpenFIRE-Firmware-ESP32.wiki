@@ -85,3 +85,5 @@ The pedal has no pairing button: it pairs with the gun during a short window whe
 >
 > Every time the pedal is switched off and on again (or loses power), it goes back to step 1 and waits for a gun.
 > *So after restarting the pedal, **switch the gun off and on again** as well, so that it opens the 10-second search again.*
+>
+> **If you restart the dongle, restart both the pedal and the gun too:** the dongle may select a different radio channel. Wait until the dongle is ready to pair, then switch on the pedal first and the gun afterwards.
