@@ -87,3 +87,15 @@ The pedal has no pairing button: it pairs with the gun during a short window whe
 > *So after restarting the pedal, **switch the gun off and on again** as well, so that it opens the 10-second search again.*
 >
 > **If you restart the dongle, restart both the pedal and the gun too:** the dongle may select a different radio channel. Wait until the dongle is ready to pair, then switch on the pedal first and the gun afterwards.
+
+## Power Saving
+
+If the pedal is left on, it saves the battery by itself: when it is not used for a while it switches off its radio and slows down, and the LEDs keep giving a short blink so you can see that it is still on.
+
+* **Paired pedal:** after **30 minutes** without presses, the pedal switches off its radio and the player LED gives a short blink every 4 seconds. Press the pedal to wake it: it reconnects instantly to the same gun, without a new pairing, and the press reaches the gun.
+* **Pedal still looking for a gun:** if no gun pairs with it within **10 minutes**, the pedal stops searching and LEDs 1 and 4 give a short blink every 4 seconds. Press the pedal to restart it: it goes back to step 1 and waits for a gun, so switch the gun off and on again as well.
+* **Gun restarted while the pedal was asleep:** if the pedal no longer responds after you wake it, restart the pedal and then the gun, as after any pedal restart.
+* **Pedal connected to the computer by USB:** in power saving its USB port disappears. Press the pedal before flashing it, or use its BOOT/RESET buttons.
+
+> [!TIP]
+> **For advanced users:** the times and the blink are set by `SLEEP_MINUTES`, `SLEEP_SEARCH_MINUTES`, `SLEEP_BLINK_PERIOD_MS` and `SLEEP_BLINK_ON_MS` at the top of `pedal/src/main.cpp`. `SLEEP_MINUTES 0` disables power saving while paired; `SLEEP_SEARCH_MINUTES 0` makes the pedal search for a gun with no time limit. To use less battery during play too, the pedal runs at 80 MHz (`PEDAL_CPU_FREQ_MHZ`).
