@@ -38,7 +38,7 @@ Pinout delle schede supportate per l'uso come pedale:
 
 ## Installazione e Flashing del Firmware
 
-Nel Web Flasher scegli **Pedal**, la tua scheda esatta e la sua variante flash/PSRAM. Usa firmware della stessa release della pistola (7.0.0). Il pedale si programma tramite la sua porta USB; le scorciatoie all'avvio della pistola (Grilletto + A e B) non valgono per il pedale, quindi se non entra da solo in modalità aggiornamento usa i suoi pulsanti BOOT/RESET.
+Nel Web Flasher scegli **Pedal**, la tua scheda esatta e la sua variante flash/PSRAM. Usa firmware della stessa release della pistola (7.1.0). Il pedale si programma tramite la sua porta USB; le scorciatoie all'avvio della pistola (Grilletto + A e B) non valgono per il pedale, quindi se non entra da solo in modalità aggiornamento usa i suoi pulsanti BOOT/RESET.
 
 #### WEB FLASHER (Consigliato per qualsiasi utente)
 Il modo consigliato per installare o aggiornare il firmware. Niente da installare: funziona nel browser.
@@ -92,8 +92,8 @@ Il pedale non ha un pulsante di associazione: si associa alla pistola durante un
 
 Se il pedale resta acceso, risparmia la batteria da solo: quando non viene usato per un po' spegne la radio e rallenta, e i LED continuano a fare un breve lampeggio, così vedi che è ancora acceso.
 
-* **Pedale associato:** dopo **30 minuti** senza pressioni, il pedale spegne la radio e il LED del giocatore fa un breve lampeggio ogni 4 secondi. Premi il pedale per risvegliarlo: si ricollega all'istante alla stessa pistola, senza una nuova associazione, e la pressione arriva alla pistola.
-* **Pedale ancora in cerca di una pistola:** se nessuna pistola si associa entro **10 minuti**, il pedale smette di cercare e i LED 1 e 4 fanno un breve lampeggio ogni 4 secondi. Premi il pedale per riavviarlo: torna al passo 1 e attende una pistola, quindi spegni e riaccendi anche la pistola.
+* **Pedale associato:** dopo **15 minuti** senza pressioni, il pedale spegne la radio e il LED del giocatore fa un breve lampeggio ogni secondo. Premi il pedale per risvegliarlo: si ricollega all'istante alla stessa pistola, senza una nuova associazione, e la pressione arriva alla pistola.
+* **Pedale ancora in cerca di una pistola:** se nessuna pistola si associa entro **5 minuti**, il pedale smette di cercare e i LED 1 e 4 fanno un breve lampeggio ogni secondo. Premi il pedale per riavviarlo: torna al passo 1 e attende una pistola, quindi spegni e riaccendi anche la pistola.
 * **Pistola riavviata mentre il pedale dormiva:** se dopo il risveglio il pedale non risponde più, riavvia il pedale e poi la pistola, come dopo ogni riavvio del pedale.
 * **Pedale collegato al computer via USB:** durante il risparmio energetico la sua porta USB scompare. Premi il pedale prima di aggiornarlo, oppure usa i suoi pulsanti BOOT/RESET.
 

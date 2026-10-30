@@ -38,7 +38,7 @@ Pinouts of the supported boards for use as a pedal:
 
 ## Firmware Installation and Flashing
 
-In the Web Flasher choose **Pedal**, your exact board and its flash/PSRAM variant. Use firmware from the same release as the gun (7.0.0). The pedal is programmed through its own USB port; the gun's Trigger + A and B startup shortcuts do not apply to it, so if it does not enter update mode by itself, use its BOOT/RESET buttons.
+In the Web Flasher choose **Pedal**, your exact board and its flash/PSRAM variant. Use firmware from the same release as the gun (7.1.0). The pedal is programmed through its own USB port; the gun's Trigger + A and B startup shortcuts do not apply to it, so if it does not enter update mode by itself, use its BOOT/RESET buttons.
 
 #### WEB FLASHER (Recommended for all users)
 The recommended way to install or update the firmware. Nothing to install: it runs in your browser.
@@ -92,8 +92,8 @@ The pedal has no pairing button: it pairs with the gun during a short window whe
 
 If the pedal is left on, it saves the battery by itself: when it is not used for a while it switches off its radio and slows down, and the LEDs keep giving a short blink so you can see that it is still on.
 
-* **Paired pedal:** after **30 minutes** without presses, the pedal switches off its radio and the player LED gives a short blink every 4 seconds. Press the pedal to wake it: it reconnects instantly to the same gun, without a new pairing, and the press reaches the gun.
-* **Pedal still looking for a gun:** if no gun pairs with it within **10 minutes**, the pedal stops searching and LEDs 1 and 4 give a short blink every 4 seconds. Press the pedal to restart it: it goes back to step 1 and waits for a gun, so switch the gun off and on again as well.
+* **Paired pedal:** after **15 minutes** without presses, the pedal switches off its radio and the player LED gives a short blink every second. Press the pedal to wake it: it reconnects instantly to the same gun, without a new pairing, and the press reaches the gun.
+* **Pedal still looking for a gun:** if no gun pairs with it within **5 minutes**, the pedal stops searching and LEDs 1 and 4 give a short blink every second. Press the pedal to restart it: it goes back to step 1 and waits for a gun, so switch the gun off and on again as well.
 * **Gun restarted while the pedal was asleep:** if the pedal no longer responds after you wake it, restart the pedal and then the gun, as after any pedal restart.
 * **Pedal connected to the computer by USB:** in power saving its USB port disappears. Press the pedal before flashing it, or use its BOOT/RESET buttons.
 

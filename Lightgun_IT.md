@@ -126,7 +126,7 @@ Con **esptool** o un programma grafico come **NodeMCU PyFlasher**, scrivi il sin
 
 ### Risoluzione dei Problemi (Troubleshooting)
 
-* **Ingresso in modalità aggiornamento:** su una pistola con la 7.0.0 tieni premuti **Grilletto + A all'accensione per circa 2 secondi**; l'OLED, se presente, mostra **Ready for firmware update**. Collega la porta USB OTG della pistola, non il dongle. Se la pistola è in funzionamento normale, il Web Flasher può anche riavviarla da solo in modalità aggiornamento: la porta scompare e ricompare, quindi attendi, ricomincia e seleziona la nuova porta. Per la prima installazione, firmware precedenti o un recupero, usa i pulsanti **BOOT/RESET** della scheda. Il BOOT della scheda non è il pulsante B della pistola.
+* **Ingresso in modalità aggiornamento:** su una pistola con la 7.0.0 o successiva tieni premuti **Grilletto + A all'accensione per circa 2 secondi**; l'OLED, se presente, mostra **Ready for firmware update**. Collega la porta USB OTG della pistola, non il dongle. Se la pistola è in funzionamento normale, il Web Flasher può anche riavviarla da solo in modalità aggiornamento: la porta scompare e ricompare, quindi attendi, ricomincia e seleziona la nuova porta. Per la prima installazione, firmware precedenti o un recupero, usa i pulsanti **BOOT/RESET** della scheda. Il BOOT della scheda non è il pulsante B della pistola.
 * **Falso positivo dell'antivirus (Windows):** lo script usa l'`esptool.exe` originale di Espressif, che alcuni antivirus possono bloccare o segnalare. Scarica il pacchetto dalla pagina Releases ufficiale e verificane la provenienza prima di consentirne l'esecuzione; non disattivare l'antivirus globalmente.
 * **Dopo l'installazione:** apri la **[WebApp OpenFIRE ESP32](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it)**, oppure usa la WebApp offline descritta sotto.
 
@@ -174,6 +174,13 @@ Se viene spenta e riaccesa solo la pistola (ad esempio quando la batteria si sca
 Con un display OLED, un'icona in alto indica il collegamento:
 * **Icona Wi-Fi:** collegata tramite il dongle wireless.
 * **Icona USB:** collegata via cavo.
+
+### 6. Risparmio Energetico Wireless
+Quando la pistola funziona a batteria e gioca tramite il dongle, entra in standby dopo un periodo di inattività, per esempio quando la appoggi: **15 minuti** per impostazione predefinita, oppure il tempo scelto nella WebApp in **Impostazioni Gun → Input / Output → Risparmio energetico wireless, standby dopo:** (**Disabilitato**, 5, 15, 30 o 60 minuti).
+* In standby la radio e il display OLED sono spenti, e il LED della scheda lampeggia debolmente in ambra ogni 3 secondi.
+* **Premi il grilletto** per riprendere: la pistola si ricollega allo stesso dongle e questa pressione non viene inviata come sparo.
+* Se il dongle non risponde più (per esempio il computer è stato spento), la pistola riparte come all'accensione.
+* Dettagli nel [manuale operativo](Lightgun_Book_IT#telecamera-display-e-impostazioni-di-avvio).
 
 ---
 

@@ -47,7 +47,7 @@ To build and set up your first gun, follow [Getting Started](#getting-started).
 This repository is a port of the [OpenFIRE firmware](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware) by TeamOpenFIRE to the **ESP32-S3** microcontroller. It keeps the original project's features, with three main differences:
 
 - **Wireless play through a dongle:** instead of Bluetooth, the gun talks to a small dongle plugged into the computer over **ESP-NOW**, the ESP32's own radio protocol. The gun keeps the same responsiveness and behaviour as when it is connected by cable.
-- **Refined tracking for the Square layout:** less jitter, better handling of a tilted gun and more tolerance when an emitter briefly disappears from view, for a steadier pointer, accurate up to the screen edges and over a wider range of distances. *(The Diamond layout keeps the original tracking.)*
+- **Refined tracking for the Square and Diamond layouts:** less jitter, better handling of a tilted gun and more tolerance when an emitter briefly disappears from view, for a steadier pointer, accurate up to the screen edges and over a wider range of distances.
 - **Configuration in the browser:** the gun is configured with the **[WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=en)** instead of the original App.
 
 <a id="getting-started"></a>
@@ -75,7 +75,18 @@ For a first test after calibration, try [OpenFIRE ShootingGallery](https://aless
 
 If something does not work, see [Common Problems](Lightgun_Book_EN#common-problems). The [operational manual](Lightgun_Book_EN) explains buttons, pause mode and profiles.
 
-## What's New in 7.0.0
+## What's New in 7.1.0
+
+* **More accurate calibration with the four corners:** the WebApp, the desktop App and the gun now calibrate with ten targets, adding the four corners of the screen. The corners correct small differences in how the emitters are placed, and every shot is used to refine the result, for an aim that stays on target across the whole screen.
+* **Wireless power saving for the lightgun:** on battery, playing through the dongle, the gun goes into standby after 15 minutes without use (or 5, 30, 60 minutes, or never, as set in the WebApp). Pull the trigger to resume, still paired to the same dongle.
+* **Wireless power saving for the pedal:** the pedal switches off its radio after 15 minutes without presses and wakes up with a press.
+* **Parallax correction:** for guns with the camera mounted below the sight, it keeps the aim on target when you play closer to or farther from the screen than where you calibrated.
+* **Steadier tracking:** hidden emitters are rebuilt more accurately when only two or three are in view, and the Diamond layout now uses the refined tracking too.
+* **Calibration help:** a shot is refused while the gun is rotated too much around the barrel, and the manual lists the minimum calibration distance for each camera and screen size.
+
+**Updating from 7.0.0:** a normal update keeps settings and calibrations; calibrate each profile again to benefit from the corners. Use lightgun, dongle and pedal firmware from the same release.
+
+### Introduced in 7.0.0
 
 Version 7.0.0 introduces the **[OpenFIRE ESP32 WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=en)** as the main configuration tool: map pins and buttons, choose your camera, calibrate profiles and test the lightgun without installing anything.
 
@@ -85,7 +96,7 @@ Version 7.0.0 introduces the **[OpenFIRE ESP32 WebApp](https://alessandro-satana
 
 * **Three camera models in one firmware:** DFRobot SEN0158 / Wii Cam, PixArt PAJ7025R2 and the wide-angle PAJ7025R3. Select yours in the WebApp: no separate firmware per camera. The firmware also corrects the distortion of the R3's wide-angle lens.
 * **Online or offline configuration:** use the online WebApp through the USB cable or the paired dongle, or hold **B while switching on for about 2 seconds** to start the WebApp stored in the lightgun, reachable over Wi-Fi or USB networking, phones included.
-* **Firmware update without opening the gun:** on a lightgun already running 7.0.0, hold **Trigger + A while switching on for about 2 seconds**, then connect its USB OTG port to the computer and use the Web Flasher.
+* **Firmware update without opening the gun:** on a lightgun already running 7.0.0 or later, hold **Trigger + A while switching on for about 2 seconds**, then connect its USB OTG port to the computer and use the Web Flasher.
 * **One firmware file per board:** normal updates and clean installations use the same file; a clean installation erases all settings and calibrations.
 * **Square layout with LEDs at the screen corners:** besides the recommended vertical rectangle, a wider rectangle with the LEDs at the screen corners is now supported. Calibrate again after changing the emitter layout.
 * **Clearer IR camera test:** each emitter circle shows the size and brightness of the light spot seen by the camera, emitters that are not seen are marked with a red X, and a legend explains every symbol. LED placement and camera sensitivity are much easier to check.
@@ -116,7 +127,7 @@ The firmware turns the microcontroller into a complete lightgun controller, with
 This port brings a complete open-source lightgun to a board that can also work without cables. It is built with PlatformIO and, apart from the wireless part, stays very close to the original TeamOpenFIRE code:
 
 * **Transparent wireless:** the gun and its dongle talk directly over ESP-NOW, and the computer sees a standard USB device, with no perceptible latency and no extra drivers or software.
-* **Refined tracking:** the Square layout calculations were reworked for a very steady pointer even close to the screen and with the gun tilted on its axis. *(The Diamond layout keeps the original tracking.)* When these improvements have proven themselves, I intend to offer them to the original project through a Pull Request, so the whole OpenFIRE community can benefit.
+* **Refined tracking:** the Square and Diamond layout calculations were reworked for a very steady pointer even close to the screen and with the gun tilted on its axis. When these improvements have proven themselves, I intend to offer them to the original project through a Pull Request, so the whole OpenFIRE community can benefit.
 * **Faithful to the original:** apart from the ESP32 adaptations and the radio link, the control logic follows the official version, so improvements and fixes from TeamOpenFIRE can keep flowing into this port.
 
 Special thanks to TeamOpenFIRE for their excellent work on the original firmware: the core architecture is theirs, and so is our gratitude for making such an advanced system available to everyone.

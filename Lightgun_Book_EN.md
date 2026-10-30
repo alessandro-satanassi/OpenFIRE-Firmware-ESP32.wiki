@@ -1,6 +1,6 @@
 # OpenFIRE - The Enclosed Instruction Book!
 
-*... adapted for ESP32 7.0.0 from the original [OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware/blob/OpenFIRE-dev/OpenFIREmain/README.md) project repository.*
+*... adapted for ESP32 7.1.0 from the original [OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware/blob/OpenFIRE-dev/OpenFIREmain/README.md) project repository.*
 
 This manual takes you from a freshly flashed gun to your first game: placing the IR emitters, configuring the gun, calibrating it, and everything you can do from the gun itself while playing.
 
@@ -125,7 +125,7 @@ A file that cannot be used is refused and nothing is changed: **Board Doesn't Ma
 
 ### Special boot modes
 
-Hold the buttons **before switching on or resetting** the gun and keep them pressed for about **2 seconds**, until the mode starts. These shortcuts need a gun already running firmware 7.0.0, with its buttons mapped and working.
+Hold the buttons **before switching on or resetting** the gun and keep them pressed for about **2 seconds**, until the mode starts. These shortcuts need a gun already running firmware 7.0.0 or later, with its buttons mapped and working.
 
 | Buttons held at startup | Result |
 | --- | --- |
@@ -142,9 +142,14 @@ When installing, choose the file for your **board and its flash/PSRAM variant**;
 ### Camera, display and startup settings
 
 - **Camera:** in **Gun Settings → CAMERA Model**, choose **DFRobot SEN0158 / WiiCam**, **PixArt PAJ7025 R2** or **PixArt PAJ7025 R3** to match your camera (enable **Unlock CAMERA Modification** if the choice is locked). Then assign its pins in **Board Layout**: **Camera SDA** and **Camera SCL** for the DFRobot/Wii, or **Camera SPI MISO**, **MOSI**, **SCK** and **CS** for the PixArt cameras, besides power and ground. Save, and calibrate again after changing camera, lens or emitter placement. The R3's wider lens helps when playing close to the screen; it does not by itself give more accuracy or range. After a clean installation the camera is set to **DFRobot SEN0158 / WiiCam**: with a PAJ7025R2 or R3, select it and set its pins before calibrating, otherwise the WebApp reports **Device Error: Camera not available!**
+- **Parallax correction (camera below the sight):** in the same **CAMERA Model** box, also behind **Unlock CAMERA Modification**. It corrects the aim when the camera sits lower than the sight and you play closer to or farther from the screen than where you calibrated: without it the aim drifts up as you step back and down as you get closer. Leave it at **0** when the camera is on the sight line. **Starting value**, for each cm between camera and sight: about **3** on a 27" monitor, about **1.5** on a 55" TV (exact value: cm between camera and sight × 100 / cm between the top and bottom LEDs). **Fine tuning**: calibrate, step back to about one and a half times that distance and aim at a point; cursor above the point: raise the value by 1, cursor below: lower it by 1. Calibrate each profile once after setting it.
 - **OLED display:** disabled by default. Enable **Enable OLED Display (SSD1306 128x64)** in **Gun Settings → I2C Peripherals**, assign **Peripherals SDA** and **Peripherals SCL** in **Board Layout** to the pins the display is wired to, then save and restart. If the display stays blank, try **Use Alternative Device Address**.
 - **Startup mode:** choose **Absolute Mouse** (default), **Gamepad (right stick)** or **Gamepad (left stick)** in **Gun Settings → Input / Output**, then save. This is the output used at the next normal startup; you can still change it from pause mode, until the gun is switched off, and a force feedback program or a script can change it with the serial commands `M0x0` (absolute mouse), `M0x1` (gamepad, right stick) and `M0x1L` (gamepad, left stick).
 - **Wireless pedal** (**Gun Settings → Input / Output**): enable it only if you use the wireless pedal, and leave both wired pedal inputs unmapped; otherwise disable it, so the gun does not search for a pedal at every start. A mapped wired pedal always takes priority. The wireless pedal works when the gun plays through the dongle; with the gun connected to the computer by USB cable, use a wired pedal.
+- **Wireless power saving** (**Gun Settings → Input / Output → Wireless power saving, standby after:**): when the gun runs on battery and plays through the dongle, it saves battery by going into standby.
+  - **Setting:** the gun goes into standby after the selected period of inactivity, for example when you put it down. Choose **5**, **15** (default), **30** or **60 minutes**, or **Disabled** to keep it always awake. The change takes effect once saved, without restarting. The gun never goes into standby with the USB cable, while it is connected to the WebApp, in pause mode or during calibration.
+  - **In standby:** the radio and the OLED display switch off, rumble and solenoid stay off, and the board's built-in RGB LED (or, if fitted, the first LED of the external NeoPixel strip) blinks faintly amber every 3 seconds.
+  - **Waking up:** **pull the trigger**. The gun reconnects to the same dongle in a moment, and this pull is not sent to the game as a shot. Other buttons and the wireless pedal do not wake it. If the dongle no longer answers (computer switched off, dongle unplugged or restarted), the gun restarts as at power-on and searches for it again.
 
 ## First-time Setup
 After a new installation, or a clean installation, the gun has no calibration yet: it waits for the first one and does not move the pointer; the board's RGB LED, if present, blinks orange.
@@ -246,18 +251,32 @@ Options, from first to last before the list starts again:
 
 Calibration teaches the gun where the edges of your screen are, so the pointer lands exactly where you aim. Each profile has its own calibration; do it again after moving the emitters or changing the camera or lens.
 
-**Before you start:** stand in front of the centre of the screen at your usual playing distance, hold the gun upright without rotating it around the barrel, and aim carefully at each target.
+**Before you start:** stand in front of the centre of the screen at your usual playing distance (but not closer than the distance below), hold the gun upright without rotating it around the barrel, and aim carefully at each target.
+
+**Distance:** while you calibrate, the camera must see all four emitters even when you aim at the edges and corners of the screen: closer than this the shots at the edges are refused. The table gives the minimum distance from the screen, with about 10% margin, in the worst case (emitters at the corners of the screen, or at the centres of its edges with Diamond). If you play closer, calibrate from this distance and then move closer: the gun adapts to the distance, only near the edges it works with fewer emitters in view.
+
+| 16:9 screen | DFRobot / Wii | PixArt PAJ7025 R2 | PixArt PAJ7025 R3 |
+| --- | --- | --- | --- |
+| 24" | 2.0 m | 1.8 m | 0.6 m |
+| 32" | 2.7 m | 2.3 m | 0.8 m |
+| 43" | 3.6 m | 3.2 m | 1.1 m |
+| 55" | 4.6 m | 4.0 m | 1.4 m |
+| 65" | 5.5 m | 4.8 m | 1.6 m |
+| 75" | 6.3 m | 5.5 m | 1.8 m |
+
+For any other screen: its width × 3.8 (DFRobot / Wii), × 3.3 (PAJ7025 R2), × 1.1 (PAJ7025 R3, from the nominal data of its lens).
 
 You can calibrate from the WebApp (or the desktop App), which guides you and checks the IR emitters at every shot, or directly from the gun.
 
 **From the WebApp or the desktop App**
 
-Open the *Calibration Profiles* tab and click the *Calibrate Profile* button of the profile you want. A full-screen window shows six targets in turn: centre, top edge, bottom edge, left edge, right edge and centre again. Shoot each target with the trigger.
+Open the *Calibration Profiles* tab and click the *Calibrate Profile* button of the profile you want. A full-screen window shows ten targets in turn: centre, top edge, bottom edge, left edge, right edge, the four corners (top right, bottom right, bottom left, top left) and centre again. Shoot each target with the trigger. The corners also measure how the emitters sit around the screen and correct small differences in their placement.
 
 - **Crosshair colour:** green when the camera sees all four emitters well, the best moment to shoot; orange when an emitter is weak (the shot is accepted, but a brighter emitter gives a steadier aim); red when an emitter is not seen.
 - **Refused shots:** while the crosshair is red the shot is refused and the window explains why. Bring the missing emitter back into view (step back if it leaves the view at the screen edges), or check the emitter, your distance and the [camera sensitivity](#ir-camera-sensitivity), then shoot again.
+- **Lightgun rotated too much:** a shot is also refused while the gun is rotated around the barrel beyond about 15 degrees with a 16:9 screen (18 with 4:3), well before it could mix up the emitters, and the WebApp window says so. Hold the gun upright and shoot again.
 - **IR LEDs panel**, bottom right: the four emitters in their layout (Square or Diamond), each in the same colour scale as the crosshair; the crosshair takes the colour of the weakest one. An emitter that is not seen is a red dashed circle with a red X.
-- **Progress:** six dots above the title show which target you are on. A brief white flash on the crosshair confirms an accepted shot; the window then advances to the next step. The calibration is not saved yet at this point.
+- **Progress:** ten dots above the title show which target you are on. A brief white flash on the crosshair confirms an accepted shot; the target then glides quickly to the next point. The calibration is not saved yet at this point.
 - **Legend**, bottom left: explains signal strength, the size of the IR points and the not-detected symbol.
 
 After the last target the window switches to aim verification: aim around the screen, especially at the edges and corners, and check that the pointer stays on your line of sight. Pull the trigger to accept, press A or B to repeat the calibration, or press C to leave without changes (in the WebApp, ESC on the keyboard works too). Then **save**.
@@ -268,18 +287,19 @@ After the last target the window switches to aim verification: aim around the sc
 
 **From the gun**
 
-At the first startup after a new or clean installation, pull the trigger once to start the procedure. This first press is not a calibration shot: it is followed by **six target shots** (centre, top, bottom, left, right, centre), then a trigger press to confirm the aim check. For later calibrations, enter pause mode and select the profile as described below.
+At the first startup after a new or clean installation, pull the trigger once to start the procedure. This first press is not a calibration shot: it is followed by **ten target shots** (centre, top, bottom, left, right, the four corners from top right clockwise, centre), then a trigger press to confirm the aim check. For later calibrations, enter pause mode and select the profile as described below.
 
 1. Select the profile to calibrate, with A/B/Start/Select in Hotkey pause mode or from the Simple Pause Menu, and pull the trigger.
 2. Aim at the centre of the screen and pull the trigger while keeping a steady aim.
 3. The cursor moves to the four edges in turn: top, bottom, left and right. At each edge it traces a small circle touching the edge: shoot **the point where the circle touches the screen edge**, not the centre of the circle.
-4. When the cursor returns to the centre, aim at the centre of its small circle and shoot.
-5. The new calibration is applied so you can check it: aim at the edges and corners and see that the pointer stays on your line of sight.
+4. The cursor then moves to the four corners in turn: top right, bottom right, bottom left and top left. At each corner the small circle touches both edges: shoot **the exact corner of the screen**, where the two edges meet, not the centre of the circle.
+5. When the cursor returns to the centre, aim at the centre of its small circle and shoot.
+6. The new calibration is applied so you can check it: aim at the edges and corners and see that the pointer stays on your line of sight.
    - Pull the trigger to accept the calibration.
    - Press A or B to start again from step 2.
    - Press C/Reload at any time, or A/B before the final check, to cancel and keep the previous calibration. During the very first calibration after a clean installation the buttons cannot cancel it; in the WebApp, ESC still closes the calibration window.
 
-With an OLED display, the screen below the status bar guides you: a small TV with a crosshair shows where the current target is on your monitor, together with the step (**1/6** to **6/6**) and `SHOOT`. At the end it shows `CHECK AIM`, `TRIGGER: CONFIRM` and `A/B: REPEAT`. The white dots on the display are the emitter positions the gun is tracking; some may be estimated, so four dots do not guarantee that the camera really sees all four emitters. The checks on the emitters are only available in the WebApp and desktop App windows.
+With an OLED display, the screen below the status bar guides you: a small TV with a crosshair shows where the current target is on your monitor, together with the step (**1/10** to **10/10**), the target (`CORNER` for the four corners) and `SHOOT`. At the end it shows `CHECK AIM`, `TRIGGER: CONFIRM` and `A/B: REPEAT`. The white dots on the display are the emitter positions the gun is tracking; some may be estimated, so four dots do not guarantee that the camera really sees all four emitters. The detailed checks on the emitters (crosshair colour, IR LEDs panel) are only available in the WebApp and desktop App windows, but from the gun too a target shot is refused while the camera does not see all four emitters or while the gun is rotated too much around the barrel: for a few seconds the top line of the display shows `LED NOT SEEN` or `HOLD GUN UPRIGHT` instead of the profile. Bring the emitter back into view (step back if it leaves the view at the screen edges) or hold the gun upright, then shoot again.
 
 The first calibration performed from the gun, when no calibration is stored, is **saved automatically** when you confirm it. A calibration started from pause mode stays active only until you switch the gun off: **save it**, with Start + Select in Hotkey pause mode, with Save Settings in the Simple Pause Menu, or from the WebApp. Otherwise the previous saved calibration is restored at the next startup.
 
@@ -324,10 +344,11 @@ The grey crosshair shows where the gun is aiming and the red circle marks the ce
 - **The WebApp does not find the gun's port:** use a USB **data** cable (some cables only charge) and Chrome or Edge on a computer; other browsers can use the [offline WebApp](#configuration-with-the-webapp), and for a browser too old for both see the desktop App in [Board Configuration](#board-configuration). On boards with two USB connectors use the one wired to the ESP32-S3's own USB (OTG): on the DevKitC-1, seen from above with the connectors pointing away from you, it is the one on the right, in front of the built-in NeoPixel LED (the board picture in the WebApp's **Board Layout** tab labels it **USB OTG**). Close other WebApp pages, serial monitors and MAMEHOOKER, which can keep the port busy. If the gun was started holding **B**, its serial port is replaced by the offline WebApp network: restart without holding any buttons.
 - **WebApp message "Device Error: Camera not available!":** after a clean installation the camera is set to **DFRobot SEN0158 / WiiCam**. With a PAJ7025R2 or R3, select it in **Gun Settings → CAMERA Model**, set its pins in **Board Layout**, then save and restart. Otherwise check the camera power and that its wires are neither swapped nor assigned to other functions.
 - **No IR points in the test, or some are missing:** check that the emitters are on and suit the camera (940 nm for DFRobot/Wii, 850 nm for PAJ7025R2/R3), that the camera can see the whole layout, and that the sensitivity is not too low. Save the sensitivity before opening the test.
-- **Calibration does not move on to the next target:** in the WebApp or desktop App a target shot is refused while the camera does not see all four emitters (red crosshair). In the IR LEDs panel, an emitter marked with a red X must come back into view (step back if it leaves the view at the screen edges); also check that emitter, your distance and the [camera sensitivity](#ir-camera-sensitivity). See [How to calibrate](#how-to-calibrate).
+- **Calibration does not move on to the next target:** in the WebApp or desktop App (red crosshair) and from the gun (`LED NOT SEEN` on the display) a target shot is refused while the camera does not see all four emitters. In the IR LEDs panel, an emitter marked with a red X must come back into view (step back if it leaves the view at the screen edges); also check that emitter, your distance and the [camera sensitivity](#ir-camera-sensitivity). A target shot is also refused while the gun is rotated too much around the barrel (`HOLD GUN UPRIGHT` on the display): hold it upright. See [How to calibrate](#how-to-calibrate).
 - **The pointer does not follow the sight:** calibrate again standing in front of the centre of the screen, without rotating the gun, and check that the profile uses the right IR layout (Square or Diamond).
 - **The pointer jumps or shakes:** usually a reflection or another light source (window, lamp, shiny surface) seen as an extra IR point. Find it in the [IR test](#test-mode), remove or cover it, or lower the [camera sensitivity](#ir-camera-sensitivity). Calibrate again after moving the emitters.
 - **The gun does not pair with the dongle:** plug in the dongle first and wait about 15 seconds, then switch on the gun without its USB cable connected to the computer (with the cable it plays wired). After unplugging or restarting the dongle, switch off the gun and the wireless pedal, if used. Wait until the dongle is ready to pair, then switch on the pedal first (if used) and the gun afterwards. Use one dongle per gun, with lightgun and dongle firmware from the same release ([dongle guide](Dongle_EN)).
+- **The gun stops responding after a while and its LED blinks faintly amber:** it is in wireless power saving standby. Pull the trigger to resume. To change the time or disable it, see **Wireless power saving** in [Camera, display and startup settings](#camera-display-and-startup-settings).
 - **The wireless pedal is not found:** it works only with a gun playing through the dongle. Enable **Wireless pedal**, leave both wired pedal inputs unmapped and save; switch on the pedal before the gun. After restarting the pedal, restart the gun as well.
 - **The OLED display stays blank:** it is disabled by default; enable it as explained in [Camera, display and startup settings](#camera-display-and-startup-settings).
 - **The temperature reading is far too high** (for example about 90 °C at room temperature): give the TMP36 its own ground wire to the board, not shared with the camera ([wiring tip](Lightgun_EN#optional-modules)).
@@ -339,7 +360,6 @@ Some behaviours are limits of the system rather than faults: see [Known Limitati
 
 ## Known Limitations
 
-- The refined tracking applies to the Square layout; the Diamond layout uses the original OpenFIRE tracking.
 - Wireless play needs an ESP32-S3 board; on RP2040 boards the firmware works by USB cable only.
 - Up to four guns can play together; each gun playing wirelessly needs its own dongle, and the wireless pedal works only with a gun playing through the dongle.
 - The firmware is installed through each device's own USB port, not through the dongle or over Wi-Fi.

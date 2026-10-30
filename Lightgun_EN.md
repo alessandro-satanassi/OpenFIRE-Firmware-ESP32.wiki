@@ -126,7 +126,7 @@ With **esptool** or a graphical tool such as **NodeMCU PyFlasher**, write the si
 
 ### Troubleshooting
 
-* **Entering update mode:** on a gun running 7.0.0, hold **Trigger + A while switching on, for about 2 seconds**; the OLED, if fitted, shows **Ready for firmware update**. Connect the gun's own USB OTG port, not the dongle. If the gun is running normally, the Web Flasher can also restart it into update mode by itself: the port disappears and comes back, so wait, start again and select the new port. For a first installation, older firmware or a recovery, use the board's **BOOT/RESET** buttons. The board's BOOT button is not the gun's B button.
+* **Entering update mode:** on a gun running 7.0.0 or later, hold **Trigger + A while switching on, for about 2 seconds**; the OLED, if fitted, shows **Ready for firmware update**. Connect the gun's own USB OTG port, not the dongle. If the gun is running normally, the Web Flasher can also restart it into update mode by itself: the port disappears and comes back, so wait, start again and select the new port. For a first installation, older firmware or a recovery, use the board's **BOOT/RESET** buttons. The board's BOOT button is not the gun's B button.
 * **Antivirus false positive (Windows):** the script uses Espressif's original `esptool.exe`, which some antivirus programs may block or flag. Download the package from the official Releases page and check its origin before allowing it to run; do not disable your antivirus globally.
 * **After the installation:** open the **[OpenFIRE ESP32 WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=en)**, or use the offline WebApp described below.
 
@@ -174,6 +174,13 @@ If only the gun is switched off and on again (for example when the battery runs 
 With an OLED display, an icon at the top shows the connection:
 * **Wi-Fi icon:** connected through the wireless dongle.
 * **USB icon:** connected by cable.
+
+### 6. Wireless Power Saving
+When the gun runs on battery and plays through the dongle, it goes into standby after a period of inactivity, for example when you put it down: **15 minutes** by default, or the time chosen in the WebApp under **Gun Settings → Input / Output → Wireless power saving, standby after:** (**Disabled**, 5, 15, 30 or 60 minutes).
+* In standby the radio and the OLED display are off, and the board's LED blinks faintly amber every 3 seconds.
+* **Pull the trigger** to resume: the gun reconnects to the same dongle and this pull is not sent as a shot.
+* If the dongle no longer answers (for example the computer was switched off), the gun restarts as at power-on.
+* Details in the [operating manual](Lightgun_Book_EN#camera-display-and-startup-settings).
 
 ---
 

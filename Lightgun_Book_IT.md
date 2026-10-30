@@ -1,6 +1,6 @@
 # OpenFIRE - Il Manuale di utilizzo!
 
-*... adattato per ESP32 7.0.0 dal progetto originale [OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware/blob/OpenFIRE-dev/OpenFIREmain/README.md).*
+*... adattato per ESP32 7.1.0 dal progetto originale [OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware/blob/OpenFIRE-dev/OpenFIREmain/README.md).*
 
 Questo manuale ti accompagna da una pistola con il firmware appena installato alla prima partita: posizionamento degli emettitori IR, configurazione, calibrazione e tutto quello che puoi fare dalla pistola mentre giochi.
 
@@ -130,7 +130,7 @@ Un file che non si può usare viene rifiutato e non viene cambiato nulla: **La s
 
 ### Modalità speciali all'avvio
 
-Tieni premuti i pulsanti **prima di accendere o riavviare** la pistola e mantienili per circa **2 secondi**, finché la modalità non parte. Queste scorciatoie richiedono una pistola che esegue già il firmware 7.0.0, con i pulsanti mappati e funzionanti.
+Tieni premuti i pulsanti **prima di accendere o riavviare** la pistola e mantienili per circa **2 secondi**, finché la modalità non parte. Queste scorciatoie richiedono una pistola che esegue già il firmware 7.0.0 o successivo, con i pulsanti mappati e funzionanti.
 
 | Pulsanti tenuti premuti all'avvio | Risultato |
 | --- | --- |
@@ -147,9 +147,14 @@ Per l'installazione scegli il file della tua **scheda e della sua variante flash
 ### Telecamera, display e impostazioni di avvio
 
 - **Telecamera:** in **Impostazioni Gun → Modello TELECAMERA** scegli **DFRobot SEN0158 / WiiCam**, **PixArt PAJ7025 R2** o **PixArt PAJ7025 R3** secondo la tua telecamera (attiva **Sblocca modifica TELECAMERA** se la scelta è bloccata). Poi assegna i suoi pin nel **Layout Scheda**: **SDA telecamera** e **SCL telecamera** per la DFRobot/Wii, oppure **SPI MISO**, **MOSI**, **SCK** e **CS telecamera** per le PixArt, oltre ad alimentazione e massa. Salva, e calibra di nuovo dopo aver cambiato telecamera, lente o posizione degli emettitori. L'ottica grandangolare della R3 aiuta quando si gioca vicino allo schermo; da sola non garantisce più precisione o portata. Dopo un'installazione pulita la telecamera impostata è **DFRobot SEN0158 / WiiCam**: con una PAJ7025R2 o R3 selezionala e imposta i suoi pin prima di calibrare, altrimenti la WebApp segnala **Errore dispositivo: Fotocamera non disponibile!**
+- **Correzione parallasse (telecamera sotto il mirino):** nello stesso riquadro **Modello TELECAMERA**, anch'essa dietro **Sblocca modifica TELECAMERA**. Corregge la mira quando la telecamera è più in basso del mirino e giochi più vicino o più lontano dallo schermo rispetto a dove hai calibrato: senza, la mira sale quando ti allontani e scende quando ti avvicini. Lascia **0** se la telecamera è sulla linea del mirino. **Valore di partenza**, per ogni cm tra telecamera e mirino: circa **3** su un monitor da 27", circa **1,5** su una TV da 55" (valore esatto: cm tra telecamera e mirino × 100 / cm tra il LED in alto e quello in basso). **Regolazione fine**: calibra, allontanati fino a circa una volta e mezza quella distanza e mira un punto; cursore sopra il punto: aumenta il valore di 1, cursore sotto: diminuiscilo di 1. Calibra una volta ogni profilo dopo averla impostata.
 - **Display OLED:** disattivato per impostazione predefinita. Attiva **Abilita Display OLED (SSD1306 128x64)** in **Impostazioni Gun → Periferiche I2C**, assegna nel **Layout Scheda** **SDA periferiche** e **SCL periferiche** ai pin a cui è collegato il display, poi salva e riavvia. Se il display resta spento, prova **Usa Indirizzo Dispositivo Alternativo**.
 - **Modalità all'avvio:** scegli **Mouse assoluto** (predefinito), **Gamepad (stick destro)** o **Gamepad (stick sinistro)** in **Impostazioni Gun → Input / Output**, poi salva. È l'uscita usata al successivo avvio normale; puoi comunque cambiarla dalla modalità pausa, fino allo spegnimento, e un programma di force feedback o uno script possono cambiarla con i comandi seriali `M0x0` (mouse assoluto), `M0x1` (gamepad, stick destro) e `M0x1L` (gamepad, stick sinistro).
 - **Pedale wireless** (**Impostazioni Gun → Input / Output**): attivalo solo se usi il pedale wireless e lascia non assegnati entrambi gli ingressi dei pedali cablati; altrimenti disattivalo, così la pistola non cerca un pedale a ogni avvio. Un pedale cablato mappato ha sempre la precedenza. Il pedale wireless funziona quando la pistola gioca tramite il dongle; con la pistola collegata al computer via cavo USB, usa un pedale cablato.
+- **Risparmio energetico wireless** (**Impostazioni Gun → Input / Output → Risparmio energetico wireless, standby dopo:**): quando la pistola funziona a batteria e gioca tramite il dongle, risparmia la batteria entrando in standby.
+  - **Impostazione:** la pistola entra in standby dopo il periodo di inattività selezionato, per esempio quando la appoggi. Scegli **5**, **15** (predefinito), **30** o **60 minuti**, oppure **Disabilitato** per tenerla sempre attiva. La modifica ha effetto dopo il salvataggio, senza riavviare. La pistola non va mai in standby con il cavo USB, mentre è collegata alla WebApp, in modalità pausa o durante la calibrazione.
+  - **In standby:** la radio e il display OLED si spengono, rumble e solenoide restano fermi, e il LED RGB integrato della scheda (o, se presente, il primo LED della striscia NeoPixel esterna) lampeggia debolmente in ambra ogni 3 secondi.
+  - **Risveglio:** **premi il grilletto**. La pistola si ricollega in un attimo allo stesso dongle, e questa pressione non arriva al gioco come sparo. Gli altri pulsanti e il pedale wireless non la risvegliano. Se il dongle non risponde più (computer spento, dongle scollegato o riavviato), la pistola riparte come all'accensione e lo cerca di nuovo.
 
 <a id="prima-configurazione-italiano"></a>
 
@@ -265,18 +270,32 @@ Le opzioni, dalla prima all'ultima, prima che l'elenco ricominci:
 
 La calibrazione insegna alla pistola dove sono i bordi del tuo schermo, così il puntatore arriva esattamente dove miri. Ogni profilo ha la sua calibrazione; ripetila dopo aver spostato gli emettitori o cambiato telecamera o lente.
 
-**Prima di iniziare:** mettiti di fronte al centro dello schermo, alla tua solita distanza di gioco, tieni la pistola dritta senza ruotarla attorno alla canna e mira con cura a ogni bersaglio.
+**Prima di iniziare:** mettiti di fronte al centro dello schermo, alla tua solita distanza di gioco (ma non più vicino della distanza qui sotto), tieni la pistola dritta senza ruotarla attorno alla canna e mira con cura a ogni bersaglio.
+
+**Distanza:** mentre calibri, la telecamera deve vedere tutti e quattro gli emettitori anche quando miri ai bordi e agli angoli dello schermo: più vicino di così i tiri ai bordi vengono rifiutati. La tabella indica la distanza minima dallo schermo, con circa il 10% di margine, nel caso peggiore (emettitori agli angoli dello schermo, oppure al centro dei suoi lati con Diamond). Se giochi più vicino, calibra da questa distanza e poi avvicinati: la pistola si adatta alla distanza, solo vicino ai bordi lavora con meno emettitori in vista.
+
+| Schermo 16:9 | DFRobot / Wii | PixArt PAJ7025 R2 | PixArt PAJ7025 R3 |
+| --- | --- | --- | --- |
+| 24" | 2,0 m | 1,8 m | 0,6 m |
+| 32" | 2,7 m | 2,3 m | 0,8 m |
+| 43" | 3,6 m | 3,2 m | 1,1 m |
+| 55" | 4,6 m | 4,0 m | 1,4 m |
+| 65" | 5,5 m | 4,8 m | 1,6 m |
+| 75" | 6,3 m | 5,5 m | 1,8 m |
+
+Per qualsiasi altro schermo: la sua larghezza × 3,8 (DFRobot / Wii), × 3,3 (PAJ7025 R2), × 1,1 (PAJ7025 R3, dai dati nominali della sua lente).
 
 Puoi calibrare dalla WebApp (o dall'App desktop), che ti guida e controlla gli emettitori IR a ogni tiro, oppure direttamente dalla pistola.
 
 **Dalla WebApp o dall'App desktop**
 
-Apri la scheda *Profili di calibrazione* e fai clic sul pulsante *Calibra profilo* del profilo che vuoi. Una finestra a schermo intero mostra sei bersagli uno dopo l'altro: centro, bordo superiore, bordo inferiore, bordo sinistro, bordo destro e di nuovo centro. Spara a ogni bersaglio con il grilletto.
+Apri la scheda *Profili di calibrazione* e fai clic sul pulsante *Calibra profilo* del profilo che vuoi. Una finestra a schermo intero mostra dieci bersagli uno dopo l'altro: centro, bordo superiore, bordo inferiore, bordo sinistro, bordo destro, i quattro angoli (in alto a destra, in basso a destra, in basso a sinistra, in alto a sinistra) e di nuovo centro. Spara a ogni bersaglio con il grilletto. Gli angoli misurano anche come sono messi gli emettitori attorno allo schermo e correggono piccole differenze nel loro posizionamento.
 
 - **Colore del mirino:** verde quando la telecamera vede bene tutti e quattro gli emettitori, il momento migliore per sparare; arancione quando un emettitore è debole (il tiro viene accettato, ma un emettitore più luminoso dà una mira più stabile); rosso quando un emettitore non viene rilevato.
 - **Tiri rifiutati:** finché il mirino è rosso il tiro viene rifiutato e la finestra spiega il motivo. Riporta in vista l'emettitore mancante (allontanati se ai bordi dello schermo esce dalla vista), oppure controlla l'emettitore, la distanza e la [sensibilità della telecamera](#sensibilità-della-telecamera-ir-italiano), poi spara di nuovo.
+- **Lightgun troppo ruotata:** un tiro viene rifiutato anche quando la pistola è ruotata attorno alla canna oltre circa 15 gradi con uno schermo 16:9 (18 con 4:3), ben prima che possa confondere gli emettitori, e la finestra della WebApp lo segnala. Tieni la pistola dritta e spara di nuovo.
 - **Riquadro LED IR**, in basso a destra: i quattro emettitori nella loro disposizione (Square o Diamond), ognuno con la stessa scala di colori del mirino; il mirino prende il colore del più debole. Un emettitore non rilevato è un cerchio rosso tratteggiato con una X rossa.
-- **Avanzamento:** sei pallini sopra il titolo indicano a quale bersaglio sei. Un breve lampo bianco sul mirino conferma il tiro accettato; poi la finestra passa alla fase successiva. In questo momento la calibrazione non è ancora salvata.
+- **Avanzamento:** dieci pallini sopra il titolo indicano a quale bersaglio sei. Un breve lampo bianco sul mirino conferma il tiro accettato; poi il bersaglio scorre veloce al punto successivo. In questo momento la calibrazione non è ancora salvata.
 - **Legenda**, in basso a sinistra: spiega l'intensità del segnale, la dimensione dei punti IR e il simbolo di emettitore non rilevato.
 
 Dopo l'ultimo bersaglio la finestra passa alla verifica del puntamento: mira in vari punti dello schermo, soprattutto ai bordi e agli angoli, e controlla che il puntatore resti sulla tua linea di mira. Premi il grilletto per accettare, A o B per ripetere la calibrazione, oppure C per uscire senza modifiche (nella WebApp funziona anche il tasto ESC della tastiera). Poi **salva**.
@@ -287,18 +306,19 @@ Dopo l'ultimo bersaglio la finestra passa alla verifica del puntamento: mira in 
 
 **Dalla pistola**
 
-Al primo avvio dopo una nuova installazione o un'installazione pulita, premi il grilletto una volta per avviare la procedura. Questa prima pressione non è un tiro di calibrazione: seguono **sei tiri sui bersagli** (centro, alto, basso, sinistra, destra, centro), poi una pressione del grilletto per confermare la verifica del puntamento. Per le calibrazioni successive entra in pausa e seleziona il profilo come descritto sotto.
+Al primo avvio dopo una nuova installazione o un'installazione pulita, premi il grilletto una volta per avviare la procedura. Questa prima pressione non è un tiro di calibrazione: seguono **dieci tiri sui bersagli** (centro, alto, basso, sinistra, destra, i quattro angoli partendo da in alto a destra in senso orario, centro), poi una pressione del grilletto per confermare la verifica del puntamento. Per le calibrazioni successive entra in pausa e seleziona il profilo come descritto sotto.
 
 1. Seleziona il profilo da calibrare, con A/B/Start/Select nella modalità pausa Hotkey o dal Menu di Pausa Semplificato, e premi il grilletto.
 2. Mira al centro dello schermo e premi il grilletto mantenendo la mira ferma.
 3. Il cursore si sposta sui quattro bordi uno dopo l'altro: alto, basso, sinistra e destra. Su ogni bordo descrive un piccolo cerchio che tocca il bordo: spara **al punto in cui il cerchio tocca il bordo dello schermo**, non al centro del cerchio.
-4. Quando il cursore torna al centro, mira al centro del suo piccolo cerchio e spara.
-5. La nuova calibrazione viene applicata, così puoi verificarla: mira ai bordi e agli angoli e controlla che il puntatore resti sulla tua linea di mira.
+4. Poi il cursore si sposta sui quattro angoli uno dopo l'altro: in alto a destra, in basso a destra, in basso a sinistra e in alto a sinistra. Su ogni angolo il piccolo cerchio tocca i due bordi: spara **all'angolo esatto dello schermo**, dove i due bordi si incontrano, non al centro del cerchio.
+5. Quando il cursore torna al centro, mira al centro del suo piccolo cerchio e spara.
+6. La nuova calibrazione viene applicata, così puoi verificarla: mira ai bordi e agli angoli e controlla che il puntatore resti sulla tua linea di mira.
    - Premi il grilletto per accettare la calibrazione.
    - Premi A o B per ricominciare dal passo 2.
    - Premi C/Reload in qualsiasi momento, oppure A/B prima della verifica finale, per annullare e mantenere la calibrazione precedente. Durante la primissima calibrazione dopo un'installazione pulita i pulsanti non la annullano; nella WebApp il tasto ESC chiude comunque la finestra di calibrazione.
 
-Con un display OLED, lo schermo sotto la barra di stato ti guida: una piccola TV con un mirino mostra dove si trova il bersaglio corrente sul monitor, insieme al passo (da **1/6** a **6/6**) e a `SHOOT`. Alla fine mostra `CHECK AIM`, `TRIGGER: CONFIRM` e `A/B: REPEAT`. I punti bianchi sul display sono le posizioni degli emettitori seguite dalla pistola; alcune possono essere stimate, quindi quattro punti non garantiscono che la telecamera veda davvero tutti e quattro gli emettitori. I controlli sugli emettitori sono disponibili solo nelle finestre della WebApp e dell'App desktop.
+Con un display OLED, lo schermo sotto la barra di stato ti guida: una piccola TV con un mirino mostra dove si trova il bersaglio corrente sul monitor, insieme al passo (da **1/10** a **10/10**), al bersaglio (`CORNER` per i quattro angoli) e a `SHOOT`. Alla fine mostra `CHECK AIM`, `TRIGGER: CONFIRM` e `A/B: REPEAT`. I punti bianchi sul display sono le posizioni degli emettitori seguite dalla pistola; alcune possono essere stimate, quindi quattro punti non garantiscono che la telecamera veda davvero tutti e quattro gli emettitori. I controlli dettagliati sugli emettitori (colore del mirino, riquadro LED IR) sono disponibili solo nelle finestre della WebApp e dell'App desktop, ma anche dalla pistola un tiro su un bersaglio viene rifiutato quando la telecamera non vede tutti e quattro gli emettitori o quando la pistola è troppo ruotata attorno alla canna: per qualche secondo la riga in alto del display mostra `LED NOT SEEN` o `HOLD GUN UPRIGHT` al posto del profilo. Riporta in vista l'emettitore (allontanati se ai bordi dello schermo esce dalla vista) o tieni la pistola dritta, poi spara di nuovo.
 
 La prima calibrazione eseguita dalla pistola, quando non ne è presente una salvata, viene **memorizzata automaticamente** alla conferma. Una calibrazione avviata dalla pausa resta attiva solo fino allo spegnimento: **salvala**, con Start + Select nella modalità pausa Hotkey, con Save Settings nel Menu di Pausa Semplificato, oppure dalla WebApp. Altrimenti al riavvio viene ripristinata la calibrazione salvata in precedenza.
 
@@ -355,10 +375,11 @@ Il mirino grigio indica dove punta la pistola e il cerchio rosso il centro dei q
 - **La WebApp non trova la porta della pistola:** usa un cavo USB **dati** (alcuni cavi servono solo per la ricarica) e Chrome o Edge su computer; gli altri browser possono usare la [WebApp offline](#configurazione-con-la-webapp), e per un browser troppo vecchio per entrambe vedi l'App desktop in [Configurazione della Scheda](#configurazione-della-scheda-italiano). Sulle schede con due connettori USB usa quello collegato all'USB dell'ESP32-S3 (OTG): sulla DevKitC-1, vista dall'alto con i connettori rivolti lontano da te, è quello a destra, davanti al LED NeoPixel integrato (l'immagine della scheda nella sezione **Layout Scheda** della WebApp lo indica come **USB OTG**). Chiudi le altre pagine della WebApp, i monitor seriali e MAMEHOOKER, che possono tenere occupata la porta. Se la pistola è stata avviata tenendo premuto **B**, la sua porta seriale è sostituita dalla rete della WebApp offline: riavvia senza tenere premuti pulsanti.
 - **Messaggio della WebApp "Errore dispositivo: Fotocamera non disponibile!":** dopo un'installazione pulita la telecamera impostata è **DFRobot SEN0158 / WiiCam**. Con una PAJ7025R2 o R3 selezionala in **Impostazioni Gun → Modello TELECAMERA**, imposta i suoi pin nel **Layout Scheda**, poi salva e riavvia. Altrimenti controlla l'alimentazione della telecamera e che i suoi fili non siano invertiti né assegnati ad altre funzioni.
 - **Nessun punto IR nel test, o ne manca qualcuno:** controlla che gli emettitori siano accesi e adatti alla telecamera (940 nm per DFRobot/Wii, 850 nm per PAJ7025R2/R3), che la telecamera veda tutta la disposizione e che la sensibilità non sia troppo bassa. Salva la sensibilità prima di aprire il test.
-- **La calibrazione non passa al bersaglio successivo:** nella WebApp o nell'App desktop un tiro su un bersaglio viene rifiutato finché la telecamera non vede tutti e quattro gli emettitori (mirino rosso). Nel riquadro LED IR, un emettitore segnato con una X rossa deve tornare in vista (allontanati se ai bordi dello schermo esce dalla vista); controlla anche quell'emettitore, la distanza e la [sensibilità della telecamera](#sensibilità-della-telecamera-ir-italiano). Vedi [Come Calibrare](#come-calibrare-italiano).
+- **La calibrazione non passa al bersaglio successivo:** nella WebApp o nell'App desktop (mirino rosso) e dalla pistola (`LED NOT SEEN` sul display) un tiro su un bersaglio viene rifiutato finché la telecamera non vede tutti e quattro gli emettitori. Nel riquadro LED IR, un emettitore segnato con una X rossa deve tornare in vista (allontanati se ai bordi dello schermo esce dalla vista); controlla anche quell'emettitore, la distanza e la [sensibilità della telecamera](#sensibilità-della-telecamera-ir-italiano). Un tiro viene rifiutato anche quando la pistola è troppo ruotata attorno alla canna (`HOLD GUN UPRIGHT` sul display): tienila dritta. Vedi [Come Calibrare](#come-calibrare-italiano).
 - **Il puntatore non segue il mirino della pistola:** calibra di nuovo stando di fronte al centro dello schermo, senza ruotare la pistola, e controlla che il profilo usi il layout IR giusto (**Quadrato** / Square o **Rombo** / Diamond).
 - **Il puntatore salta o trema:** di solito è un riflesso o un'altra sorgente di luce (finestra, lampada, superficie lucida) vista come un punto IR in più. Cercalo nel [test IR](#modalità-di-test-italiano), eliminalo o coprilo, oppure riduci la [sensibilità della telecamera](#sensibilità-della-telecamera-ir-italiano). Calibra di nuovo dopo aver spostato gli emettitori.
 - **La pistola non si associa al dongle:** inserisci prima il dongle e attendi circa 15 secondi, poi accendi la pistola senza il cavo USB collegato al computer (con il cavo usa il collegamento USB). Dopo aver scollegato o riavviato il dongle, spegni la pistola e il pedale wireless, se utilizzato. Attendi che il dongle sia pronto per l'associazione, poi accendi prima il pedale (se utilizzato) e infine la pistola. Usa un dongle per ogni pistola, con firmware della stessa release per lightgun e dongle ([guida dongle](Dongle_IT)).
+- **Dopo un po' la pistola non risponde e il suo LED lampeggia debolmente in ambra:** è in standby per il risparmio energetico wireless. Premi il grilletto per riprendere. Per cambiare il tempo o disattivarlo, vedi **Risparmio energetico wireless** in [Telecamera, display e impostazioni di avvio](#telecamera-display-e-impostazioni-di-avvio).
 - **Il pedale wireless non viene trovato:** funziona solo con una pistola che gioca tramite il dongle. Attiva **Pedale wireless**, lascia non assegnati entrambi gli ingressi dei pedali cablati e salva; accendi il pedale prima della pistola. Dopo aver riavviato il pedale, riavvia anche la pistola.
 - **Il display OLED resta spento:** è disattivato per impostazione predefinita; attivalo come spiegato in [Telecamera, display e impostazioni di avvio](#telecamera-display-e-impostazioni-di-avvio).
 - **La temperatura letta è troppo alta** (ad esempio circa 90 °C a temperatura ambiente): collega il TMP36 alla scheda con un proprio filo di massa, non condiviso con la telecamera ([consiglio di cablaggio](Lightgun_IT#moduli-opzionali)).
@@ -372,7 +393,6 @@ Alcuni comportamenti sono limiti del sistema e non guasti: vedi [Limiti noti](#l
 
 ## Limiti noti
 
-- Il tracciamento affinato vale per il layout Square; il layout Diamond usa il tracciamento originale di OpenFIRE.
 - Il gioco senza fili richiede una scheda ESP32-S3; sulle schede RP2040 il firmware funziona solo via cavo USB.
 - Possono giocare insieme fino a quattro pistole; ogni pistola senza fili richiede il proprio dongle, e il pedale wireless funziona solo con una pistola che gioca tramite il dongle.
 - Il firmware si installa dalla porta USB di ciascun dispositivo, non tramite il dongle o via Wi-Fi.
