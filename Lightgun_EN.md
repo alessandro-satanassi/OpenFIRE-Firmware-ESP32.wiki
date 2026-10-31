@@ -66,7 +66,7 @@ Besides the trigger, the firmware handles up to 13 buttons, all assignable in th
 Purchase links for the components and step-by-step assembly instructions are in my hardware project **[PICON-AS](https://alessandro-satanassi.github.io/OpenFIRE-PICON-AS-ESP32/)**.
 
 The OpenFIRE project's illustrated guide to wiring the components is also included. *The pictures show a Raspberry Pi Pico (RP2040), but the wiring is the same on any ESP32-S3 pin you assign.*
-* **[OpenFIRE Hardware Guide](assets/lightgun/docs/guide/OpenFIRE-Hardware-Guide_1.2.pdf)**
+* **[OpenFIRE Hardware Guide](assets/lightgun/docs/guide/OpenFIRE-Hardware-Guide_1.3.pdf)**
 
 ---
 

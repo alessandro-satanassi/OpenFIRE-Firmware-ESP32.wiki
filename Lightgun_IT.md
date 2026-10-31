@@ -66,7 +66,7 @@ Oltre al grilletto il firmware gestisce fino a 13 pulsanti, tutti assegnabili ne
 Link per l'acquisto dei componenti e istruzioni di montaggio passo per passo sono nel mio progetto hardware **[PICON-AS](https://alessandro-satanassi.github.io/OpenFIRE-PICON-AS-ESP32/)**.
 
 È inclusa anche la guida illustrata del progetto OpenFIRE per il collegamento dei componenti. *Le immagini mostrano un Raspberry Pi Pico (RP2040), ma i collegamenti sono gli stessi su qualsiasi pin dell'ESP32-S3 che assegni.*
-* **[Guida Componenti OpenFIRE](assets/lightgun/docs/guide/OpenFIRE-Hardware-Guide_1.2.pdf)**
+* **[Guida Componenti OpenFIRE](assets/lightgun/docs/guide/OpenFIRE-Hardware-Guide_1.3.pdf)**
 
 ---
 
