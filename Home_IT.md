@@ -81,6 +81,7 @@ Se qualcosa non funziona, consulta [Problemi comuni](Lightgun_Book_IT#problemi-c
 * **Risparmio energetico wireless della lightgun:** a batteria, giocando tramite il dongle, la pistola entra in standby dopo 15 minuti senza utilizzo (oppure 5, 30, 60 minuti, o mai, come impostato nella WebApp). Premi il grilletto per riprendere, sempre associata allo stesso dongle.
 * **Risparmio energetico wireless del pedale:** il pedale spegne la radio dopo 15 minuti senza pressioni e si risveglia con una pressione.
 * **Correzione parallasse:** per le pistole con la telecamera montata sotto il mirino, mantiene la mira sul bersaglio quando giochi più vicino o più lontano dallo schermo rispetto a dove hai calibrato.
+* **Affinamento della lente della telecamera:** muovendo la pistola sullo schermo, la WebApp calcola i valori della lente della tua telecamera e li mostra accanto a quelli attuali, così scegli tu se applicarli; utile soprattutto con la grandangolare PAJ7025R3 (**Impostazioni Gun → Modello TELECAMERA → Affina lente...**). Va fatto prima di calibrare, poi calibra di nuovo ogni profilo.
 * **Tracciamento più stabile:** gli emettitori nascosti vengono ricostruiti con più precisione quando se ne vedono solo due o tre, e anche il layout Diamond usa ora il tracciamento affinato.
 * **Aiuti alla calibrazione:** un tiro viene rifiutato quando la pistola è troppo ruotata attorno alla canna, e il manuale riporta la distanza minima di calibrazione per ogni telecamera e dimensione dello schermo.
 

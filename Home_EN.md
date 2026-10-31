@@ -81,6 +81,7 @@ If something does not work, see [Common Problems](Lightgun_Book_EN#common-proble
 * **Wireless power saving for the lightgun:** on battery, playing through the dongle, the gun goes into standby after 15 minutes without use (or 5, 30, 60 minutes, or never, as set in the WebApp). Pull the trigger to resume, still paired to the same dongle.
 * **Wireless power saving for the pedal:** the pedal switches off its radio after 15 minutes without presses and wakes up with a press.
 * **Parallax correction:** for guns with the camera mounted below the sight, it keeps the aim on target when you play closer to or farther from the screen than where you calibrated.
+* **Camera lens refinement:** sweeping the gun over the screen, the WebApp computes the lens values of your own camera and shows them next to the current ones, so you choose whether to apply them; useful above all with the wide-angle PAJ7025R3 (**Gun Settings → CAMERA Model → Refine lens...**). Do it before calibrating, then calibrate each profile again.
 * **Steadier tracking:** hidden emitters are rebuilt more accurately when only two or three are in view, and the Diamond layout now uses the refined tracking too.
 * **Calibration help:** a shot is refused while the gun is rotated too much around the barrel, and the manual lists the minimum calibration distance for each camera and screen size.
 
