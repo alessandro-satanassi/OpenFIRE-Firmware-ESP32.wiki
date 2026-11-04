@@ -84,6 +84,8 @@ If something does not work, see [Common Problems](Lightgun_Book_EN#common-proble
 * **Camera lens refinement:** sweeping the gun over the screen, the WebApp computes the lens values of your own camera and shows them next to the current ones, so you choose whether to apply them; useful above all with the wide-angle PAJ7025R3 (**Gun Settings → CAMERA Model → Refine lens...**). Do it before calibrating, then calibrate each profile again.
 * **Steadier tracking:** hidden emitters are rebuilt more accurately when only two or three are in view, and the Diamond layout now uses the refined tracking too.
 * **Calibration help:** a shot is refused while the gun is rotated too much around the barrel, and the manual lists the minimum calibration distance for each camera and screen size.
+* **IR emitter alignment assistant by distance:** set your playing distance and the assistant places the Square LEDs for the best precision at that distance, with green, orange or red showing how much room you have to move. **Force legacy placement** keeps the fixed 0.711 ratio.
+* **Switches in Gun Tests:** the WebApp shows whether the Rumble, Solenoid and Autofire switches are on, taking the **NC** setting into account.
 
 **Updating from 7.0.0:** a normal update keeps settings and calibrations; calibrate each profile again to benefit from the corners. Use lightgun, dongle and pedal firmware from the same release.
 

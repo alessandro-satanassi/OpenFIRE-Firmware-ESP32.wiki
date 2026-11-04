@@ -84,6 +84,8 @@ Se qualcosa non funziona, consulta [Problemi comuni](Lightgun_Book_IT#problemi-c
 * **Affinamento della lente della telecamera:** muovendo la pistola sullo schermo, la WebApp calcola i valori della lente della tua telecamera e li mostra accanto a quelli attuali, così scegli tu se applicarli; utile soprattutto con la grandangolare PAJ7025R3 (**Impostazioni Gun → Modello TELECAMERA → Affina lente...**). Va fatto prima di calibrare, poi calibra di nuovo ogni profilo.
 * **Tracciamento più stabile:** gli emettitori nascosti vengono ricostruiti con più precisione quando se ne vedono solo due o tre, e anche il layout Diamond usa ora il tracciamento affinato.
 * **Aiuti alla calibrazione:** un tiro viene rifiutato quando la pistola è troppo ruotata attorno alla canna, e il manuale riporta la distanza minima di calibrazione per ogni telecamera e dimensione dello schermo.
+* **Assistente di allineamento degli emettitori IR in base alla distanza:** imposti la distanza di gioco e l'assistente posiziona i LED Square per la massima precisione a quella distanza, con verde, arancione o rosso che indicano quanta libertà di movimento hai. **Forza posizione legacy** mantiene il rapporto fisso di 0,711.
+* **Interruttori in Gun Tests:** la WebApp mostra se gli interruttori Rumble, Solenoide e Autofire sono accesi, tenendo conto dell'impostazione **NC**.
 
 **Aggiornamento dalla 7.0.0:** un aggiornamento normale mantiene impostazioni e calibrazioni; calibra di nuovo ogni profilo per sfruttare gli angoli. Usa firmware della stessa release per lightgun, dongle e pedale.
 

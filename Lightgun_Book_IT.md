@@ -38,7 +38,7 @@ Questo manuale ti accompagna da una pistola con il firmware appena installato al
 
 La pistola rileva il puntamento osservando quattro emettitori a infrarossi posizionati intorno allo schermo. Si possono disporre in due modi:
 
- - **Layout Square / rettangolare (consigliato):** due LED sopra e due sotto lo schermo, allineati su due colonne. La disposizione migliore usa due coppie centrate sui bordi superiore e inferiore, che formano un rettangolo verticale (più alto che largo), come mostra l'assistente di allineamento. Funziona anche un rettangolo più largo con i quattro LED agli angoli dello schermo. Evita un quadrato perfetto.
+ - **Layout Square / rettangolare (consigliato):** due LED sopra e due sotto lo schermo, allineati su due colonne. Un rettangolo verticale lascia più libertà di movimento con una camera dal campo visivo stretto. Un rettangolo più largo, anche con i LED agli angoli, può migliorare la precisione quando tutti gli emettitori rimangono visibili. L'assistente di allineamento suggerisce una distanza fra i LED adatta alla tua configurazione. Evita un quadrato o un rettangolo quasi quadrato.
  - **Layout Diamond / a rombo:** un LED al centro di ciascun lato dello schermo (alto, basso, sinistra e destra), non agli angoli.
 
 **Se sposti gli emettitori Square agli angoli dello schermo:** mantieni **Quadrato** (Square) selezionato nel profilo, calibra di nuovo e salva. Non serve scegliere tra rettangolo verticale e orizzontale: la disposizione viene riconosciuta durante la calibrazione.
@@ -48,6 +48,14 @@ Usa **emettitori IR da 940 nm per DFRobot/Wii** e **da 850 nm per PAJ7025R2/R3**
 Con una telecamera DFRobot/Wii e un piccolo monitor per PC bastano due barre sensore Wii, una sopra lo schermo e una sotto. Su una TV costruisci o acquista un set di LED IR ad alta potenza e disponili come barre sensore più grandi, sopra e sotto lo schermo.
 
 La **WebApp OpenFIRE ESP32** ha un assistente di allineamento che mostra dove posizionare gli emettitori sul tuo schermo: aprilo con il pulsante **Allineamento Sensore** nella barra dei menu, oppure da ***Aiuto → Apri Assistente allineamento emettitori IR***.
+
+Nell'assistente a schermo intero scegli formato e dimensioni dello schermo, camera ed eventuale lente aggiuntiva. All'apertura, la distanza di gioco parte dal minimo con un buon margine di movimento; cambiando le impostazioni o passando fra Square e Diamond, la distanza scelta rimane invariata. Puoi regolarla a passi di 10 cm, fino a 10 m, oppure premere **Imposta distanza minima ideale**, sotto il cursore, per ritrovarla in base alle scelte attuali. Se entro questo limite non si ottiene un buon margine, il pulsante imposta 10 m con il relativo avviso.
+
+Le posizioni **Square** e le quote in centimetri si aggiornano con la distanza di gioco, privilegiando la precisione di mira e poi la visibilità dei LED. Aumentando la distanza, i LED restano fermi oppure si allontanano fra loro, quando la stima indica un vantaggio. Se sei troppo vicino per qualsiasi disposizione, l'assistente mostra la prima utilizzabile da più lontano; il colore ne descrive i limiti alla distanza che hai scelto. **Diamond** resta al centro dei quattro lati. Nascondi i controlli per vedere meglio i riferimenti di montaggio. L'assistente funziona anche senza pistola collegata e non ne modifica le impostazioni.
+
+**Forza posizione legacy**, sotto il gruppo della distanza, blocca e attenua le impostazioni: Square usa il rapporto base/altezza fisso di 0,711, mentre Diamond resta al centro dei lati. Scegli Square o Diamond prima di attivarlo. Premi di nuovo il pulsante per ripristinare le tue scelte e il posizionamento automatico. Queste posizioni dei LED funzionano più che bene nella maggior parte delle situazioni, ma non sono ottimizzate per la tua postazione. La modalità legacy non valuta la copertura della camera e non suggerisce una distanza di gioco.
+
+Il **verde** verifica quattro LED con la pistola dritta e almeno tre con rotazioni fino a 15° per lato, lasciando margine per spostarsi lateralmente e fare un piccolo passo avanti. L'**arancione** indica meno libertà di movimento; il **rosso** avvisa che alcuni LED possono uscire dalla vista anche con la pistola dritta. Le lenti aggiuntive usano il fattore indicato, combinato con il campo visivo nativo della camera. Sono stime geometriche, non una garanzia della portata di rilevamento. Verifica i quattro angoli nel test della camera IR. Puoi calibrare da più lontano e poi giocare alla distanza scelta senza spostare i LED; se invece li sposti, ripeti la calibrazione.
 
 <table>
   <tr>
@@ -115,6 +123,8 @@ Pulsanti, pedali e interruttori sono normalmente aperti: collegano il loro pin a
 3. Spunta **NC** accanto all'ingresso, poi **Salva e invia impostazioni**.
 
 La casella **NC** compare solo per pulsanti, pedali collegati alla pistola (non il pedale wireless) e gli interruttori Rumble, Solenoide e Autofire. L'inversione appartiene alla funzione, quindi la segue se la sposti su un altro pin. Se togli la funzione dal pin, la casella NC viene deselezionata. Con il layout predefinito della scheda (Usa pin personalizzati disattivato) nessun ingresso è invertito. L'inversione vale anche per le scorciatoie all'avvio (Grilletto + A, B).
+
+Dopo il salvataggio controlla il risultato nella scheda **Gun Tests**: un pulsante si accende solo mentre è premuto e un interruttore è verde solo quando è acceso, qualunque sia il tipo di contatto.
 
 <a id="salvare-il-layout-dei-pin-in-un-file"></a>
 
@@ -355,6 +365,8 @@ Calibrazioni, impostazioni dei profili e opzioni della pistola come la mappatura
 <a id="modalità-di-test-italiano"></a>
 
 #### Modalità di Test
+La scheda *Gun Tests* della WebApp mostra gli ingressi in tempo reale mentre la pistola è collegata. Un riquadro diventa rosso mentre premi il suo pulsante, e il riquadro **Stick Analogico** mostra dove punta lo stick. La riga **Switch** mostra gli interruttori Rumble, Solenoide e Autofire: verde quando l'interruttore è acceso, grigio quando è spento, tratteggiato quando non ha un pin assegnato. Pulsanti e interruttori tengono conto dell'impostazione **NC**, quindi un contatto normalmente chiuso appare come uno normalmente aperto. Lo stato degli interruttori richiede il firmware della lightgun 7.1.0 o successivo: con un firmware precedente gli interruttori appaiono tratteggiati e il loro suggerimento invita ad aggiornarlo. Se è montato un TMP36, la temperatura è mostrata accanto agli interruttori.
+
 Il test della telecamera IR mostra i punti IR come li vede la telecamera. Aprilo dalla scheda *Gun Tests* della WebApp con **Apri Tester telecamera IR...**. Serve per allineare la telecamera durante la costruzione, per verificare che tutti e quattro gli emettitori siano seguiti e per trovare i riflessi. Il test usa le impostazioni memorizzate nella pistola, quindi salva le modifiche al layout IR o alla sensibilità prima di aprirlo; la forma che unisce i punti (un rettangolo per Square, un rombo per Diamond) segue il layout del profilo corrente.
 
 Ogni cerchio degli emettitori mostra ciò che la telecamera misura:
@@ -385,7 +397,7 @@ Il mirino grigio indica dove punta la pistola e il cerchio rosso il centro dei q
 - **Il display OLED resta spento:** è disattivato per impostazione predefinita; attivalo come spiegato in [Telecamera, display e impostazioni di avvio](#telecamera-display-e-impostazioni-di-avvio).
 - **La temperatura letta è troppo alta** (ad esempio circa 90 °C a temperatura ambiente): collega il TMP36 alla scheda con un proprio filo di massa, non condiviso con la telecamera ([consiglio di cablaggio](Lightgun_IT#moduli-opzionali)).
 - **Il collegamento wireless si interrompe o ha poca portata:** lascia libera una piccola area intorno all'antenna della scheda della pistola, senza fili sopra o a ridosso e senza metallo che la copra ([consiglio sull'antenna](Lightgun_IT#componenti-obbligatori-essenziali)); lo stesso vale per un dongle o un pedale autocostruiti. Usa inoltre fili di alimentazione del solenoide di almeno 24 AWG, perché fili più sottili possono causare disconnessioni.
-- **Un pulsante risulta sempre premuto, o un interruttore funziona al contrario:** probabilmente ha un contatto normalmente chiuso (NC). Spunta **NC** accanto al suo pin; vedi [Ingressi normalmente chiusi (NC)](#ingressi-normalmente-chiusi-nc).
+- **Un pulsante risulta sempre premuto, o un interruttore funziona al contrario:** probabilmente ha un contatto normalmente chiuso (NC). Spunta **NC** accanto al suo pin; vedi [Ingressi normalmente chiusi (NC)](#ingressi-normalmente-chiusi-nc). La scheda **Gun Tests** mostra ogni ingresso come lo legge la pistola.
 - **L'importazione di un file di layout dà "Errore di lettura del file" o "La scheda non corrisponde":** il file è danneggiato, è stato esportato con la 6.2.1 o è stato creato per un'altra scheda. Reimposta i pin ed esporta un nuovo file; vedi [Salvare il layout dei pin in un file](#salvare-il-layout-dei-pin-in-un-file).
 
 Alcuni comportamenti sono limiti del sistema e non guasti: vedi [Limiti noti](#limiti-noti-italiano).

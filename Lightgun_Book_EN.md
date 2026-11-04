@@ -35,7 +35,7 @@ This manual takes you from a freshly flashed gun to your first game: placing the
 
 The gun tracks its aim using four infrared emitters placed around the screen. They can be arranged in two ways:
 
- - **Square / rectangular layout (recommended):** two LEDs at the top and two at the bottom of the display, aligned in two columns. The best arrangement uses two pairs centred on the top and bottom edges, forming a vertical rectangle (narrower than it is tall), as shown by the alignment assistant. A wider rectangle with the four LEDs at the screen corners also works. Avoid a perfect square.
+ - **Square / rectangular layout (recommended):** two LEDs at the top and two at the bottom of the display, aligned in two columns. A vertical rectangle leaves more room for movement with a narrow camera field of view. A wider rectangle, including the screen corners, can improve precision when all four emitters remain in view. The alignment assistant suggests a spacing for your setup. Avoid a square or an almost square rectangle.
  - **Diamond layout:** one LED at the centre of each side of the display (top, bottom, left and right), not at the corners.
 
 **Moving Square emitters to the screen corners:** keep **Square** selected in the calibration profile, calibrate again and save. There is no separate vertical or wide setting to choose: the gun works it out from the calibration.
@@ -45,6 +45,14 @@ Use **940 nm IR emitters for DFRobot/Wii** and **850 nm for PAJ7025R2/R3**. The 
 With a DFRobot/Wii camera and a small PC monitor, two Wii sensor bars are enough, one above the screen and one below. On a TV, build or buy a set of high-power IR LEDs and arrange them like larger sensor bars at the top and bottom of the display.
 
 The **OpenFIRE ESP32 WebApp** has an alignment assistant that shows where to place the emitters on your display: open it with the **Emitter Alignment** button in the menu bar, or from ***Help → Open IR Emitter Alignment Assistant***.
+
+In the fullscreen assistant, choose the screen format and size, camera and add-on lens. On opening, the playing distance starts at the minimum with a good movement margin; changing the setup or switching between Square and Diamond keeps your chosen distance. Adjust it in 10 cm steps, up to 10 m, or press **Set ideal minimum distance** below the slider to find it again for the current setup. If a good margin is not possible within that range, the button selects 10 m with the appropriate warning.
+
+**Square** positions and centimetre measurements update with your playing distance, prioritising aiming precision, then LED visibility. As the distance increases, the LEDs stay in place or move farther apart; wider spacing is suggested when the estimate supports it. If you are too close for any placement, the assistant shows the first usable placement farther back, with the colour describing its limits at your selected distance. **Diamond** stays at the centre of each edge. Hide the controls to see the placement markers clearly. The assistant also works without a connected gun and does not change its settings.
+
+**Force legacy placement**, below the distance group, locks and dims the settings: Square uses the fixed 0.711 base/height ratio, while Diamond stays at the edge centres. Select Square or Diamond before enabling it. Press the button again to restore your choices and automatic placement. These LED positions work well in most situations, but they are not optimised for your setup. Legacy mode does not assess camera coverage or suggest a playing distance.
+
+**Green** checks four LEDs with the gun upright and at least three when rolled up to 15° to either side, with room for side movements and a small step forward. **Orange** means less room to move; **red** warns that some LEDs may leave the view even with the gun upright. Add-on lenses use the entered factor combined with the camera’s native field of view. These are geometric estimates, not a guarantee of detection range. Check the four screen corners in the IR camera test. You can calibrate farther back and then play at your chosen distance without moving the LEDs; after moving them, calibrate again.
 
 <table>
   <tr>
@@ -110,6 +118,8 @@ Buttons, pedals and switches are normally open: they connect their pin to GND wh
 3. Tick **NC** next to the input, then **Save and Send Settings**.
 
 The **NC** box appears only for buttons, pedals wired to the gun (not the wireless pedal) and the Rumble, Solenoid and Autofire switches. The inversion belongs to the function, so it follows it if you move it to another pin. If you take the function off its pin, its NC box is cleared. With the board's default layout (Use Custom Pins off) no input is inverted. The inversion also applies to the startup shortcuts (Trigger + A, B).
+
+After saving, check the result in the **Gun Tests** tab: a button lights up only while it is pressed and a switch is green only while it is on, whatever its contact type.
 
 <a id="saving-the-pin-layout-to-a-file"></a>
 
@@ -326,6 +336,8 @@ The Simple Pause Menu has the same options. The state is kept when you save and 
 Calibrations, profile settings and gun options such as pin mapping and rumble strength are saved in the gun's memory with Start + Select in Hotkey pause mode, with Save Settings in the Simple Pause Menu, or by saving in the WebApp and waiting for the confirmation. The profile selected when you save becomes the one used at the next start; gun settings (pins, force feedback, etc.) apply to *all profiles*. In the WebApp and the desktop App, **Save and Send Settings** pulses while there are unsaved changes.
 
 #### Test Mode
+The WebApp's *Gun Tests* tab shows the inputs live while the gun is connected. A box turns red while its button is pressed, and the **Analog Stick** box shows where the stick points. The **Switch** row shows the Rumble, Solenoid and Autofire switches: green when the switch is on, grey when it is off, dashed when no pin is assigned to it. Buttons and switches follow the **NC** setting, so a normally closed contact looks the same as a normally open one. The switch state needs lightgun firmware 7.1.0 or later: with an older firmware the switches appear dashed and their tooltip asks you to update. When a TMP36 is fitted, the temperature is shown next to the switches.
+
 The IR camera test shows the IR points as the camera sees them. Open it from the WebApp's *Gun Tests* tab with **Open IR Camera Tester...**. Use it to align the camera while building the gun, to check that all four emitters are tracked and to find reflections. The test uses the settings stored in the gun, so save any change to the IR layout or the sensitivity before opening it; the shape joining the points (a rectangle for Square, a diamond for Diamond) follows the layout of the current profile.
 
 Each emitter circle shows what the camera measures:
@@ -354,7 +366,7 @@ The grey crosshair shows where the gun is aiming and the red circle marks the ce
 - **The OLED display stays blank:** it is disabled by default; enable it as explained in [Camera, display and startup settings](#camera-display-and-startup-settings).
 - **The temperature reading is far too high** (for example about 90 °C at room temperature): give the TMP36 its own ground wire to the board, not shared with the camera ([wiring tip](Lightgun_EN#optional-modules)).
 - **The wireless connection drops or has a short range:** keep a small clear area around the antenna of the gun's board, with no wires over or right next to it and no metal covering it ([antenna tip](Lightgun_EN#mandatory-components-essentials)); the same applies to a home-made dongle or pedal. Also use solenoid power wires of at least 24 AWG, as thinner wires can cause disconnections.
-- **A button always reads as pressed, or a switch works the other way round:** it probably has a normally closed (NC) contact. Tick **NC** next to its pin; see [Normally closed (NC) inputs](#normally-closed-nc-inputs).
+- **A button always reads as pressed, or a switch works the other way round:** it probably has a normally closed (NC) contact. Tick **NC** next to its pin; see [Normally closed (NC) inputs](#normally-closed-nc-inputs). The **Gun Tests** tab shows each input as the gun reads it.
 - **Importing a layout file gives "File Read Error" or "Board Doesn't Match":** the file is damaged, was exported with 6.2.1, or was made for another board. Set the pins again and export a new file; see [Saving the pin layout to a file](#saving-the-pin-layout-to-a-file).
 
 Some behaviours are limits of the system rather than faults: see [Known Limitations](#known-limitations).
