@@ -87,7 +87,7 @@ Se qualcosa non funziona, consulta [Problemi comuni](Lightgun_Book_IT#problemi-c
 * **Assistente di allineamento degli emettitori IR in base alla distanza:** imposti la distanza di gioco e l'assistente posiziona i LED Square per la massima precisione a quella distanza, con verde, arancione o rosso che indicano quanta libertà di movimento hai. **Forza posizione legacy** mantiene il rapporto fisso di 0,711.
 * **Interruttori in Gun Tests:** la WebApp mostra se gli interruttori Rumble, Solenoide e Autofire sono accesi, tenendo conto dell'impostazione **NC**.
 
-**Aggiornamento dalla 7.0.0:** un aggiornamento normale mantiene impostazioni e calibrazioni; calibra di nuovo ogni profilo per sfruttare gli angoli. Usa firmware della stessa release per lightgun, dongle e pedale.
+**Aggiornamento dalla 7.0.0:** un aggiornamento normale mantiene impostazioni e calibrazioni; calibra di nuovo ogni profilo per sfruttare gli angoli. Usa firmware della stessa release per lightgun, dongle e pedale. Su una lightgun da 4 MB (Waveshare ESP32-S3 Zero N4R2) fai invece un'installazione pulita: questa versione cambia le partizioni della flash, quindi impostazioni e calibrazioni tornano ai valori predefiniti.
 
 ### Introdotte con la 7.0.0
 

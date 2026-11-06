@@ -87,7 +87,7 @@ If something does not work, see [Common Problems](Lightgun_Book_EN#common-proble
 * **IR emitter alignment assistant by distance:** set your playing distance and the assistant places the Square LEDs for the best precision at that distance, with green, orange or red showing how much room you have to move. **Force legacy placement** keeps the fixed 0.711 ratio.
 * **Switches in Gun Tests:** the WebApp shows whether the Rumble, Solenoid and Autofire switches are on, taking the **NC** setting into account.
 
-**Updating from 7.0.0:** a normal update keeps settings and calibrations; calibrate each profile again to benefit from the corners. Use lightgun, dongle and pedal firmware from the same release.
+**Updating from 7.0.0:** a normal update keeps settings and calibrations; calibrate each profile again to benefit from the corners. Use lightgun, dongle and pedal firmware from the same release. On a 4 MB lightgun (Waveshare ESP32-S3 Zero N4R2) do a clean installation instead: this version changes the flash partitions, so settings and calibrations go back to their defaults.
 
 ### Introduced in 7.0.0
 
