@@ -78,6 +78,7 @@ If something does not work, see [Common Problems](Lightgun_Book_EN#common-proble
 ## What's New in 7.1.1
 
 * **Tolerant calibration:** for those who cannot step back far enough to calibrate, the WebApp offers the **Tolerant calibration** option in the *Calibration Profiles* tab. At the edges two emitters in view are enough and at the corners even fewer, while a shot is still refused when the gun is rotated too much or the aim is still far from the target. The result is usually very close to the standard calibration, which stays the default and the most precise ([how it works](Lightgun_Book_EN#tolerant-calibration)).
+* **More precise aim with the PAJ7025R3 camera:** when only two or three emitters are in view, the hidden ones are rebuilt taking the wide-angle lens into account, so the pointer stays on target near the edges of the screen.
 
 **Updating from 7.1.0:** a normal update keeps settings and calibrations, and there is no need to calibrate again.
 

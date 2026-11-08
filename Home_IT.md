@@ -78,6 +78,7 @@ Se qualcosa non funziona, consulta [Problemi comuni](Lightgun_Book_IT#problemi-c
 ## Novità della versione 7.1.1
 
 * **Calibrazione tollerante:** per chi non può allontanarsi abbastanza per calibrare, la WebApp offre l'opzione **Calibrazione tollerante** nella scheda *Profili di calibrazione*. Ai bordi bastano due emettitori in vista e agli angoli anche meno, mentre un tiro viene comunque rifiutato quando la pistola è troppo ruotata o la mira è ancora lontana dal bersaglio. Il risultato è di solito molto vicino alla calibrazione standard, che resta quella predefinita e la più precisa ([come funziona](Lightgun_Book_IT#calibrazione-tollerante-italiano)).
+* **Mira più precisa con la telecamera PAJ7025R3:** quando se ne vedono solo due o tre, gli emettitori nascosti vengono ricostruiti tenendo conto della lente grandangolare, e il puntatore resta sul bersaglio vicino ai bordi dello schermo.
 
 **Aggiornamento dalla 7.1.0:** un aggiornamento normale mantiene impostazioni e calibrazioni, e non serve calibrare di nuovo.
 
