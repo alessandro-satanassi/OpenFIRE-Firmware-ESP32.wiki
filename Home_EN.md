@@ -22,7 +22,7 @@ OpenFIRE ESP32 turns an ESP32-S3 board into a complete lightgun for modern TVs a
 - **Accurate aiming:** four IR emitters around the screen and a camera in the gun, with tracking refined for the Square layout, even close to the screen and near its edges.
 - **Wireless play:** a small USB dongle receives the data from the gun. The computer sees standard mouse, keyboard and gamepad devices, updated 209 times per second exactly as with the USB cable, with no drivers to install. Up to four guns can play together, each with its own dongle.
 - **Nothing to install:** the firmware is installed from the browser with the [Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=en), and the gun is configured and tested with the [WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=en), online or, without Internet and even from a phone, through the WebApp stored in the gun.
-- **Guided calibration:** the WebApp shows at every target whether the camera sees the four emitters well, and refuses the shot when one is missing, so every calibration starts from a good view.
+- **Guided calibration:** the WebApp shows at every target whether the camera sees the four emitters well, and refuses the shot when one is missing, so every calibration starts from a good view. When you cannot step back far enough, the tolerant calibration accepts fewer emitters at the edges and corners.
 - **One firmware, three cameras:** Wii Cam / DFRobot SEN0158, PixArt PAJ7025R2 and the wide-angle PixArt PAJ7025R3.
 - **Complete feedback:** solenoid, rumble motor, NeoPixel LEDs and an OLED display for menus, life and ammo, with game-driven force feedback through MAMEHOOKER and similar programs.
 - **Optional wireless pedal** for cover shooters such as the *Time Crisis* series.
@@ -75,7 +75,13 @@ For a first test after calibration, try [OpenFIRE ShootingGallery](https://aless
 
 If something does not work, see [Common Problems](Lightgun_Book_EN#common-problems). The [operational manual](Lightgun_Book_EN) explains buttons, pause mode and profiles.
 
-## What's New in 7.1.0
+## What's New in 7.1.1
+
+* **Tolerant calibration:** for those who cannot step back far enough to calibrate, the WebApp offers the **Tolerant calibration** option in the *Calibration Profiles* tab. At the edges two emitters in view are enough and at the corners even fewer, while a shot is still refused when the gun is rotated too much or the aim is still far from the target. The result is usually very close to the standard calibration, which stays the default and the most precise ([how it works](Lightgun_Book_EN#tolerant-calibration)).
+
+**Updating from 7.1.0:** a normal update keeps settings and calibrations, and there is no need to calibrate again.
+
+### Introduced in 7.1.0
 
 * **More accurate calibration with the four corners:** the WebApp, the desktop App and the gun now calibrate with ten targets, adding the four corners of the screen. The corners correct small differences in how the emitters are placed, and every shot is used to refine the result, for an aim that stays on target across the whole screen.
 * **Wireless power saving for the lightgun:** on battery, playing through the dongle, the gun goes into standby after 15 minutes without use (or 5, 30, 60 minutes, or never, as set in the WebApp). Pull the trigger to resume, still paired to the same dongle.
