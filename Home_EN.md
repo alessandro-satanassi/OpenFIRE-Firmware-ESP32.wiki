@@ -68,7 +68,7 @@ New to OpenFIRE? Here is what you need and the steps to follow; each step links 
 4. **Set pins and camera:** assign the buttons and the camera pins in **Board Layout**, select your camera in **Gun Settings → CAMERA Model** (after a clean installation it is DFRobot/Wii) and, if fitted, enable the OLED display; then save ([details](Lightgun_Book_EN#camera-display-and-startup-settings)).
 5. **Mount the four IR emitters** around the screen ([IR emitter setup](Lightgun_Book_EN#ir-emitter-setup)).
 6. **Calibrate** each profile you use, then save ([how to calibrate](Lightgun_Book_EN#how-to-calibrate)).
-7. **Test** the buttons in **Gun Tests** and the camera with **Open IR Camera Tester...** ([test mode](Lightgun_Book_EN#test-mode)).
+7. **Test** the buttons in **Gun Tests**, the camera with **Open IR Camera Tester...** and the aim with **Open Aim Test...** ([test mode](Lightgun_Book_EN#test-mode)).
 8. **Play** with the USB cable, or wirelessly: plug in the [dongle](Dongle_EN) and wait about 15 seconds, switch on the [wireless pedal](Pedal_EN) if you use one, then switch on the gun. [Your First Game](Lightgun_Book_EN#your-first-game) explains how to leave configuration and set up the game's inputs. For two to four players, see [several guns](Lightgun_Book_EN#multiple-guns-and-multiplayer).
 
 For a first test after calibration, try [OpenFIRE ShootingGallery](https://alessandro-satanassi.itch.io/openfire-shootinggallery), a mini-game created for testing your lightgun, playable online or available to download for Windows, Linux and macOS.

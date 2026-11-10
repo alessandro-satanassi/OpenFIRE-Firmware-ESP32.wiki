@@ -392,6 +392,8 @@ Il mirino grigio indica dove punta la pistola e il cerchio rosso il centro dei q
   <img src="assets/lightgun/docs/img/webapp_ir_test.png" alt="Test della telecamera IR nella WebApp: tre emettitori visti, con cerchi di dimensione e luminosità diverse, e un emettitore non rilevato, segnato con una X rossa" width="70%">
 </p>
 
+La prova puntamento controlla insieme la mira, i pulsanti e il rinculo, su una griglia a schermo intero con nove bersagli (centro, metà dei bordi e angoli). Aprila dalla scheda *Gun Tests* con **Apri Prova puntamento...**, accanto al tester della telecamera IR, nella WebApp o nell'App desktop. Come il test della telecamera IR, la mira usa le impostazioni memorizzate nella pistola, mentre solenoide e rumble seguono le opzioni dell'App, comprese le modifiche non ancora salvate. Il mirino rosso segue il punto in cui mira la pistola con la calibrazione del profilo corrente: diventa arancione quando la telecamera vede solo due o tre emettitori e la mira è stimata, e si attenua con *Emettitori IR non visti* o *Puntamento non disponibile* quando la mira non è utilizzabile, ad esempio subito dopo che gli emettitori sono usciti dalla vista. **FUORI SCHERMO** compare quando la pistola punta fuori dallo schermo. Il grilletto fa lampeggiare il mirino, lascia un segno che svanisce in due secondi (solo quando la mira è valida) e aziona il solenoide, oppure il rumble, se attivo, quando il solenoide è disattivato; gli altri pulsanti mostrano il loro nome intorno al mirino. **H** nasconde la riga dei tasti, **F** disattiva e riattiva il rinculo, **Esc** chiude la prova. I pulsanti e *Puntamento non disponibile* richiedono il firmware della lightgun 7.1.2 o successivo.
+
 <a id="problemi-comuni-italiano"></a>
 
 ## Problemi Comuni
