@@ -168,6 +168,8 @@ Per l'installazione scegli il file della tua **scheda e della sua variante flash
   - **In standby:** la radio e il display OLED si spengono, rumble e solenoide restano fermi, e il LED RGB integrato della scheda (o, se presente, il primo LED della striscia NeoPixel esterna) lampeggia debolmente in ambra ogni 3 secondi.
   - **Risveglio:** **premi il grilletto**. La pistola si ricollega in un attimo allo stesso dongle, e questa pressione non arriva al gioco come sparo. Gli altri pulsanti e il pedale wireless non la risvegliano. Se il dongle non risponde più (computer spento, dongle scollegato o riavviato), la pistola riparte come all'accensione e lo cerca di nuovo.
 
+- **Potenza di trasmissione wireless** (**Impostazioni Gun → Input / Output → Potenza di trasmissione wireless:**, visibile solo con **Visualizza > Mostra Impostazioni Non Sicure**): la potenza con cui la pistola trasmette al dongle e al pedale in modalità wireless. Scegli uno dei livelli che la radio dell'ESP32-S3 usa davvero: 2, 5, 7, 8,5, 11, 13, 14, 15, **16,5** (predefinito), 18 o 20 dBm. Più bassa consuma meno batteria ma riduce la portata; più alta aumenta la portata. Salva, poi riavvia la pistola: vale dal prossimo avvio. A batteria è anche la potenza della rete **OpenFIRE_Config**, che usa la stessa radio.
+
 <a id="prima-configurazione-italiano"></a>
 
 ## Prima Configurazione

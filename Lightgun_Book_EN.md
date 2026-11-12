@@ -163,6 +163,8 @@ When installing, choose the file for your **board and its flash/PSRAM variant**;
   - **In standby:** the radio and the OLED display switch off, rumble and solenoid stay off, and the board's built-in RGB LED (or, if fitted, the first LED of the external NeoPixel strip) blinks faintly amber every 3 seconds.
   - **Waking up:** **pull the trigger**. The gun reconnects to the same dongle in a moment, and this pull is not sent to the game as a shot. Other buttons and the wireless pedal do not wake it. If the dongle no longer answers (computer switched off, dongle unplugged or restarted), the gun restarts as at power-on and searches for it again.
 
+- **Wireless transmit power** (**Gun Settings → Input / Output → Wireless transmit power:**, shown only with **View > Show Unsafe Settings**): the power with which the gun transmits to the dongle and the pedal in wireless mode. Choose one of the levels the ESP32-S3 radio really uses: 2, 5, 7, 8.5, 11, 13, 14, 15, **16.5** (default), 18 or 20 dBm. Lower uses less battery but reduces the range; higher increases the range. Save, then restart the gun: it takes effect at the next start. On battery it is also the power of the **OpenFIRE_Config** network, which uses the same radio.
+
 ## First-time Setup
 After a new installation, or a clean installation, the gun has no calibration yet: it waits for the first one and does not move the pointer; the board's RGB LED, if present, blinks orange.
 
