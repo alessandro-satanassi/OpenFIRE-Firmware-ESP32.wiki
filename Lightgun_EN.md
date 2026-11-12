@@ -180,6 +180,7 @@ When the gun runs on battery and plays through the dongle, it goes into standby 
 * In standby the radio and the OLED display are off, and the board's LED blinks faintly amber every 3 seconds.
 * **Pull the trigger** to resume: the gun reconnects to the same dongle and this pull is not sent as a shot.
 * If the dongle no longer answers (for example the computer was switched off), the gun restarts as at power-on.
+* **Transmit power:** with **View > Show Unsafe Settings**, **Gun Settings → Input / Output → Wireless transmit power:** sets the power with which the gun transmits to the dongle and the pedal, from 2 to 20 dBm (default **16.5 dBm**). Lower saves battery but reduces the range. It takes effect at the next start.
 * Details in the [operating manual](Lightgun_Book_EN#camera-display-and-startup-settings).
 
 ---

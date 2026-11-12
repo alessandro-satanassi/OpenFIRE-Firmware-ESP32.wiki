@@ -180,6 +180,7 @@ Quando la pistola funziona a batteria e gioca tramite il dongle, entra in standb
 * In standby la radio e il display OLED sono spenti, e il LED della scheda lampeggia debolmente in ambra ogni 3 secondi.
 * **Premi il grilletto** per riprendere: la pistola si ricollega allo stesso dongle e questa pressione non viene inviata come sparo.
 * Se il dongle non risponde più (per esempio il computer è stato spento), la pistola riparte come all'accensione.
+* **Potenza di trasmissione:** con **Visualizza > Mostra Impostazioni Non Sicure**, **Impostazioni Gun → Input / Output → Potenza di trasmissione wireless:** imposta la potenza con cui la pistola trasmette al dongle e al pedale, da 2 a 20 dBm (predefinito **16,5 dBm**). Più bassa consuma meno batteria ma riduce la portata. Vale dal prossimo avvio.
 * Dettagli nel [manuale operativo](Lightgun_Book_IT#telecamera-display-e-impostazioni-di-avvio).
 
 ---
