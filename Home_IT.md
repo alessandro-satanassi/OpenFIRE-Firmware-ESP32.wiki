@@ -75,7 +75,16 @@ Dopo la calibrazione, prova [OpenFIRE ShootingGallery](https://alessandro-satana
 
 Se qualcosa non funziona, consulta [Problemi comuni](Lightgun_Book_IT#problemi-comuni-italiano). Il [manuale operativo](Lightgun_Book_IT) spiega pulsanti, modalità pausa e profili.
 
-## Novità della versione 7.1.1
+## Novità della versione 7.1.2
+
+* **Prova puntamento:** in **Gun Tests**, **Apri Prova puntamento...** apre una griglia a schermo intero con nove bersagli per controllare insieme la mira, i pulsanti e il rinculo, nella WebApp e nell'App desktop ([modalità di test](Lightgun_Book_IT#modalità-di-test-italiano)).
+* **Misura polling rate:** misura quanto spesso la pistola invia davvero la mira al computer, con il cavo USB o tramite il dongle: **Misura polling rate** nella barra dei menù della WebApp, oppure il pulsante accanto alla Porta COM nell'App desktop. Il valore atteso è circa 209 Hz.
+* **Potenza di trasmissione wireless:** scegli la potenza con cui la pistola trasmette al dongle e al pedale, da 2 a 20 dBm, in **Impostazioni Gun → Input / Output** (visibile con **Visualizza > Mostra Impostazioni Non Sicure**). Il predefinito, 16,5 dBm, è la potenza usata finora ([manuale operativo](Lightgun_Book_IT#manuale-operativo-italiano)).
+* **Collegamento wireless più affidabile:** i dati dall'App desktop o da MAMEHooker non restano più in attesa quando la coda radio è piena, e i pacchetti danneggiati vengono scartati.
+
+**Aggiornamento dalla 7.1.1:** un aggiornamento normale mantiene impostazioni e calibrazioni, e non serve calibrare di nuovo. Aggiorna insieme lightgun, dongle e pedale: cambiano tutti e tre i firmware.
+
+### Introdotte con la 7.1.1
 
 * **Calibrazione tollerante:** per chi non può allontanarsi abbastanza per calibrare, la WebApp offre l'opzione **Calibrazione tollerante** nella scheda *Profili di calibrazione*. Ai bordi bastano due emettitori in vista e agli angoli anche meno, mentre un tiro viene comunque rifiutato quando la pistola è troppo ruotata o la mira è ancora lontana dal bersaglio. Il risultato è di solito molto vicino alla calibrazione standard, che resta quella predefinita e la più precisa ([come funziona](Lightgun_Book_IT#calibrazione-tollerante-italiano)).
 * **Mira più precisa con la telecamera PAJ7025R3:** quando se ne vedono solo due o tre, gli emettitori nascosti vengono ricostruiti tenendo conto della lente grandangolare, e il puntatore resta sul bersaglio vicino ai bordi dello schermo.

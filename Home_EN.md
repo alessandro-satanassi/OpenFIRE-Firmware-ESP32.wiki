@@ -75,7 +75,16 @@ For a first test after calibration, try [OpenFIRE ShootingGallery](https://aless
 
 If something does not work, see [Common Problems](Lightgun_Book_EN#common-problems). The [operational manual](Lightgun_Book_EN) explains buttons, pause mode and profiles.
 
-## What's New in 7.1.1
+## What's New in 7.1.2
+
+* **Aim test:** in **Gun Tests**, **Open Aim Test...** opens a fullscreen grid with nine targets to check the aim, the buttons and the recoil together, in the WebApp and in the desktop App ([test mode](Lightgun_Book_EN#test-mode)).
+* **Polling rate test:** measures how often the gun really sends its aim to the computer, with the USB cable or through the dongle: **Measure Polling Rate** in the WebApp menu bar, or the button next to the COM port in the desktop App. The expected value is about 209 Hz.
+* **Wireless transmit power:** choose the power with which the gun transmits to the dongle and the pedal, from 2 to 20 dBm, in **Gun Settings → Input / Output** (shown with **View > Show Unsafe Settings**). The default, 16.5 dBm, is the power used so far ([operations manual](Lightgun_Book_EN#operations-manual)).
+* **More reliable wireless link:** data from the desktop App or MAMEHooker no longer stays waiting when the radio queue is full, and damaged packets are discarded.
+
+**Updating from 7.1.1:** a normal update keeps settings and calibrations, and there is no need to calibrate again. Update the lightgun, the dongle and the pedal together: all three firmware change.
+
+### Introduced in 7.1.1
 
 * **Tolerant calibration:** for those who cannot step back far enough to calibrate, the WebApp offers the **Tolerant calibration** option in the *Calibration Profiles* tab. At the edges two emitters in view are enough and at the corners even fewer, while a shot is still refused when the gun is rotated too much or the aim is still far from the target. The result is usually very close to the standard calibration, which stays the default and the most precise ([how it works](Lightgun_Book_EN#tolerant-calibration)).
 * **More precise aim with the PAJ7025R3 camera:** when only two or three emitters are in view, the hidden ones are rebuilt taking the wide-angle lens into account, so the pointer stays on target near the edges of the screen.
