@@ -69,7 +69,7 @@ New to OpenFIRE? Here is what you need and the steps to follow; each step links 
 5. **Mount the four IR emitters** around the screen ([IR emitter setup](Lightgun_Book_EN#ir-emitter-setup)).
 6. **Calibrate** each profile you use, then save ([how to calibrate](Lightgun_Book_EN#how-to-calibrate)).
 7. **Test** the buttons in **Gun Tests**, the camera with **Open IR Camera Tester...** and the aim with **Open Aim Test...** ([test mode](Lightgun_Book_EN#test-mode)).
-8. **Play** with the USB cable, or wirelessly: plug in the [dongle](Dongle_EN) and wait about 15 seconds, switch on the [wireless pedal](Pedal_EN) if you use one, then switch on the gun. [Your First Game](Lightgun_Book_EN#your-first-game) explains how to leave configuration and set up the game's inputs. For two to four players, see [several guns](Lightgun_Book_EN#multiple-guns-and-multiplayer).
+8. **Play** with the USB cable, or wirelessly: plug in the [dongle](Dongle_EN) and wait about 20 seconds, switch on the [wireless pedal](Pedal_EN) if you use one, then switch on the gun. [Your First Game](Lightgun_Book_EN#your-first-game) explains how to leave configuration and set up the game's inputs. For two to four players, see [several guns](Lightgun_Book_EN#multiple-guns-and-multiplayer).
 
 For a first test after calibration, try [OpenFIRE ShootingGallery](https://alessandro-satanassi.itch.io/openfire-shootinggallery), a mini-game created for testing your lightgun, playable online or available to download for Windows, Linux and macOS.
 
@@ -81,8 +81,9 @@ If something does not work, see [Common Problems](Lightgun_Book_EN#common-proble
 * **Polling rate test:** measures how often the gun really sends its aim to the computer, with the USB cable or through the dongle: **Measure Polling Rate** in the WebApp menu bar, or the button next to the COM port in the desktop App. The expected value is about 209 Hz.
 * **Wireless transmit power:** choose the power with which the gun transmits to the dongle and the pedal, from 2 to 20 dBm, in **Gun Settings → Input / Output** (shown with **View > Show Unsafe Settings**). The default, 16.5 dBm, is the power used so far ([operations manual](Lightgun_Book_EN#operations-manual)).
 * **More reliable wireless link:** data from the desktop App or MAMEHooker no longer stays waiting when the radio queue is full, and damaged packets are discarded.
+* **Better channel choice on the dongle:** at start-up the dongle picks the radio channel with the least interference more reliably, and can now also use channels 12 and 13. Wait about 20 seconds after plugging it in before switching on the pedal and the gun.
 
-**Updating from 7.1.1:** a normal update keeps settings and calibrations, and there is no need to calibrate again. Update the lightgun, the dongle and the pedal together: all three firmware change.
+**Updating from 7.1.1:** a normal update keeps settings and calibrations, and there is no need to calibrate again. Update the lightgun, the dongle and the pedal together: all three firmware change. On a Waveshare ESP32-S3 Zero dongle with display, first move the display wires to the [new pins](Dongle_EN#zero-display-pins).
 
 ### Introduced in 7.1.1
 

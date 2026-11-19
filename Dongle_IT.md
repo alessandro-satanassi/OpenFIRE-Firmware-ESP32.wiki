@@ -46,6 +46,11 @@ Pinout delle schede supportate per l'uso come dongle:
 | :---: | :---: | :---: |
 | <img src="assets/dongle/docs/board_scheme/DONGLE-esp32-s3-pico.svg" width="100%" alt="Pinout Dongle PICO"> | <img src="assets/dongle/docs/board_scheme/DONGLE-esp32-s3-zero.svg" width="100%" alt="Pinout Dongle ZERO"> | <img src="assets/dongle/docs/board_scheme/DONGLE-ESP32S3-Devkit-C.svg" width="100%" alt="Pinout Dongle DevKitC"> |
 
+<a id="pin-display-zero"></a>
+
+> [!IMPORTANT]
+> **Waveshare ESP32-S3-ZERO con display, dalla 7.1.2:** i pin del display sono cambiati. SCL va su GPIO 1, SDA su GPIO 2, RES su GPIO 3, DC su GPIO 4, CS su GPIO 5 e BLK su GPIO 6; VCC e GND non cambiano. Se il tuo dongle era cablato per la 7.1.1 o precedenti (SDA GPIO 4, SCL GPIO 5, CS GPIO 6, DC GPIO 7, RES GPIO 8, BLK GPIO 9), prima di aggiornare sposta i fili come nello schema qui sopra, altrimenti il display resta spento. Senza display non cambia nulla.
+
 <br>
 
 <p align="center">
@@ -93,14 +98,14 @@ Il metodo più veloce, senza nient'altro da installare sul computer.
 
 Il dongle non richiede pulsanti né impostazioni: fa tutto da solo. Quando lo inserisci nel computer:
 
-1. **Scelta del canale:** il dongle controlla i canali radio intorno a sé e sceglie quello con meno interferenze (circa 15 secondi; con un display puoi seguire le fasi a schermo).
+1. **Scelta del canale:** il dongle controlla i canali radio intorno a sé e sceglie quello con meno interferenze (circa 17 secondi; con un display puoi seguire le fasi a schermo).
 2. **Attesa:** poi resta in attesa di una pistola *(con un display vedi un'icona di ricerca o di attesa)*.
 3. **Associazione:** quando accendi la pistola senza il cavo USB, questa si annuncia; il primo dongle libero risponde e i due si associano in modo esclusivo.
 4. **Gioco:** da questo momento il dongle trasforma i dati della pistola in normali comandi di mouse, tastiera e gamepad, e inoltra anche i dati della porta seriale. Il computer gestisce la pistola esattamente come un controller cablato.
 5. **Riconnessione rapida:** se spegni la pistola lasciando il dongle inserito, alla riaccensione si ricollega quasi all'istante.
 
 > [!TIP]
-> **Ordine di accensione consigliato:** 1) inserisci il dongle e attendi circa 15 secondi, finché è in attesa di una pistola; 2) accendi il pedale wireless, se lo usi; 3) accendi la pistola, senza il cavo USB collegato al computer. Con più pistole (fino a quattro) usa un dongle per ogni pistola: vedi [più pistole](Lightgun_Book_IT#modifica-dell-id-usb-per-pistole-multiple-italiano).
+> **Ordine di accensione consigliato:** 1) inserisci il dongle e attendi circa 20 secondi, finché è in attesa di una pistola; 2) accendi il pedale wireless, se lo usi; 3) accendi la pistola, senza il cavo USB collegato al computer. Con più pistole (fino a quattro) usa un dongle per ogni pistola: vedi [più pistole](Lightgun_Book_IT#modifica-dell-id-usb-per-pistole-multiple-italiano).
 
 > [!IMPORTANT]
 > **Riavvio del dongle e nuova associazione**

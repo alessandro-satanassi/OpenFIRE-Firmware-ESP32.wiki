@@ -69,7 +69,7 @@ Non conosci ancora OpenFIRE? Ecco cosa ti serve e i passi da seguire; ogni passo
 5. **Monta i quattro emettitori IR** intorno allo schermo ([configurazione emettitori IR](Lightgun_Book_IT#configurazione-emettitori-ir-italiano)).
 6. **Calibra** ogni profilo che usi, poi salva ([come calibrare](Lightgun_Book_IT#come-calibrare-italiano)).
 7. **Prova** i pulsanti in **Gun Tests**, la telecamera con **Apri Tester telecamera IR...** e la mira con **Apri Prova puntamento...** ([modalità di test](Lightgun_Book_IT#modalità-di-test-italiano)).
-8. **Gioca** con il cavo USB, oppure senza fili: inserisci il [dongle](Dongle_IT) e attendi circa 15 secondi, accendi il [pedale wireless](Pedal_IT) se lo usi, poi accendi la pistola. [La prima partita](Lightgun_Book_IT#la-prima-partita) spiega come uscire dalla configurazione e impostare i comandi del gioco. Per giocare in due, tre o quattro, vedi [più pistole](Lightgun_Book_IT#modifica-dell-id-usb-per-pistole-multiple-italiano).
+8. **Gioca** con il cavo USB, oppure senza fili: inserisci il [dongle](Dongle_IT) e attendi circa 20 secondi, accendi il [pedale wireless](Pedal_IT) se lo usi, poi accendi la pistola. [La prima partita](Lightgun_Book_IT#la-prima-partita) spiega come uscire dalla configurazione e impostare i comandi del gioco. Per giocare in due, tre o quattro, vedi [più pistole](Lightgun_Book_IT#modifica-dell-id-usb-per-pistole-multiple-italiano).
 
 Dopo la calibrazione, prova [OpenFIRE ShootingGallery](https://alessandro-satanassi.itch.io/openfire-shootinggallery), un mini-gioco pensato per la lightgun, giocabile online oppure scaricabile per Windows, Linux e macOS.
 
@@ -81,8 +81,9 @@ Se qualcosa non funziona, consulta [Problemi comuni](Lightgun_Book_IT#problemi-c
 * **Misura polling rate:** misura quanto spesso la pistola invia davvero la mira al computer, con il cavo USB o tramite il dongle: **Misura polling rate** nella barra dei menù della WebApp, oppure il pulsante accanto alla Porta COM nell'App desktop. Il valore atteso è circa 209 Hz.
 * **Potenza di trasmissione wireless:** scegli la potenza con cui la pistola trasmette al dongle e al pedale, da 2 a 20 dBm, in **Impostazioni Gun → Input / Output** (visibile con **Visualizza > Mostra Impostazioni Non Sicure**). Il predefinito, 16,5 dBm, è la potenza usata finora ([manuale operativo](Lightgun_Book_IT#manuale-operativo-italiano)).
 * **Collegamento wireless più affidabile:** i dati dall'App desktop o da MAMEHooker non restano più in attesa quando la coda radio è piena, e i pacchetti danneggiati vengono scartati.
+* **Scelta del canale del dongle migliorata:** all'avvio il dongle sceglie in modo più affidabile il canale radio con meno interferenze, e ora può usare anche i canali 12 e 13. Dopo averlo inserito attendi circa 20 secondi prima di accendere il pedale e la pistola.
 
-**Aggiornamento dalla 7.1.1:** un aggiornamento normale mantiene impostazioni e calibrazioni, e non serve calibrare di nuovo. Aggiorna insieme lightgun, dongle e pedale: cambiano tutti e tre i firmware.
+**Aggiornamento dalla 7.1.1:** un aggiornamento normale mantiene impostazioni e calibrazioni, e non serve calibrare di nuovo. Aggiorna insieme lightgun, dongle e pedale: cambiano tutti e tre i firmware. Su un dongle Waveshare ESP32-S3 Zero con display, prima sposta i fili del display sui [nuovi pin](Dongle_IT#pin-display-zero).
 
 ### Introdotte con la 7.1.1
 

@@ -46,6 +46,11 @@ Pinouts of the supported boards for use as a dongle:
 | :---: | :---: | :---: |
 | <img src="assets/dongle/docs/board_scheme/DONGLE-esp32-s3-pico.svg" width="100%" alt="PICO Dongle Pinout"> | <img src="assets/dongle/docs/board_scheme/DONGLE-esp32-s3-zero.svg" width="100%" alt="ZERO Dongle Pinout"> | <img src="assets/dongle/docs/board_scheme/DONGLE-ESP32S3-Devkit-C.svg" width="100%" alt="DevKitC Dongle Pinout"> |
 
+<a id="zero-display-pins"></a>
+
+> [!IMPORTANT]
+> **Waveshare ESP32-S3-ZERO with display, from 7.1.2:** the display pins have changed. SCL goes to GPIO 1, SDA to GPIO 2, RES to GPIO 3, DC to GPIO 4, CS to GPIO 5 and BLK to GPIO 6; VCC and GND do not change. If your dongle was wired for 7.1.1 or earlier (SDA GPIO 4, SCL GPIO 5, CS GPIO 6, DC GPIO 7, RES GPIO 8, BLK GPIO 9), move the wires as in the diagram above before updating, otherwise the display stays blank. Without a display nothing changes.
+
 <br>
 
 <p align="center">
@@ -93,14 +98,14 @@ The fastest way, with nothing else to install on the computer.
 
 The dongle needs no buttons and no setup: it does everything by itself. When you plug it into the computer:
 
-1. **Channel selection:** the dongle checks the radio channels around it and picks the one with the least interference (about 15 seconds; with a display you can follow the phases on screen).
+1. **Channel selection:** the dongle checks the radio channels around it and picks the one with the least interference (about 17 seconds; with a display you can follow the phases on screen).
 2. **Waiting:** it then waits for a gun *(with a display you see a search or wait icon)*.
 3. **Pairing:** when you switch on the gun without its USB cable, it announces itself; the first free dongle answers and the two pair exclusively.
 4. **Play:** from now on the dongle turns the gun's data into standard mouse, keyboard and gamepad inputs, and carries the serial port too. The computer handles the gun exactly like a wired controller.
 5. **Fast reconnection:** if you switch the gun off while the dongle stays plugged in, it reconnects almost instantly when you switch it back on.
 
 > [!TIP]
-> **Recommended order:** 1) plug in the dongle and wait about 15 seconds, until it is waiting for a gun; 2) switch on the wireless pedal, if you use one; 3) switch on the gun, without its USB cable connected to the computer. With more guns (up to four), use one dongle per gun: see [several guns](Lightgun_Book_EN#multiple-guns-and-multiplayer).
+> **Recommended order:** 1) plug in the dongle and wait about 20 seconds, until it is waiting for a gun; 2) switch on the wireless pedal, if you use one; 3) switch on the gun, without its USB cable connected to the computer. With more guns (up to four), use one dongle per gun: see [several guns](Lightgun_Book_EN#multiple-guns-and-multiplayer).
 
 > [!IMPORTANT]
 > **Dongle restart and new pairing**
