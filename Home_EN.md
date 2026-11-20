@@ -79,7 +79,7 @@ If something does not work, see [Common Problems](Lightgun_Book_EN#common-proble
 
 * **Aim test:** in **Gun Tests**, **Open Aim Test...** opens a fullscreen grid with nine targets to check the aim, the buttons and the recoil together, in the WebApp and in the desktop App ([test mode](Lightgun_Book_EN#test-mode)).
 * **Polling rate test:** measures how often the gun really sends its aim to the computer, with the USB cable or through the dongle: **Measure Polling Rate** in the WebApp menu bar, or the button next to the COM port in the desktop App. The expected value is about 209 Hz.
-* **Wireless transmit power:** choose the power with which the gun transmits to the dongle and the pedal, from 2 to 20 dBm, in **Gun Settings → Input / Output** (shown with **View > Show Unsafe Settings**). The default, 16.5 dBm, is the power used so far ([operations manual](Lightgun_Book_EN#operations-manual)).
+* **Wireless transmit power:** choose the power with which the gun transmits to the dongle and the pedal, from 2 to 20 dBm, in **Gun Settings → Input / Output** (shown with **View > Show Unsafe Settings**). The default, 16.5 dBm, is the power used so far ([operations manual](Lightgun_Book_EN#camera-display-and-startup-settings)).
 * **More reliable wireless link:** data from the desktop App or MAMEHooker no longer stays waiting when the radio queue is full, and damaged packets are discarded.
 * **Better channel choice on the dongle:** at start-up the dongle picks the radio channel with the least interference more reliably, and can now also use channels 12 and 13. Wait about 20 seconds after plugging it in before switching on the pedal and the gun.
 
