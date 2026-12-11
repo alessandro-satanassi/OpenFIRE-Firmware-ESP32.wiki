@@ -29,6 +29,7 @@ Depending on the kind of help you need, you can join two Discord communities:
 
 **Related GitHub repositories:**
 * [OpenFIRE Firmware ESP32 (this repository)](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32)
+* [OpenFIRE Scope Daemon (the PC program for the video scope)](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon)
 * [OpenFIRE Firmware (original, RP2040)](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware)
 * [OpenFIRE App (original project, not the ESP32 configuration App)](https://github.com/TeamOpenFIRE/OpenFIRE-App)
 * [OpenFIRE Boards (for developers adding a new board to the project)](https://github.com/TeamOpenFIRE/OpenFIRE-Boards)
@@ -53,7 +54,7 @@ We chose PCBWay for their:
 ## Credits & Acknowledgments
 
 ### Original OpenFIRE Core Team & Contributors
-A special thanks to the original authors and the OpenFIRE community, without whom this port and its additions (dongle and pedal) would never have existed:
+A special thanks to the original authors and the OpenFIRE community, without whom this port and its additions (dongle, pedal and video scope) would never have existed:
 * **That One Seong** (`SeongsSeongs@gmail.com`): lead developer and coordinator of the OpenFIRE project.
 * **Samuel Ballantyne (Samco)** (`samuelballantyne@hotmail.com`): for his original SAMCO project, the gorgeous OpenFIRE branding and the perspective-based tracking system.
 * **Mike Lynch (Prow7)**: for his enhanced SAMCO fork, the basis of pause mode and of the saving system.
@@ -75,7 +76,7 @@ The official firmware downloads are **free of charge**; you do not need to buy a
 * **No rebranding:** forks made only to rebrand the project (changing names and logos to present it as one's own) are strongly **DISCOURAGED**. We ask forks to keep the OpenFIRE name and credit both the original core authors (That One Seong, Samco, Prow7) and the author of this ESP32 wireless port (Alessandro Satanassi).
 
 * **Commercial integrations:** we ask makers of products using this firmware (for example pre-assembled lightguns for sale) to state it clearly and credit both the core authors and the port author. Anyone profiting from this volunteer work is also invited to consider a donation or sponsorship.
-  * For commercial enquiries, collaborations or licensing about this **ESP32 port and the wireless ecosystem (dongle/pedal)**, contact *Alessandro Satanassi* (`alessandro@cittini.it`).
+  * For commercial enquiries, collaborations or licensing about this **ESP32 port and the wireless ecosystem (dongle, pedal and video scope)**, contact *Alessandro Satanassi* (`alessandro@cittini.it`).
   * For commercial or licensing enquiries about the **original OpenFIRE core**, open a thread in the Discussions section of the [original repository](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware) or contact *That One Seong* (`SeongsSeongs@gmail.com`) and/or *Samuel Ballantyne* (`samuelballantyne@hotmail.com`).
 
 * **GNU LGPL compliance:** anyone redistributing the firmware, whether unchanged or modified, must comply with its licence, including the requirements concerning copyright notices and access to the corresponding source code. Refer to `LICENSE` for the full conditions.

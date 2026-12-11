@@ -62,11 +62,14 @@ Besides the trigger, the firmware handles up to 13 buttons, all assignable in th
 * **RGB LED:** standard 4-pin RGB LEDs, for the same purpose.
 * **OLED Display:** a small 128x64 **SSD1306** I2C screen (4 pins) for the menus, the connection status and the life/ammo counters, and to guide you through calibration. It is disabled by default: enable it in the WebApp (**Gun Settings → I2C Peripherals**), as explained in the [manual](Lightgun_Book_EN#camera-display-and-startup-settings).
 
+**Video Scope:**
+* **OpenFIRE Scope:** a round display mounted on the gun as a sight, which shows the game magnified around where you aim, with video sent from the PC through a Scope Dongle and the OpenFIRE Scope Daemon. It needs **4 wires**: 5V, GND and two free pins of the gun for the data. Assign the two pins to **Scope UART TX** and **Scope UART RX** in **Board Layout** ([how to set it up](Lightgun_Book_EN#video-scope), [scope guide](Scope_EN)).
+
 ### Resources and Assembly Guides
 Purchase links for the components and step-by-step assembly instructions are in my hardware project **[PICON-AS](https://alessandro-satanassi.github.io/OpenFIRE-PICON-AS-ESP32/)**.
 
 The OpenFIRE project's illustrated guide to wiring the components is also included. *The pictures show a Raspberry Pi Pico (RP2040), but the wiring is the same on any ESP32-S3 pin you assign.*
-* **[OpenFIRE Hardware Guide](assets/lightgun/docs/guide/OpenFIRE-Hardware-Guide_1.3.pdf)**
+* **[OpenFIRE Hardware Guide](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/blob/main/lightgun/docs/guide/OpenFIRE-Hardware-Guide_1.3.pdf)**
 
 ---
 
@@ -91,7 +94,7 @@ The recommended way to install or update the firmware. Nothing to install: it ru
 
 **[LAUNCH OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=en)**
 
-Choose **Lightgun**, your board and its exact variant, then **Base Update** to keep your settings or **Clean Install** to erase everything (recommended for a new board or when coming from 6.2.1).
+Choose **Lightgun**, your board and its exact variant, then **Base Update** to keep your settings or **Clean Install** to erase everything (recommended for a new board, or when the board ran other firmware before).
 
 <a id="board-variant"></a>
 
@@ -117,7 +120,7 @@ The fastest way, with nothing else to install. Packages are available for **Wind
 > * **Normal update:** writes the firmware and keeps the saved settings and calibrations. Press **Enter** in the script.
 > * **Clean installation:** erases the whole flash, then writes the **same firmware**. Type **1** in the script. **All settings and calibrations are deleted**; defaults are created at the first start.
 >
-> Coming from 6.2.1, a clean installation is recommended. Note your settings first, then configure and calibrate again.
+> Before a clean installation, note your settings: afterwards, configure and calibrate the gun again.
 
 ### Method 2: Manual Installation
 With **esptool** or a graphical tool such as **NodeMCU PyFlasher**, write the single `.bin` file from the Releases page at address `0x0`. For a clean installation with esptool 5.x add `--erase-all` to `write-flash`; leave it out for a normal update. Installation always goes through the board's USB port, not over Wi-Fi or the wireless dongle.
@@ -126,7 +129,7 @@ With **esptool** or a graphical tool such as **NodeMCU PyFlasher**, write the si
 
 ### Troubleshooting
 
-* **Entering update mode:** on a gun running 7.0.0 or later, hold **Trigger + A while switching on, for about 2 seconds**; the OLED, if fitted, shows **Ready for firmware update**. Connect the gun's own USB OTG port, not the dongle. If the gun is running normally, the Web Flasher can also restart it into update mode by itself: the port disappears and comes back, so wait, start again and select the new port. For a first installation, older firmware or a recovery, use the board's **BOOT/RESET** buttons. The board's BOOT button is not the gun's B button.
+* **Entering update mode:** on a gun that already runs this firmware, hold **Trigger + A while switching on, for about 2 seconds**; the OLED, if fitted, shows **Ready for firmware update**. Connect the gun's own USB OTG port, not the dongle. If the gun is running normally, the Web Flasher can also restart it into update mode by itself: the port disappears and comes back, so wait, start again and select the new port. For a first installation, older firmware or a recovery, use the board's **BOOT/RESET** buttons. The board's BOOT button is not the gun's B button.
 * **Antivirus false positive (Windows):** the script uses Espressif's original `esptool.exe`, which some antivirus programs may block or flag. Download the package from the official Releases page and check its origin before allowing it to run; do not disable your antivirus globally.
 * **After the installation:** open the **[OpenFIRE ESP32 WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=en)**, or use the offline WebApp described below.
 
@@ -181,6 +184,7 @@ When the gun runs on battery and plays through the dongle, it goes into standby 
 * **Pull the trigger** to resume: the gun reconnects to the same dongle and this pull is not sent as a shot.
 * If the dongle no longer answers (for example the computer was switched off), the gun restarts as at power-on.
 * **Transmit power:** with **View > Show Unsafe Settings**, **Gun Settings → Input / Output → Wireless transmit power:** sets the power with which the gun transmits to the dongle and the pedal, from 2 to 20 dBm (default **16.5 dBm**). Lower saves battery but reduces the range. It takes effect at the next start.
+* **Video scope:** if fitted, it switches off its display and radio with the gun and wakes up with it.
 * Details in the [operating manual](Lightgun_Book_EN#camera-display-and-startup-settings).
 
 ---

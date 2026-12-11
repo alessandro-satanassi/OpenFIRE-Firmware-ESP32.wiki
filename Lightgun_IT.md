@@ -62,11 +62,14 @@ Oltre al grilletto il firmware gestisce fino a 13 pulsanti, tutti assegnabili ne
 * **LED RGB:** classici LED RGB a 4 pin, per lo stesso scopo.
 * **Display OLED:** un piccolo schermo I2C **SSD1306** da 128x64 (4 pin) per i menu, lo stato della connessione e i contatori di vite/munizioni, e per guidarti nella calibrazione. È disattivato per impostazione predefinita: attivalo nella WebApp (**Impostazioni Gun → Periferiche I2C**), come spiegato nel [manuale](Lightgun_Book_IT#telecamera-display-e-impostazioni-di-avvio).
 
+**Mirino Video:**
+* **OpenFIRE Scope:** un display rotondo montato sulla pistola come mirino, che mostra il gioco ingrandito intorno al punto in cui miri, con il video inviato dal PC tramite uno Scope Dongle e l'OpenFIRE Scope Daemon. Servono **4 fili**: 5V, GND e due pin liberi della pistola per i dati. Assegna i due pin a **UART TX SCOPE** e **UART RX SCOPE** in **Layout Scheda** ([come configurarlo](Lightgun_Book_IT#mirino-video), [guida dello scope](Scope_IT)).
+
 ### Risorse e Guide all'Assemblaggio
 Link per l'acquisto dei componenti e istruzioni di montaggio passo per passo sono nel mio progetto hardware **[PICON-AS](https://alessandro-satanassi.github.io/OpenFIRE-PICON-AS-ESP32/)**.
 
 È inclusa anche la guida illustrata del progetto OpenFIRE per il collegamento dei componenti. *Le immagini mostrano un Raspberry Pi Pico (RP2040), ma i collegamenti sono gli stessi su qualsiasi pin dell'ESP32-S3 che assegni.*
-* **[Guida Componenti OpenFIRE](assets/lightgun/docs/guide/OpenFIRE-Hardware-Guide_1.3.pdf)**
+* **[Guida Componenti OpenFIRE](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/blob/main/lightgun/docs/guide/OpenFIRE-Hardware-Guide_1.3.pdf)**
 
 ---
 
@@ -91,7 +94,7 @@ Il modo consigliato per installare o aggiornare il firmware. Niente da installar
 
 **[AVVIA OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it)**
 
-Scegli **Lightgun**, la tua scheda e la sua variante esatta, poi **Aggiornamento Base** per conservare le impostazioni oppure **Installazione Pulita** per cancellare tutto (consigliata per una scheda nuova o passando dalla 6.2.1).
+Scegli **Lightgun**, la tua scheda e la sua variante esatta, poi **Aggiornamento Base** per conservare le impostazioni oppure **Installazione Pulita** per cancellare tutto (consigliata per una scheda nuova, o quando la scheda aveva prima un altro firmware).
 
 <a id="variante-scheda"></a>
 
@@ -117,7 +120,7 @@ Il metodo più veloce, senza nient'altro da installare. I pacchetti sono disponi
 > * **Aggiornamento normale:** scrive il firmware e conserva impostazioni e calibrazioni salvate. Premi **Invio** nello script.
 > * **Installazione pulita:** cancella tutta la flash, poi scrive lo **stesso firmware**. Digita **1** nello script. **Tutte le impostazioni e calibrazioni vengono eliminate**; i valori predefiniti vengono creati al primo avvio.
 >
-> Passando dalla 6.2.1 è consigliata l'installazione pulita. Annota prima le impostazioni, poi configura e calibra di nuovo.
+> Prima di un'installazione pulita annota le impostazioni: dopo, configura e calibra di nuovo la pistola.
 
 ### Metodo 2: Installazione Manuale
 Con **esptool** o un programma grafico come **NodeMCU PyFlasher**, scrivi il singolo file `.bin` della pagina Releases all'indirizzo `0x0`. Per un'installazione pulita con esptool 5.x aggiungi `--erase-all` a `write-flash`; omettilo per un aggiornamento normale. L'installazione passa sempre dalla porta USB della scheda, non dal Wi-Fi o dal dongle wireless.
@@ -126,7 +129,7 @@ Con **esptool** o un programma grafico come **NodeMCU PyFlasher**, scrivi il sin
 
 ### Risoluzione dei Problemi (Troubleshooting)
 
-* **Ingresso in modalità aggiornamento:** su una pistola con la 7.0.0 o successiva tieni premuti **Grilletto + A all'accensione per circa 2 secondi**; l'OLED, se presente, mostra **Ready for firmware update**. Collega la porta USB OTG della pistola, non il dongle. Se la pistola è in funzionamento normale, il Web Flasher può anche riavviarla da solo in modalità aggiornamento: la porta scompare e ricompare, quindi attendi, ricomincia e seleziona la nuova porta. Per la prima installazione, firmware precedenti o un recupero, usa i pulsanti **BOOT/RESET** della scheda. Il BOOT della scheda non è il pulsante B della pistola.
+* **Ingresso in modalità aggiornamento:** su una pistola che ha già questo firmware tieni premuti **Grilletto + A all'accensione per circa 2 secondi**; l'OLED, se presente, mostra **Ready for firmware update**. Collega la porta USB OTG della pistola, non il dongle. Se la pistola è in funzionamento normale, il Web Flasher può anche riavviarla da solo in modalità aggiornamento: la porta scompare e ricompare, quindi attendi, ricomincia e seleziona la nuova porta. Per la prima installazione, firmware precedenti o un recupero, usa i pulsanti **BOOT/RESET** della scheda. Il BOOT della scheda non è il pulsante B della pistola.
 * **Falso positivo dell'antivirus (Windows):** lo script usa l'`esptool.exe` originale di Espressif, che alcuni antivirus possono bloccare o segnalare. Scarica il pacchetto dalla pagina Releases ufficiale e verificane la provenienza prima di consentirne l'esecuzione; non disattivare l'antivirus globalmente.
 * **Dopo l'installazione:** apri la **[WebApp OpenFIRE ESP32](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it)**, oppure usa la WebApp offline descritta sotto.
 
@@ -181,6 +184,7 @@ Quando la pistola funziona a batteria e gioca tramite il dongle, entra in standb
 * **Premi il grilletto** per riprendere: la pistola si ricollega allo stesso dongle e questa pressione non viene inviata come sparo.
 * Se il dongle non risponde più (per esempio il computer è stato spento), la pistola riparte come all'accensione.
 * **Potenza di trasmissione:** con **Visualizza > Mostra Impostazioni Non Sicure**, **Impostazioni Gun → Input / Output → Potenza di trasmissione wireless:** imposta la potenza con cui la pistola trasmette al dongle e al pedale, da 2 a 20 dBm (predefinito **16,5 dBm**). Più bassa consuma meno batteria ma riduce la portata. Vale dal prossimo avvio.
+* **Mirino video:** se presente, spegne display e radio insieme alla pistola e si risveglia con lei.
 * Dettagli nel [manuale operativo](Lightgun_Book_IT#telecamera-display-e-impostazioni-di-avvio).
 
 ---

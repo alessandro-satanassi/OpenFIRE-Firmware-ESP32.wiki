@@ -48,9 +48,6 @@ Pinouts of the supported boards for use as a dongle:
 
 <a id="zero-display-pins"></a>
 
-> [!IMPORTANT]
-> **Waveshare ESP32-S3-ZERO with display, from 7.1.2:** the display pins have changed. SCL goes to GPIO 1, SDA to GPIO 2, RES to GPIO 3, DC to GPIO 4, CS to GPIO 5 and BLK to GPIO 6; VCC and GND do not change. If your dongle was wired for 7.1.1 or earlier (SDA GPIO 4, SCL GPIO 5, CS GPIO 6, DC GPIO 7, RES GPIO 8, BLK GPIO 9), move the wires as in the diagram above before updating, otherwise the display stays blank. Without a display nothing changes.
-
 <br>
 
 <p align="center">
@@ -62,7 +59,7 @@ Pinouts of the supported boards for use as a dongle:
 
 ## Firmware Installation and Flashing
 
-In the Web Flasher choose **Dongle**, your exact board and its flash/PSRAM variant. Use firmware from the same release as the gun (7.1.2). The dongle is programmed through its own USB port; the gun's Trigger + A and B startup shortcuts do not apply to it, so if it does not enter update mode by itself, use its BOOT/RESET buttons.
+In the Web Flasher choose **Dongle**, your exact board and its flash/PSRAM variant. Use firmware from the same release as the gun. The dongle is programmed through its own USB port; the gun's Trigger + A and B startup shortcuts do not apply to it, so if it does not enter update mode by itself, use its BOOT/RESET buttons.
 
 #### WEB FLASHER (Recommended for all users)
 The recommended way to install or update the firmware. Nothing to install: it runs in your browser.

@@ -1,0 +1,117 @@
+# Scope Firmware (ESP32-C5)
+
+Lo **Scope** è il mirino elettronico da montare direttamente sopra la tua lightgun OpenFIRE. Mostra in tempo reale la vista ingrandita del punto che stai mirando (come in *Silent Scope* e giochi arcade simili) su un nitido **display rotondo a colori da 1,28 pollici**, fino a 60 fotogrammi al secondo, completamente senza fili via **Wi-Fi 6 a 5 GHz**.
+
+All'interno della pistola, lo Scope si collega all'ESP32-S3 della lightgun con pochi fili: riceve automaticamente il numero del giocatore (`P1`–`P4`), segue lo stato di accensione/spegnimento del display e lo **standby a batteria (light sleep)** della pistola e legge l'inclinazione (roll) della lightgun così da **ruotare l'immagine nel mirino in tempo reale mantenendo l'orizzonte sempre in piano**.
+
+> [!NOTE]
+> Per ricevere il video dal PC, lo Scope lavora insieme a uno **[Scope Dongle](Scope_Dongle_IT)** collegato al computer e al programma **[OpenFIRE Scope Daemon](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon#versione-italiana)** in esecuzione sul PC (uno Scope Dongle per ogni mirino, fino a 4 giocatori). Scarica il demone ed eseguilo sul PC: **[https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest)**.
+
+## Hardware Supportato e Cablaggio
+
+Per autocostruire lo Scope ti servono solo due componenti:
+
+| Componente | Descrizione | Immagine |
+| :--- | :--- | :---: |
+| **Waveshare ESP32-C5-ZERO** | **Obbligatoria.** Scheda ESP32-C5 compatta (4 MB Flash, RISC-V 240 MHz, Wi-Fi 6 5 GHz). | <img src="assets/scope/docs/img/waveshare-esp32-c5-zero.png" width="110" alt="Waveshare ESP32-C5-ZERO"> |
+| **Display LCD IPS Rotondo 1,28" — GC9A01** | **Obbligatorio.** Display TFT rotondo a colori 240×240 (SPI, logica 3,3V). Si trova comunemente in due formati PCB: **8 pin** (con pin `BLK`) oppure **7 pin** compatto con linguetta inferiore (senza pin `BLK`) — **entrambi sono pienamente supportati**. | <img src="assets/scope/docs/img/GC9A01_1_28_round_display_240x240.jpg" width="140" alt="Display rotondo GC9A01 1,28 pollici 8 pin"><br><img src="assets/scope/docs/img/GC9A01_1_28_round_display_7pin.jpg" width="170" alt="Display rotondo GC9A01 1,28 pollici 7 pin"> |
+
+**Antenna:** lascia libera una piccola area intorno all'antenna a 5 GHz della scheda (la piccola antenna ceramica rossa nella parte inferiore della Waveshare ESP32-C5-ZERO). Non far passare fili sopra o a ridosso e non racchiuderla nel metallo: fili a contatto con l'antenna riducono molto la portata e la fluidità del video.
+
+**Antenna esterna (facoltativa):** la Waveshare ESP32-C5-ZERO ha anche un connettore IPEX (U.FL) per un'antenna esterna a 5 GHz. Il firmware usa l'antenna integrata come impostazione predefinita. Per usare un'antenna esterna, collegala al connettore IPEX e collega il **GPIO 8** a **GND** con un filo o un ponticello; lascia il GPIO 8 scollegato per l'antenna integrata. La scelta viene letta a ogni accensione.
+
+### Pinout e Schema di Collegamento
+
+<p align="center">
+  <img src="assets/scope/docs/board_scheme/SCOPE-esp32-c5-zero.svg" width="90%" alt="Pinout Waveshare ESP32-C5-ZERO Scope">
+</p>
+
+#### 1. Collegamento del Display Rotondo (GC9A01 1,28" 240×240)
+
+| Pin Display | Pin Waveshare ESP32-C5-ZERO | Note |
+| :---: | :---: | :--- |
+| **GND** | **GND** | Massa comune |
+| **VCC** | **3V3** | Alimentazione 3,3V in uscita dalla C5-ZERO |
+| **BLK** *(solo 8 pin)* | **GPIO 0** | Retroilluminazione *(non collegare sui moduli a 7 pin senza `BLK`)* |
+| **SCL** | **GPIO 1** | Clock SPI (`SCLK`) |
+| **SDA** | **GPIO 2** | Dati SPI (`MOSI`) |
+| **RES** / **RST** | **GPIO 3** | Reset |
+| **DC** | **GPIO 4** | Data / Command |
+| **CS** | **GPIO 5** | Chip Select |
+
+#### 2. Collegamento alla Lightgun (ESP32-S3)
+
+Lo Scope dialoga con l'ESP32-S3 della lightgun tramite una semplice seriale (UART, logica 3,3V) per ricevere numero giocatore, angolo di inclinazione (roll), accensione/spegnimento del display e comandi di standby/risveglio:
+
+| Waveshare ESP32-C5-ZERO (Scope) | Lightgun (ESP32-S3) | Note |
+| :---: | :---: | :--- |
+| **GPIO 10** (`UART TX`) | **UART RX SCOPE** | Incrociare TX → RX |
+| **GPIO 9** (`UART RX`) | **UART TX SCOPE** | Incrociare RX ← TX |
+| **GND** | **GND** | Massa comune (obbligatoria!) |
+| **5V** | **5V** | Alimentazione dalla linea 5V della lightgun (o regolatore batteria) |
+
+> [!IMPORTANT]
+> **Ricorda di incrociare TX e RX** (`GPIO 10` dello Scope va su `RX` della Lightgun; `GPIO 9` dello Scope va su `TX` della Lightgun) e collega sempre il **GND** tra le due schede. Lato Lightgun, imposta i due pin liberi che hai scelto per `UART TX SCOPE` e `UART RX SCOPE` tramite la [WebApp OpenFIRE](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it).
+
+---
+
+## Installazione e Flashing del Firmware
+
+Lo Scope si programma tramite la propria porta **USB-C**. Prima di programmarlo, scollega il filo `5V` dalla lightgun (oppure assicurati che la lightgun sia spenta) in modo che la scheda sia alimentata solo dal cavo USB del PC.
+
+#### WEB FLASHER (Consigliato per qualsiasi utente)
+Il modo consigliato per installare o aggiornare il firmware. Niente da installare: funziona nel browser.
+* **Requisiti:** un computer con Google Chrome, Microsoft Edge o Opera.
+
+**[AVVIA OPENFIRE ESP32 WEB FLASHER](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it)**
+
+Nel Web Flasher scegli **Scope** e la scheda **Waveshare ESP32-C5-ZERO**. Usa firmware della stessa release della pistola.
+
+---
+
+#### *PER UTENTI ESPERTI:*
+Se il tuo browser non supporta il Web Flasher, o preferisci la riga di comando, puoi installare manualmente il firmware.
+
+### Procedura Semplificata con Script
+Il metodo più veloce, senza nient'altro da installare sul computer.
+
+1. Vai alla pagina delle **[Releases](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/releases)**.
+2. Scarica lo ZIP "Procedura Semplificata" per lo Scope e il tuo sistema operativo (es. `OpenFIRE-SCOPE-WAVESHARE_ESP32_C5_ZERO_N4-windows-64bit.zip`).
+3. Estrai tutto lo ZIP in una cartella del computer.
+4. Collega la porta **USB-C** dello Scope al computer.
+5. Esegui lo script `flash_firmware` (`.bat` su Windows, `.sh` su Linux e macOS) e segui le istruzioni a schermo.
+
+### Risoluzione dei Problemi
+* **L'installazione non parte (`Connecting...`):** tieni premuto il piccolo pulsante **BOOT** sulla Waveshare ESP32-C5-ZERO, premi e rilascia **RST** (oppure collega il cavo USB tenendo premuto **BOOT**) e rilascia **BOOT** appena parte la scrittura.
+* **OpenFIRE Scope Daemon attivo:** prima di programmare qualsiasi scheda ESP32-C5 via USB, scegli **"Sospendi (rilascia le porte)"** dal menu dell'icona dello Scope Daemon, così non impegna la porta seriale durante il flash.
+* **Falso positivo dell'antivirus (Windows):** lo script usa l'`esptool.exe` originale di Espressif, che alcuni antivirus possono segnalare. Scarica il pacchetto dalla pagina Releases ufficiale e verificane la provenienza prima di consentirne l'esecuzione; non disattivare l'antivirus globalmente.
+* **Installazione manuale:** nella pagina Releases è disponibile anche il singolo file `.bin`, per esptool o programmi grafici (indirizzo `0x0`).
+
+---
+
+## Sequenza di Avvio, Associazione e Schermate
+
+Lo Scope non ha pulsanti né configurazioni Wi-Fi manuali: fa tutto da solo. Quando accendi la lightgun:
+
+1. **Logo e `WAIT`:** sullo schermo rotondo compare il logo OpenFIRE. Lo Scope attende un istante che l'ESP32-S3 della lightgun gli comunichi il numero di giocatore (`P1`–`P4`).
+2. **Ricerca (`SEARCH P1` + logo che gira):** appena ricevuto il giocatore, il logo inizia a ruotare e lo Scope cerca sui canali a 5 GHz (`36, 40, 44, 48`) uno **Scope Dongle** libero (oppure quello a cui era già abbinato).
+3. **Abbinato (`P1 CH 36`):** il logo si ferma dritto e sul display compaiono in verde il numero di giocatore e il canale 5 GHz scelto.
+4. **Video dal vivo / `NO SIGNAL`:**
+   * Appena il demone sul PC invia il video (da un gioco compatibile o dalla cattura schermo su Windows), il display passa subito alla vista del mirino ruotandola automaticamente in base all'inclinazione della pistola.
+   * Quando metti il gioco in pausa, il mirino tiene ferma l'ultima immagine in modo pulito.
+   * Se il PC non sta inviando video, compare il logo OpenFIRE con la scritta **`NO SIGNAL`** in rosso. Su Windows, per vedere un gioco che non manda il suo video al demone, spunta **Cattura dello schermo attiva** nel menu dell'icona del demone, oppure fai partire la cattura da sola in **Impostazioni > Cattura dello schermo**; fino ad allora il mirino mostra `NO SIGNAL`. Su Linux e macOS il mirino mostra solo i giochi che mandano il loro video al demone.
+   * Se spegni il display dalla lightgun, anche il display dello Scope va in standby e si riaccende subito quando lo riattivi.
+   * **Standby automatico (risparmio energetico):** quando la lightgun a batteria entra in standby, lo Scope spegne automaticamente display e radio Wi-Fi ed entra in light sleep a basso consumo. Premendo il grilletto della lightgun entrambi si risvegliano e lo Scope si ricollega subito allo stesso Scope Dongle.
+5. **Codici diagnostici (gialli, sopra il logo):** mentre lo Scope è in ricerca, sopra il logo può comparire un breve codice giallo. Dopo una normale accensione non compare nulla. I codici restano finché lo Scope non viene spento, così puoi leggerli dopo una caduta del collegamento:
+   * **`R<n>`** — lo Scope si è riavviato da solo: `R4` crash, `R5`/`R6`/`R7` watchdog, `R9` tensione di alimentazione troppo bassa (brownout: controlla batteria, cavi e alimentazione), `R14` disturbo sull'alimentazione, `R15` blocco della CPU.
+   * **`D<n>`** — causa Wi-Fi dell'ultimo collegamento perso: `D200` segnale perso (beacon timeout: distanza, ostacoli, interferenze o antenna), `D4` collegamento inattivo troppo a lungo, `D2`/`D3`/`D6`/`D7` scollegato dallo Scope Dongle (per esempio dopo che è stato staccato o riavviato).
+   * Altri numeri: `R` segue `esp_reset_reason()` di ESP-IDF, `D` le cause di scollegamento Wi-Fi di ESP-IDF.
+   * Indica il codice quando segnali un problema.
+
+> [!TIP]
+> **Ordine di accensione consigliato:** 1) inserisci lo **Scope Dongle** nel PC e avvia l'**OpenFIRE Scope Daemon**; 2) accendi la lightgun (con lo Scope). Con più giocatori (fino a 4), usa uno Scope Dongle per ogni Scope: ogni coppia si aggancia automaticamente su un canale 5 GHz dedicato.
+
+> [!IMPORTANT]
+> **Associazione fissa fino al riavvio**
+>
+> Una volta abbinati, Scope e Scope Dongle restano legati in modo esclusivo fino al riavvio. Se il segnale radio cade per un attimo — o se riavvii lo Scope con lo stesso numero di giocatore — questo si ricollega automaticamente allo stesso Scope Dongle senza rubare quello di un altro giocatore. Se lo Scope torna con un numero di giocatore diverso, il suo vecchio Scope Dongle lo rifiuta e resta riservato, e lo Scope si abbina a uno Scope Dongle libero. Per associare uno Scope a uno Scope Dongle diverso, riavvia entrambi i dispositivi.

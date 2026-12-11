@@ -26,6 +26,7 @@ OpenFIRE ESP32 trasforma una scheda ESP32-S3 in una lightgun completa per TV e m
 - **Un firmware, tre telecamere:** Wii Cam / DFRobot SEN0158, PixArt PAJ7025R2 e PixArt PAJ7025R3 grandangolare.
 - **Feedback completo:** solenoide, motore rumble, LED NeoPixel e display OLED per menu, vite e munizioni, con force feedback guidato dal gioco tramite MAMEHOOKER e programmi simili.
 - **Pedale wireless facoltativo** per i cover shooter come la serie *Time Crisis*.
+- **Mirino video facoltativo:** un piccolo display rotondo sulla pistola mostra il gioco ingrandito intorno al punto in cui miri, come un vero cannocchiale da fucile. Il video arriva dal PC senza fili, tramite uno **Scope Dongle** e il programma gratuito **[OpenFIRE Scope Daemon](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon#versione-italiana)**. Fino a quattro mirini, uno per giocatore.
 - **Compatibile con il firmware OpenFIRE originale** nell'uso di tutti i giorni: stesse funzioni, stesse uscite verso i giochi e stessi comandi seriali. Funziona con emulatori come MAME e RetroArch, con TeknoParrot e con MiSTer FPGA, ed è libero e gratuito come il progetto originale.
 
 Per costruire e configurare la tua prima pistola segui i [Primi passi](#primi-passi).
@@ -44,11 +45,12 @@ Per costruire e configurare la tua prima pistola segui i [Primi passi](#primi-pa
 
 ## Cos'è il porting di OpenFIRE-firmware per ESP32
 
-Questo repository è il porting del [firmware OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware) del TeamOpenFIRE sul microcontrollore **ESP32-S3**. Mantiene le funzionalità del progetto originale, con tre differenze principali:
+Questo repository è il porting del [firmware OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware) del TeamOpenFIRE sul microcontrollore **ESP32-S3**. Mantiene le funzionalità del progetto originale, con queste differenze principali:
 
 - **Gioco senza fili tramite un dongle:** invece del Bluetooth, la pistola comunica con un piccolo dongle inserito nel computer tramite **ESP-NOW**, il protocollo radio dell'ESP32. La pistola mantiene la stessa reattività e lo stesso comportamento di quando è collegata via cavo.
 - **Tracciamento affinato per i layout Square e Diamond:** meno tremolio, migliore gestione della pistola inclinata e più tolleranza quando un emettitore sparisce per un attimo dalla vista, per un puntatore più stabile, preciso fino ai bordi dello schermo e su una gamma di distanze più ampia.
 - **Configurazione nel browser:** la pistola si configura con la **[WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it)** invece che con l'App originale.
+- **Mirino video:** un display rotondo facoltativo montato sulla pistola come mirino, che mostra il gioco ingrandito intorno al punto di mira ([guida dello scope](Scope_IT)).
 
 <a id="primi-passi"></a>
 
@@ -56,78 +58,25 @@ Questo repository è il porting del [firmware OpenFIRE](https://github.com/TeamO
 
 Non conosci ancora OpenFIRE? Ecco cosa ti serve e i passi da seguire; ogni passo rimanda alle istruzioni dettagliate.
 
-**Cosa ti serve:** una lightgun basata su una scheda ESP32-S3, con una telecamera IR, quattro emettitori IR e i pulsanti. Per giocare senza fili servono anche un [dongle](Dongle_IT) collegato al computer e una batteria nella pistola; il [pedale wireless](Pedal_IT) è facoltativo.
+**Cosa ti serve:** una lightgun basata su una scheda ESP32-S3, con una telecamera IR, quattro emettitori IR e i pulsanti. Per giocare senza fili servono anche un [dongle](Dongle_IT) collegato al computer e una batteria nella pistola; il [pedale wireless](Pedal_IT) e il [mirino video](Scope_IT) sono facoltativi.
 
 **Quanto è impegnativo?** Puoi seguire il progetto completo [PICON-AS](https://alessandro-satanassi.github.io/OpenFIRE-PICON-AS-ESP32/), con scocca da stampare in 3D, schemi di cablaggio e batteria ricaricabile, oppure costruire la tua pistola su una scheda di sviluppo ESP32-S3: bastano conoscenze di base di saldatura e cablaggio. Per il dongle, una chiavetta USB già pronta come la LILYGO T-Dongle-S3 richiede solo l'installazione del firmware, senza saldature ([guida dongle](Dongle_IT)).
 
 **Due strumenti web, due compiti:** il Web Flasher installa o aggiorna il firmware di ogni dispositivo, mentre la WebApp configura e prova la lightgun. Usa prima il Web Flasher, poi la WebApp; entrambi sono raccolti anche nel [portale del progetto](https://alessandro-satanassi.github.io/OpenFIRE-ESP32/?lang=it).
 
 1. **Costruisci la lightgun:** una scheda ESP32-S3, una telecamera IR, un grilletto e, possibilmente, i pulsanti A e B ([requisiti hardware](Lightgun_IT)). Componenti e link per l'acquisto sono sul [sito PICON-AS](https://alessandro-satanassi.github.io/OpenFIRE-PICON-AS-ESP32/). Annota l'esatta [variante della scheda](Lightgun_IT#variante-scheda), ad esempio N16R8.
-2. **Installa il firmware** con il [Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it) in Chrome, Edge o Opera: scegli il dispositivo, la scheda e la sua variante. Per una scheda nuova, o passando dalla 6.2.1, scegli **Installazione Pulita**.
+2. **Installa il firmware** con il [Web Flasher](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebFlasher/?lang=it) in Chrome, Edge o Opera: scegli il dispositivo, la scheda e la sua variante. Per una scheda nuova, o per ripartire dalle impostazioni predefinite, scegli **Installazione Pulita**: cancella tutte le impostazioni e le calibrazioni.
 3. **Apri la [WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it)** e collega la lightgun con un cavo USB dati ([come collegarsi](Lightgun_Book_IT#configurazione-con-la-webapp)).
 4. **Imposta pin e telecamera:** assegna i pulsanti e i pin della telecamera in **Layout Scheda**, scegli la telecamera in **Impostazioni Gun → Modello TELECAMERA** (dopo un'installazione pulita è DFRobot/Wii) e, se presente, abilita il display OLED; poi salva ([dettagli](Lightgun_Book_IT#telecamera-display-e-impostazioni-di-avvio)).
 5. **Monta i quattro emettitori IR** intorno allo schermo ([configurazione emettitori IR](Lightgun_Book_IT#configurazione-emettitori-ir-italiano)).
 6. **Calibra** ogni profilo che usi, poi salva ([come calibrare](Lightgun_Book_IT#come-calibrare-italiano)).
 7. **Prova** i pulsanti in **Gun Tests**, la telecamera con **Apri Tester telecamera IR...** e la mira con **Apri Prova puntamento...** ([modalità di test](Lightgun_Book_IT#modalità-di-test-italiano)).
 8. **Gioca** con il cavo USB, oppure senza fili: inserisci il [dongle](Dongle_IT) e attendi circa 20 secondi, accendi il [pedale wireless](Pedal_IT) se lo usi, poi accendi la pistola. [La prima partita](Lightgun_Book_IT#la-prima-partita) spiega come uscire dalla configurazione e impostare i comandi del gioco. Per giocare in due, tre o quattro, vedi [più pistole](Lightgun_Book_IT#modifica-dell-id-usb-per-pistole-multiple-italiano).
+9. **Aggiungi il mirino video (facoltativo):** costruisci lo [Scope](Scope_IT) e collegalo alla pistola, inserisci uno [Scope Dongle](Scope_Dongle_IT) nel computer, poi scarica ed esegui l'**OpenFIRE Scope Daemon** da **[https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest)**. Accendi la pistola: il mirino si associa da solo e mostra il gioco intorno alla tua mira. Su Windows, per vedere un gioco che non manda il suo video al demone, spunta **Cattura dello schermo attiva** nel menu dell'icona del demone, oppure fai partire la cattura da sola in **Impostazioni > Cattura dello schermo**; fino ad allora il mirino mostra `NO SIGNAL`. Su Linux e macOS il mirino mostra solo i giochi che mandano il loro video al demone.
 
 Dopo la calibrazione, prova [OpenFIRE ShootingGallery](https://alessandro-satanassi.itch.io/openfire-shootinggallery), un mini-gioco pensato per la lightgun, giocabile online oppure scaricabile per Windows, Linux e macOS.
 
 Se qualcosa non funziona, consulta [Problemi comuni](Lightgun_Book_IT#problemi-comuni-italiano). Il [manuale operativo](Lightgun_Book_IT) spiega pulsanti, modalità pausa e profili.
-
-## Novità della versione 7.1.2
-
-* **Prova puntamento:** in **Gun Tests**, **Apri Prova puntamento...** apre una griglia a schermo intero con nove bersagli per controllare insieme la mira, i pulsanti e il rinculo, nella WebApp e nell'App desktop ([modalità di test](Lightgun_Book_IT#modalità-di-test-italiano)).
-* **Misura polling rate:** misura quanto spesso la pistola invia davvero la mira al computer, con il cavo USB o tramite il dongle: **Misura polling rate** nella barra dei menù della WebApp, oppure il pulsante accanto alla Porta COM nell'App desktop. Il valore atteso è circa 209 Hz.
-* **Potenza di trasmissione wireless:** scegli la potenza con cui la pistola trasmette al dongle e al pedale, da 2 a 20 dBm, in **Impostazioni Gun → Input / Output** (visibile con **Visualizza > Mostra Impostazioni Non Sicure**). Il predefinito, 16,5 dBm, è la potenza usata finora ([manuale operativo](Lightgun_Book_IT#telecamera-display-e-impostazioni-di-avvio)).
-* **Collegamento wireless più affidabile:** i dati dall'App desktop o da MAMEHooker non restano più in attesa quando la coda radio è piena, e i pacchetti danneggiati vengono scartati.
-* **Scelta del canale del dongle migliorata:** all'avvio il dongle sceglie in modo più affidabile il canale radio con meno interferenze, e ora può usare anche i canali 12 e 13. Dopo averlo inserito attendi circa 20 secondi prima di accendere il pedale e la pistola.
-
-**Aggiornamento dalla 7.1.1:** un aggiornamento normale mantiene impostazioni e calibrazioni, e non serve calibrare di nuovo. Aggiorna insieme lightgun, dongle e pedale: cambiano tutti e tre i firmware. Su un dongle Waveshare ESP32-S3 Zero con display, prima sposta i fili del display sui [nuovi pin](Dongle_IT#pin-display-zero).
-
-### Introdotte con la 7.1.1
-
-* **Calibrazione tollerante:** per chi non può allontanarsi abbastanza per calibrare, la WebApp offre l'opzione **Calibrazione tollerante** nella scheda *Profili di calibrazione*. Ai bordi bastano due emettitori in vista e agli angoli anche meno, mentre un tiro viene comunque rifiutato quando la pistola è troppo ruotata o la mira è ancora lontana dal bersaglio. Il risultato è di solito molto vicino alla calibrazione standard, che resta quella predefinita e la più precisa ([come funziona](Lightgun_Book_IT#calibrazione-tollerante-italiano)).
-* **Mira più precisa con la telecamera PAJ7025R3:** quando se ne vedono solo due o tre, gli emettitori nascosti vengono ricostruiti tenendo conto della lente grandangolare, e il puntatore resta sul bersaglio vicino ai bordi dello schermo.
-
-**Aggiornamento dalla 7.1.0:** un aggiornamento normale mantiene impostazioni e calibrazioni, e non serve calibrare di nuovo.
-
-### Introdotte con la 7.1.0
-
-* **Calibrazione più precisa con i quattro angoli:** la WebApp, l'App desktop e la pistola calibrano ora con dieci bersagli, aggiungendo i quattro angoli dello schermo. Gli angoli correggono piccole differenze nel posizionamento degli emettitori e ogni tiro serve ad affinare il risultato, per una mira che resta sul bersaglio su tutto lo schermo.
-* **Risparmio energetico wireless della lightgun:** a batteria, giocando tramite il dongle, la pistola entra in standby dopo 15 minuti senza utilizzo (oppure 5, 30, 60 minuti, o mai, come impostato nella WebApp). Premi il grilletto per riprendere, sempre associata allo stesso dongle.
-* **Risparmio energetico wireless del pedale:** il pedale spegne la radio dopo 15 minuti senza pressioni e si risveglia con una pressione.
-* **Correzione parallasse:** per le pistole con la telecamera montata sotto il mirino, mantiene la mira sul bersaglio quando giochi più vicino o più lontano dallo schermo rispetto a dove hai calibrato.
-* **Affinamento della lente della telecamera:** muovendo la pistola sullo schermo, la WebApp calcola i valori della lente della tua telecamera e li mostra accanto a quelli attuali, così scegli tu se applicarli; utile soprattutto con la grandangolare PAJ7025R3 (**Impostazioni Gun → Modello TELECAMERA → Affina lente...**). Va fatto prima di calibrare, poi calibra di nuovo ogni profilo.
-* **Tracciamento più stabile:** gli emettitori nascosti vengono ricostruiti con più precisione quando se ne vedono solo due o tre, e anche il layout Diamond usa ora il tracciamento affinato.
-* **Aiuti alla calibrazione:** un tiro viene rifiutato quando la pistola è troppo ruotata attorno alla canna, e il manuale riporta la distanza minima di calibrazione per ogni telecamera e dimensione dello schermo.
-* **Assistente di allineamento degli emettitori IR in base alla distanza:** imposti la distanza di gioco e l'assistente posiziona i LED Square per la massima precisione a quella distanza, con verde, arancione o rosso che indicano quanta libertà di movimento hai. **Forza posizione legacy** mantiene il rapporto fisso di 0,711.
-* **Interruttori in Gun Tests:** la WebApp mostra se gli interruttori Rumble, Solenoide e Autofire sono accesi, tenendo conto dell'impostazione **NC**.
-
-**Aggiornamento dalla 7.0.0:** un aggiornamento normale mantiene impostazioni e calibrazioni; calibra di nuovo ogni profilo per sfruttare gli angoli. Usa firmware della stessa release per lightgun, dongle e pedale. Su una lightgun da 4 MB (Waveshare ESP32-S3 Zero N4R2) fai invece un'installazione pulita: questa versione cambia le partizioni della flash, quindi impostazioni e calibrazioni tornano ai valori predefiniti.
-
-### Introdotte con la 7.0.0
-
-La versione 7.0.0 introduce la **[WebApp OpenFIRE ESP32](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it)** come strumento principale di configurazione: mappa pin e pulsanti, scegli la telecamera, calibra i profili e prova la lightgun senza installare nulla.
-
-<p align="center">
-  <img src="assets/lightgun/docs/img/webapp_board_layout.png" alt="WebApp OpenFIRE ESP32, scheda Layout Scheda" width="80%">
-</p>
-
-* **Tre modelli di telecamera in un solo firmware:** DFRobot SEN0158 / Wii Cam, PixArt PAJ7025R2 e PAJ7025R3 grandangolare. Scegli la tua nella WebApp: non serve un firmware diverso per ogni telecamera. Il firmware corregge anche la distorsione dell'ottica grandangolare della R3.
-* **Configurazione online oppure offline:** usa la WebApp online tramite il cavo USB o il dongle associato, oppure tieni premuto **B all'accensione per circa 2 secondi** per avviare la WebApp contenuta nella lightgun, raggiungibile via Wi-Fi o rete USB, anche da telefono.
-* **Aggiornamento firmware senza aprire la pistola:** su una lightgun che esegue già la 7.0.0 o successiva, tieni premuti **Grilletto + A all'accensione per circa 2 secondi**, poi collega al computer la sua porta USB OTG e usa il Web Flasher.
-* **Un solo file firmware per scheda:** aggiornamento normale e installazione pulita usano lo stesso file; l'installazione pulita cancella tutte le impostazioni e le calibrazioni.
-* **Layout Square con LED agli angoli dello schermo:** oltre al rettangolo verticale consigliato, ora è supportato anche un rettangolo più largo con i LED agli angoli dello schermo. Calibra di nuovo dopo aver cambiato la disposizione degli emettitori.
-* **Test della telecamera IR più chiaro:** ogni cerchio degli emettitori mostra grandezza e luminosità della macchia di luce vista dalla telecamera. Gli emettitori non rilevati sono segnati con una X rossa e una legenda spiega ogni simbolo. Verificare la posizione dei LED e la sensibilità della telecamera diventa molto più semplice.
-* **Calibrazione che controlla gli emettitori:** nella WebApp e nell'App desktop il mirino è verde quando la telecamera vede bene tutti e quattro gli emettitori, arancione quando uno è debole e rosso quando ne manca uno; un riquadro mostra ogni emettitore e i tiri sui bersagli vengono rifiutati finché non sono visibili tutti e quattro gli emettitori. I pallini indicano l'avanzamento tra i bersagli e un breve lampo bianco sul mirino conferma ogni tiro accettato.
-* **Calibrazione dalla pistola più semplice:** il cursore descrive un piccolo cerchio su ogni bersaglio, e un display OLED mostra dove si trova il bersaglio e a che punto sei.
-* **Modalità di uscita dal menu di pausa:** passa da mouse assoluto a gamepad (mira sullo stick destro o sinistro) mentre giochi, senza comandi seriali: **Output Mode** nel Menu di Pausa Semplificato, oppure Select + Su / Select + Giù nella pausa Hotkey. Il cambio dura fino allo spegnimento; la modalità all'avvio si imposta nella WebApp.
-* **Ingressi normalmente chiusi (NC):** pulsanti, pedali e interruttori con contatto normalmente chiuso, come il caricatore della Blamcon Vyper, funzionano spuntando **NC** accanto al loro pin in **Layout Scheda** (solo con i pin personalizzati e con **Visualizza > Mostra Impostazioni Non Sicure** attivo).
-
-Per il passaggio dalla 6.2.1 è consigliata un'**installazione pulita**. Annota prima le impostazioni attuali, poi configura telecamera e pin e calibra di nuovo. Usa firmware della stessa release per lightgun, dongle e pedale. Le App di configurazione dei firmware precedenti non funzionano con il nuovo protocollo di configurazione. I file di layout dei pin esportati con la 6.2.1 non si possono importare: reimposta i pin ed esporta un nuovo file.
-
-[Apri il portale dell'ecosistema](https://alessandro-satanassi.github.io/OpenFIRE-ESP32/?lang=it) per configurazione, installazione firmware e download. La [guida lightgun](Lightgun_IT) spiega collegamenti e modalità di avvio. La [cronologia modifiche](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/blob/main/CHANGELOG.md#versione-italiana) elenca ogni cambiamento.
 
 ## Caratteristiche e Funzionalità Principali
 Il firmware trasforma il microcontrollore in un controller per lightgun completo, con le funzionalità del progetto originale:
@@ -138,6 +87,28 @@ Il firmware trasforma il microcontrollore in un controller per lightgun completo
 * **WebApp e memoria interna:** configura e prova la lightgun con la **[WebApp OpenFIRE ESP32](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it)** online o integrata. Profili di calibrazione e impostazioni sono salvati nella pistola; salva prima di scollegarla o spegnerla.
 * **Display OLED:** un display I2C SSD1306 per il menu di pausa, la guida alla calibrazione, lo stato della connessione e i contatori di vite e munizioni.
 * **Ampia compatibilità:** funziona con i programmi di force feedback per PC (come MAMEHOOKER, The Hook Of The Reaper e QMamehook) e con MiSTer FPGA.
+
+In più, il porting per ESP32 offre:
+
+<p align="center">
+  <img src="assets/lightgun/docs/img/webapp_board_layout.png" alt="WebApp OpenFIRE ESP32, scheda Layout Scheda" width="80%">
+</p>
+
+* **Configurazione nel browser:** la **[WebApp OpenFIRE ESP32](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it)** mappa pin e pulsanti, sceglie la telecamera, calibra i profili e prova la lightgun, senza installare nulla. Usala online tramite il cavo USB o il dongle associato, oppure tieni premuto **B all'accensione per circa 2 secondi** per avviare la WebApp contenuta nella pistola, raggiungibile via Wi-Fi o rete USB, anche da telefono.
+* **Aggiornamento del firmware senza aprire la pistola:** tieni premuti **Grilletto + A all'accensione per circa 2 secondi**, poi collega al computer la porta USB OTG della pistola e usa il Web Flasher. Gli aggiornamenti normali mantengono impostazioni e calibrazioni; un'installazione pulita le cancella. Usa firmware della stessa release per lightgun, dongle, pedale, scope e scope dongle.
+* **Tre telecamere in un solo firmware:** DFRobot SEN0158 / Wii Cam, PixArt PAJ7025R2 e la grandangolare PAJ7025R3, da scegliere nella WebApp. Il firmware corregge la distorsione della lente grandangolare, e **Impostazioni Gun → Modello TELECAMERA → Affina lente...** misura la lente della tua telecamera passando la pistola sullo schermo (da fare prima di calibrare).
+* **Calibrazione con i quattro angoli:** dieci bersagli, compresi gli angoli dello schermo, perché la mira resti sul bersaglio su tutto lo schermo. Nella WebApp il mirino è verde quando la telecamera vede bene tutti e quattro gli emettitori, arancione quando uno è debole e rosso quando ne manca uno, e il tiro viene rifiutato finché un emettitore non è visto o la pistola è troppo ruotata. Dalla pistola, il cursore disegna un piccolo cerchio su ogni bersaglio e il display OLED mostra dove si trova il bersaglio.
+* **Calibrazione tollerante:** quando non puoi allontanarti abbastanza, l'opzione **Calibrazione tollerante** accetta meno emettitori ai bordi e agli angoli ([come funziona](Lightgun_Book_IT#calibrazione-tollerante-italiano)). La calibrazione standard resta quella predefinita e la più precisa.
+* **Posizionamento degli emettitori:** oltre al rettangolo verticale consigliato, il layout Square funziona anche con i LED agli angoli dello schermo. L'assistente di allineamento posiziona i LED per la massima precisione alla tua distanza di gioco, e il test della telecamera IR mostra dimensione e luminosità di ogni punto luminoso.
+* **Correzione della parallasse:** per le pistole con la telecamera sotto il mirino, la mira resta sul bersaglio quando giochi più vicino o più lontano dallo schermo rispetto a dove hai calibrato.
+* **Prove:** **Apri Prova puntamento...** controlla insieme mira, pulsanti e rinculo su una griglia a schermo intero, e **Misura polling rate** mostra quante volte la pistola invia la mira al computer, via cavo o tramite il dongle (circa 209 volte al secondo).
+* **Risparmio energetico wireless:** a batteria la pistola va in standby dopo 15 minuti senza uso (oppure 5, 30, 60 minuti, o mai), e il mirino si addormenta con lei; premi il grilletto per riprendere, ancora associata. Il pedale spegne la radio dopo 15 minuti senza pressioni e si risveglia con una pressione.
+* **Potenza di trasmissione wireless:** da 2 a 20 dBm, in **Impostazioni Gun → Input / Output** (visibile con **Visualizza > Mostra Impostazioni Non Sicure**).
+* **Modalità di uscita dal menu di pausa:** passa da mouse assoluto a gamepad (mira sullo stick destro o sinistro) mentre giochi, dal Simple Pause Menu oppure con Select + Su / Select + Giù nella modalità pausa Hotkey.
+* **Ingressi normalmente chiusi (NC):** pulsanti, pedali e interruttori con contatto normalmente chiuso, come il caricatore Blamcon Vyper, funzionano spuntando **NC** accanto al loro pin in **Layout Scheda**.
+* **Mirino video:** un display rotondo sulla pistola mostra il gioco ingrandito intorno alla mira, fino a 60 fotogrammi al secondo, con l'immagine che resta dritta quando inclini la pistola ([guida dello scope](Scope_IT)).
+
+[Apri il portale dell'ecosistema](https://alessandro-satanassi.github.io/OpenFIRE-ESP32/?lang=it) per configurazione, installazione firmware e download.
 
 ## Filosofia del Progetto e Porting
 
@@ -155,7 +126,7 @@ Un ringraziamento speciale al TeamOpenFIRE per l'eccellente lavoro sul firmware 
 </details>
 
 ## Microcontrollori Supportati
-Il progetto è sviluppato e provato per l'**ESP32-S3**, che supporta tutte le funzionalità, compresi il collegamento wireless ESP-NOW e la porta USB OTG con cui la pistola si presenta al computer *(ad esempio ESP32-S3-WROOM1-DevKitC-1, Waveshare ESP32-S3-PICO, Waveshare ESP32-S3-ZERO, LILYGO T-Dongle-S3, ESP32-S3 Pocket Dongle S3)*.
+Il progetto è sviluppato e provato per l'**ESP32-S3**, che supporta tutte le funzionalità, compresi il collegamento wireless ESP-NOW e la porta USB OTG con cui la pistola si presenta al computer *(ad esempio ESP32-S3-WROOM1-DevKitC-1, Waveshare ESP32-S3-PICO, Waveshare ESP32-S3-ZERO, LILYGO T-Dongle-S3, ESP32-S3 Pocket Dongle S3)*. Il mirino video e il suo Scope Dongle usano l'**ESP32-C5**, per la sua radio Wi-Fi 6 a 5 GHz *(Waveshare ESP32-C5-ZERO, LILYGO T-Dongle-C5)*.
 
 Per la costruzione più semplice si consigliano queste schede:
 
@@ -164,35 +135,45 @@ Per la costruzione più semplice si consigliano queste schede:
 | **Lightgun** | <img src="assets/docs/board_scheme/ESP32S3-Devkit-C.svg" width="44%"> <img src="assets/docs/board_scheme/esp32-s3-pico.svg" width="40%"> | **ESP32-S3-DevKitC-1 / Waveshare S3-PICO**<br>Ideali dentro la scocca della pistola, con tanti pin per tutti i pulsanti, la telecamera e i dispositivi di feedback. |
 | **Dongle** | <img src="assets/docs/board_scheme/LILYGO-T-Dongle-S3-ESP32-S3.svg" width="45%"> <img src="assets/docs/board_scheme/esp32-s3-pocket-dongle-s3.svg" width="45%"> | **LILYGO T-Dongle-S3 / Pocket Dongle S3**<br>Chiavette già pronte con connettore USB integrato: si inseriscono direttamente nel computer, senza cavi né saldature. |
 | **Pedale** | <img src="assets/docs/board_scheme/esp32-s3-zero.svg" width="45%"> | **Waveshare ESP32-S3-ZERO**<br>Piccolissima, entra in un pedale, dove lo spazio è poco e servono pochi pin. |
+| **Scope** | <img src="assets/docs/board_scheme/esp32-c5-zero.svg" width="45%"> | **Waveshare ESP32-C5-ZERO**<br>Piccolissima, entra sulla pistola dietro il display rotondo del mirino. |
+| **Scope Dongle** | <img src="assets/docs/board_scheme/LILYGO-T-Dongle-C5.svg" width="45%"> <img src="assets/docs/board_scheme/esp32-c5-zero.svg" width="40%"> | **LILYGO T-Dongle-C5 / Waveshare ESP32-C5-ZERO**<br>La chiavetta LILYGO si inserisce direttamente nel computer e ha già il suo display; la scheda Waveshare si collega con un cavo USB-C. |
 
-**Qualsiasi scheda standard, qualsiasi ruolo:** a parte le chiavette USB (LILYGO T-Dongle, Pocket Dongle), fatte per essere inserite nel computer come ricevitori, una DevKitC-1, una PICO o una ZERO si possono usare per la lightgun, per il pedale o anche per un dongle autocostruito con un cavo USB. La guida di ogni modulo mostra i collegamenti.
+**Qualsiasi scheda ESP32-S3 standard, qualsiasi ruolo:** a parte le chiavette USB (LILYGO T-Dongle-S3, Pocket Dongle S3), fatte per essere inserite nel computer come ricevitori, una ESP32-S3 DevKitC-1, S3-PICO o S3-ZERO si può usare per la lightgun, per il pedale o anche per un dongle autocostruito con un cavo USB. Lo Scope e lo Scope Dongle richiedono invece una scheda ESP32-C5 (Waveshare ESP32-C5-ZERO, oppure la LILYGO T-Dongle-C5 per lo Scope Dongle). La guida di ogni modulo mostra i collegamenti.
 
 > *Schede RP2040: il firmware può ancora essere compilato per le schede RP2040 originali, ma solo per il gioco via cavo USB. Lo sviluppo e tutte le funzionalità wireless sono concentrati sull'ESP32-S3.*
 
 ## Architettura del Sistema
-Il progetto è composto da tre parti, ognuna con la sua guida:
+Il progetto è composto da cinque parti, ognuna con la sua guida:
 
 <p align="center">
-  <img src="assets/docs/img/architecture_it.png" alt="Architettura del sistema: il pedale wireless (facoltativo) si collega alla lightgun via ESP-NOW, la lightgun via ESP-NOW al dongle, inserito nel PC tramite USB; nel gioco via cavo la lightgun è collegata direttamente al PC con il cavo USB" width="100%">
+  <img src="assets/docs/img/architecture_it.png" alt="Architettura del sistema: il pedale wireless (facoltativo) si collega alla lightgun via ESP-NOW, la lightgun via ESP-NOW al dongle, inserito nel PC tramite USB; nel gioco via cavo la lightgun è collegata direttamente al PC con il cavo USB; il mirino video (facoltativo) è collegato con fili alla lightgun e riceve il video via Wi-Fi 5 GHz dallo Scope Dongle, inserito via USB nel PC dove gira lo Scope Daemon" width="100%">
 </p>
 
-Nel gioco senza fili il pedale comunica con la lightgun e la lightgun con il dongle inserito nel PC. Nel gioco via cavo la lightgun è collegata direttamente al PC con il cavo USB.
+Nel gioco senza fili il pedale comunica con la lightgun e la lightgun con il dongle inserito nel PC. Nel gioco via cavo la lightgun è collegata direttamente al PC con il cavo USB. Il mirino video funziona allo stesso modo in entrambi i casi: ha il suo Scope Dongle e il suo collegamento radio.
 
 1. ***Lightgun Firmware***
    Il cuore del sistema: telecamera, pulsanti e dispositivi di feedback (solenoide, rumble, LED), via cavo o senza fili.
-   Guida: **[Cartella Lightgun](Lightgun_IT)**
+   Guida: **[Lightgun](Lightgun_IT)**
 
 2. ***Dongle Ricevitore***
    Il ponte invisibile tra la lightgun e il PC: riceve i dati della pistola via ESP-NOW e li presenta al computer come normali dispositivi USB.
-   Guida: **[Cartella Dongle](Dongle_IT)**
+   Guida: **[Dongle](Dongle_IT)**
 
 3. ***Pedale Wireless***
    Facoltativo, ma fondamentale per i cover shooter come Time Crisis. Comunica direttamente con la pistola con una latenza bassissima, senza cavi sul pavimento.
-   Guida: **[Cartella Pedal](Pedal_IT)**
+   Guida: **[Pedal](Pedal_IT)**
+
+4. ***Mirino Video (Scope)***
+   Facoltativo: un display rotondo sulla pistola che mostra il gioco ingrandito intorno alla mira, collegato alla pistola con quattro fili (alimentazione e dati).
+   Guida: **[Scope](Scope_IT)**
+
+5. ***Scope Dongle e OpenFIRE Scope Daemon***
+   Lo Scope Dongle, inserito nel computer, invia il video al mirino tramite Wi-Fi a 5 GHz. Il video arriva dall'**[OpenFIRE Scope Daemon](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon#versione-italiana)**, un programma gratuito che gira sul PC (Windows, Linux e macOS): prende dallo schermo l'immagine intorno al punto di mira (su Windows) oppure la riceve dai giochi che supportano il mirino.
+   Guida: **[Scope Dongle](Scope_Dongle_IT)** · Download: **[https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest)**
 
 ## Installazione Rapida (Web Flasher)
 
-Il modo consigliato per installare o aggiornare il firmware di qualsiasi modulo (Lightgun, Dongle o Pedale) è il Web Flasher. Niente driver e niente programmi: funziona tutto nel browser.
+Il modo consigliato per installare o aggiornare il firmware di qualsiasi modulo (Lightgun, Dongle, Pedale, Scope o Scope Dongle) è il Web Flasher. Niente driver e niente programmi: funziona tutto nel browser.
 
 * **Requisiti:** un computer con Google Chrome, Microsoft Edge o Opera.
 
@@ -207,6 +188,7 @@ La pistola sceglie da sola il collegamento:
 * **Senza fili:** senza il cavo, la pistola cerca il suo dongle e si associa automaticamente; il dongle ha già scelto il canale radio con meno interferenze. Se **Pedale wireless** è attivo, la pistola cerca poi il pedale per 10 secondi. Da quel momento il computer vede la pistola esattamente come se fosse collegata via cavo.
 * **Riconnessione rapida:** se spegni e riaccendi solo la pistola, si ricollega quasi all'istante al dongle e al pedale a cui era associata, purché siano rimasti accesi. Dopo aver riavviato il dongle, riavvia anche il pedale wireless, se utilizzato, e poi la pistola: il dongle potrebbe aver scelto un canale radio diverso. Se riavvii soltanto il pedale, riavvia anche la pistola.
 * **Stato a colpo d'occhio:** i display di pistola e dongle mostrano icone per tipo e stato del collegamento; il pedale usa i suoi 4 LED.
+* **Mirino video:** lo scope riceve dalla pistola il numero di giocatore e si associa da solo a uno Scope Dongle libero su un canale a 5 GHz, separato dal collegamento della pistola. Resta associato a quello finché non vengono riavviati entrambi ([guida dello scope](Scope_IT)).
 
 La [guida lightgun](Lightgun_IT) descrive la sequenza di avvio passo per passo.
 
@@ -223,5 +205,6 @@ Manuale hardware: **[Sito Documentazione PICON-AS](https://alessandro-satanassi.
 - [Manuale operativo](Lightgun_Book_IT): pulsanti, modalità pausa, calibrazione, profili, problemi comuni e limiti noti.
 - [Documentazione MAMEHOOKER](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/wiki/MAMEHOOKER_Documentation_IT): come impostare il force feedback guidato dal gioco.
 - [Comandi seriali OpenFIRE](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/wiki/Serial_Commands_OpenFIRE_IT): i comandi che la pistola accetta dai programmi di force feedback.
-- [Changelog](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/blob/main/CHANGELOG.md#versione-italiana): cosa è cambiato in ogni versione.
+- [Mirino video](Scope_IT) e [Scope Dongle](Scope_Dongle_IT): costruzione, installazione e uso del mirino.
+- [OpenFIRE Scope Daemon](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon#versione-italiana): il programma per PC che invia il video ai mirini; per chi sviluppa giochi, spiega anche come inviare il video da un gioco.
 - [Guida alla compilazione](https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/blob/main/lightgun/docs/COMPILING.md#versione-italiana): per gli sviluppatori che vogliono compilare da sé il firmware.

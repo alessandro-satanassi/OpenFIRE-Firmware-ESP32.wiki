@@ -1,6 +1,6 @@
 # OpenFIRE - The Enclosed Instruction Book!
 
-*... adapted for ESP32 7.1.2 from the original [OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware/blob/OpenFIRE-dev/OpenFIREmain/README.md) project repository.*
+*... adapted for ESP32 from the original [OpenFIRE](https://github.com/TeamOpenFIRE/OpenFIRE-Firmware/blob/OpenFIRE-dev/OpenFIREmain/README.md) project repository.*
 
 This manual takes you from a freshly flashed gun to your first game: placing the IR emitters, configuring the gun, calibrating it, and everything you can do from the gun itself while playing.
 
@@ -12,6 +12,7 @@ This manual takes you from a freshly flashed gun to your first game: placing the
    - [Saving the pin layout to a file](#saving-the-pin-layout-to-a-file)
    - [Special boot modes](#special-boot-modes)
    - [Camera, display and startup settings](#camera-display-and-startup-settings)
+   - [Video scope](#video-scope)
  - [First-time Setup](#first-time-setup)
  - [Operations Manual](#operations-manual)
    - [Your First Game](#your-first-game)
@@ -57,17 +58,17 @@ In the fullscreen assistant, choose the screen format and size, camera and add-o
 <table>
   <tr>
     <td valign="middle" width="33%">
-      <a href="assets/lightgun/docs/img/IR_Emitter_app_001.png">
+      <a href="https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/blob/main/lightgun/docs/img/IR_Emitter_app_001.png">
         <img src="assets/lightgun/docs/img/IR_Emitter_app_001.png">
       </a>
     </td>
     <td valign="middle" width="33%">
-      <a href="assets/lightgun/docs/img/IR_Emitter_app_002.png">
+      <a href="https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/blob/main/lightgun/docs/img/IR_Emitter_app_002.png">
         <img src="assets/lightgun/docs/img/IR_Emitter_app_002.png">
       </a>
     </td>
     <td valign="middle" width="33%">
-      <a href="assets/lightgun/docs/img/IR_Emitter_monitor.jpeg">
+      <a href="https://github.com/alessandro-satanassi/OpenFIRE-Firmware-ESP32/blob/main/lightgun/docs/img/IR_Emitter_monitor.jpeg">
         <img src="assets/lightgun/docs/img/IR_Emitter_monitor.jpeg">
       </a>
     </td>
@@ -130,13 +131,13 @@ With **Use Custom Pins** ticked, **User Layouts → Export Custom Layout...** in
 
 A file that cannot be used is refused and nothing is changed: **Board Doesn't Match** usually means it was made for another board, **File Read Error** that it is damaged or incomplete.
 
-**Coming from 6.2.1:** version 7.0.0 stores layouts in a new file format, so layout files exported with 6.2.1 cannot be imported (**File Read Error**). Note your pins before updating, set them again in **Board Layout**, then export a new file.
+Layout files exported from the original OpenFIRE firmware use a different format and cannot be imported (**File Read Error**): set the pins again in **Board Layout**, then export a new file.
 
 <a id="special-boot-modes"></a>
 
 ### Special boot modes
 
-Hold the buttons **before switching on or resetting** the gun and keep them pressed for about **2 seconds**, until the mode starts. These shortcuts need a gun already running firmware 7.0.0 or later, with its buttons mapped and working.
+Hold the buttons **before switching on or resetting** the gun and keep them pressed for about **2 seconds**, until the mode starts. These shortcuts need a gun already running this firmware, with its buttons mapped and working.
 
 | Buttons held at startup | Result |
 | --- | --- |
@@ -148,7 +149,7 @@ If both combinations are held, the firmware update takes priority. **A and B are
 
 You do not always need the shortcut: on a gun running normally, the Web Flasher can switch it to update mode by itself, and so can **Restart Microcontroller in Firmware Update Mode** in the WebApp's *Gun Tests* tab. After this restart the serial port changes: start the installation again and choose the new port. The firmware cannot be installed through the wireless dongle or over Wi-Fi.
 
-When installing, choose the file for your **board and its flash/PSRAM variant**; the camera does not matter. **Base Update** keeps your settings, **Clean Install** erases all settings and calibrations and writes the same firmware. Coming from 6.2.1, a clean installation is recommended: note your settings first, then configure and calibrate again.
+When installing, choose the file for your **board and its flash/PSRAM variant**; the camera does not matter. **Base Update** keeps your settings, **Clean Install** erases all settings and calibrations and writes the same firmware. When the board ran other firmware before, a clean installation is recommended: note your settings first, then configure and calibrate again.
 
 ### Camera, display and startup settings
 
@@ -164,6 +165,17 @@ When installing, choose the file for your **board and its flash/PSRAM variant**;
   - **Waking up:** **pull the trigger**. The gun reconnects to the same dongle in a moment, and this pull is not sent to the game as a shot. Other buttons and the wireless pedal do not wake it. If the dongle no longer answers (computer switched off, dongle unplugged or restarted), the gun restarts as at power-on and searches for it again.
 
 - **Wireless transmit power** (**Gun Settings → Input / Output → Wireless transmit power:**, shown only with **View > Show Unsafe Settings**): the power with which the gun transmits to the dongle and the pedal in wireless mode. Choose one of the levels the ESP32-S3 radio really uses: 2, 5, 7, 8.5, 11, 13, 14, 15, **16.5** (default), 18 or 20 dBm. Lower uses less battery but reduces the range; higher increases the range. Save, then restart the gun: it takes effect at the next start. On battery it is also the power of the **OpenFIRE_Config** network, which uses the same radio.
+
+<a id="video-scope"></a>
+
+### Video scope
+
+The **OpenFIRE Scope** is an optional round display mounted on the gun as a sight: it shows the game magnified around where you aim. The video comes from the PC through a **Scope Dongle** and the **OpenFIRE Scope Daemon**; the gun only gives the scope its player number and how much you tilt the gun, so the image stays upright. Building the scope and its dongle is explained in the [scope guide](Scope_EN).
+
+1. **Wiring:** connect the scope to the gun with 4 wires: **5V** to 5V, **GND** to GND, the scope's **GPIO 10** (TX) to a free pin of the gun, and the scope's **GPIO 9** (RX) to another free pin. TX goes to RX and RX goes to TX.
+2. **Pins:** in **Board Layout**, assign **Scope UART RX** to the pin wired to the scope's GPIO 10, and **Scope UART TX** to the pin wired to the scope's GPIO 9. Save and restart the gun.
+3. **Use:** the scope works with the gun both on the USB cable and through the dongle. It shows the same player number as the gun (`P1`–`P4`, see [Multiple Guns and Multiplayer](#multiple-guns-and-multiplayer)), switches off its display when you switch off the gun's display, and goes to sleep and wakes up with the gun's standby.
+4. **Video:** plug a Scope Dongle into the computer, then download the OpenFIRE Scope Daemon and run it: **[https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest)**.
 
 ## First-time Setup
 After a new installation, or a clean installation, the gun has no calibration yet: it waits for the first one and does not move the pointer; the board's RGB LED, if present, blinks orange.
@@ -302,7 +314,7 @@ After the last target the window switches to aim verification: aim around the sc
 <a id="tolerant-calibration"></a>
 **Tolerant calibration**
 
-If you cannot step back far enough and the shots at the edges keep being refused, tick **Tolerant calibration** below the *Calibrate Profile* buttons before you start. It is off every time the WebApp opens, so the standard calibration stays the default. It needs the 7.1.1 lightgun firmware or later: with an older firmware the calibration stays standard.
+If you cannot step back far enough and the shots at the edges keep being refused, tick **Tolerant calibration** below the *Calibrate Profile* buttons before you start. It is off every time the WebApp opens, so the standard calibration stays the default.
 
 - **What it accepts:** the two shots at the centre still need all four emitters. At the four edges two emitters in view are enough (usually the two on the side you are aiming at), and at the corners even fewer. The emitters out of view are rebuilt from the last complete shape seen.
 - **Crosshair colour:** at the edges, with fewer than two emitters seen the crosshair turns red; otherwise its colour shows the signal strength, as in the standard calibration (a very weak emitter can turn it red too). At a corner with fewer than two emitters it turns grey instead: you can still shoot and go on, but that corner is not used in the calculation.
@@ -351,7 +363,7 @@ The Simple Pause Menu has the same options. The state is kept when you save and 
 Calibrations, profile settings and gun options such as pin mapping and rumble strength are saved in the gun's memory with Start + Select in Hotkey pause mode, with Save Settings in the Simple Pause Menu, or by saving in the WebApp and waiting for the confirmation. The profile selected when you save becomes the one used at the next start; gun settings (pins, force feedback, etc.) apply to *all profiles*. In the WebApp and the desktop App, **Save and Send Settings** pulses while there are unsaved changes.
 
 #### Test Mode
-The WebApp's *Gun Tests* tab shows the inputs live while the gun is connected. A box turns red while its button is pressed, and the **Analog Stick** box shows where the stick points. The **Switch** row shows the Rumble, Solenoid and Autofire switches: green when the switch is on, grey when it is off, dashed when no pin is assigned to it. Buttons and switches follow the **NC** setting, so a normally closed contact looks the same as a normally open one. The switch state needs lightgun firmware 7.1.0 or later: with an older firmware the switches appear dashed and their tooltip asks you to update. When a TMP36 is fitted, the temperature is shown next to the switches.
+The WebApp's *Gun Tests* tab shows the inputs live while the gun is connected. A box turns red while its button is pressed, and the **Analog Stick** box shows where the stick points. The **Switch** row shows the Rumble, Solenoid and Autofire switches: green when the switch is on, grey when it is off, dashed when no pin is assigned to it. Buttons and switches follow the **NC** setting, so a normally closed contact looks the same as a normally open one. When a TMP36 is fitted, the temperature is shown next to the switches.
 
 The IR camera test shows the IR points as the camera sees them. Open it from the WebApp's *Gun Tests* tab with **Open IR Camera Tester...**. Use it to align the camera while building the gun, to check that all four emitters are tracked and to find reflections. The test uses the settings stored in the gun, so save any change to the IR layout or the sensitivity before opening it; the shape joining the points (a rectangle for Square, a diamond for Diamond) follows the layout of the current profile.
 
@@ -366,7 +378,7 @@ The grey crosshair shows where the gun is aiming and the red circle marks the ce
   <img src="assets/lightgun/docs/img/webapp_ir_test.png" alt="IR camera test in the WebApp: three emitters seen, with circles of different size and brightness, and one emitter not seen, marked with a red X" width="70%">
 </p>
 
-The aim test checks the aim, the buttons and the recoil together, on a fullscreen grid with nine targets (centre, edge midpoints and corners). Open it from the *Gun Tests* tab with **Open Aim Test...**, next to the IR camera tester, in the WebApp or in the desktop App. Like the IR camera test, the aim uses the settings stored in the gun, while the solenoid and the rumble follow the App's toggles, unsaved changes included. The red crosshair follows where the gun aims with the calibration of the current profile: it turns orange when the camera sees only two or three emitters and the aim is estimated, and it dims with *IR emitters not seen* or *Aim unavailable* when the aim cannot be used, for example right after the emitters were out of view. **OFF-SCREEN** appears when the gun points outside the screen. The trigger flashes the crosshair, leaves a hit mark that fades in two seconds (only while the aim is valid) and fires the solenoid, or the rumble, if enabled, when the solenoid is disabled; the other buttons show their name around the crosshair. **H** hides the key line, **F** turns the recoil off and on, and **Esc** closes the test. The buttons and *Aim unavailable* need lightgun firmware 7.1.2 or later.
+The aim test checks the aim, the buttons and the recoil together, on a fullscreen grid with nine targets (centre, edge midpoints and corners). Open it from the *Gun Tests* tab with **Open Aim Test...**, next to the IR camera tester, in the WebApp or in the desktop App. Like the IR camera test, the aim uses the settings stored in the gun, while the solenoid and the rumble follow the App's toggles, unsaved changes included. The red crosshair follows where the gun aims with the calibration of the current profile: it turns orange when the camera sees only two or three emitters and the aim is estimated, and it dims with *IR emitters not seen* or *Aim unavailable* when the aim cannot be used, for example right after the emitters were out of view. **OFF-SCREEN** appears when the gun points outside the screen. The trigger flashes the crosshair, leaves a hit mark that fades in two seconds (only while the aim is valid) and fires the solenoid, or the rumble, if enabled, when the solenoid is disabled; the other buttons show their name around the crosshair. **H** hides the key line, **F** turns the recoil off and on, and **Esc** closes the test.
 
 ## Common Problems
 
@@ -384,7 +396,9 @@ The aim test checks the aim, the buttons and the recoil together, on a fullscree
 - **The temperature reading is far too high** (for example about 90 °C at room temperature): give the TMP36 its own ground wire to the board, not shared with the camera ([wiring tip](Lightgun_EN#optional-modules)).
 - **The wireless connection drops or has a short range:** keep a small clear area around the antenna of the gun's board, with no wires over or right next to it and no metal covering it ([antenna tip](Lightgun_EN#mandatory-components-essentials)); the same applies to a home-made dongle or pedal. Also use solenoid power wires of at least 24 AWG, as thinner wires can cause disconnections.
 - **A button always reads as pressed, or a switch works the other way round:** it probably has a normally closed (NC) contact. Tick **NC** next to its pin; see [Normally closed (NC) inputs](#normally-closed-nc-inputs). The **Gun Tests** tab shows each input as the gun reads it.
-- **Importing a layout file gives "File Read Error" or "Board Doesn't Match":** the file is damaged, was exported with 6.2.1, or was made for another board. Set the pins again and export a new file; see [Saving the pin layout to a file](#saving-the-pin-layout-to-a-file).
+- **Importing a layout file gives "File Read Error" or "Board Doesn't Match":** the file is damaged, was exported from the original OpenFIRE firmware, or was made for another board. Set the pins again and export a new file; see [Saving the pin layout to a file](#saving-the-pin-layout-to-a-file).
+- **The video scope stays on `WAIT`:** it is not receiving its player number from the gun. Check that TX and RX are crossed, that GND is connected and that **Scope UART RX** and **Scope UART TX** are assigned to the right pins in **Board Layout**; see [Video scope](#video-scope).
+- **The video scope shows `NO SIGNAL`:** it is paired but the daemon sends no video. On Windows, tick **Screen capture on** in the menu of the daemon's icon, or let the capture start by itself in **Settings > Screen capture**; on Linux and macOS only games that send their video to the daemon are shown.
 
 Some behaviours are limits of the system rather than faults: see [Known Limitations](#known-limitations).
 
@@ -394,7 +408,7 @@ Some behaviours are limits of the system rather than faults: see [Known Limitati
 - Up to four guns can play together; each gun playing wirelessly needs its own dongle, and the wireless pedal works only with a gun playing through the dongle.
 - The firmware is installed through each device's own USB port, not through the dongle or over Wi-Fi.
 - While the gun runs the offline WebApp (B held at startup), its USB serial port, and therefore MAMEHOOKER on that port, is not available until a normal restart.
-- Configuration Apps for firmware older than 7.0.0, including those of the original OpenFIRE project, do not work with this firmware; use the WebApp or the compatible desktop App (see [Board Configuration](#board-configuration)).
+- The configuration Apps of the original OpenFIRE project do not work with this firmware; use the WebApp or the compatible desktop App (see [Board Configuration](#board-configuration)).
 
 <a id="technical-details--assorted-errata"></a>
 
@@ -415,7 +429,7 @@ To play with several guns on the same computer, assign each one a different play
 2. Choose the player with the **P1**–**P4** buttons: **P1** for the first gun, **P2** for the second, and so on. After a clean installation every gun is **P1**. **Advanced View** lets you enter a custom Product ID and name instead.
 3. Save and restart the gun.
 
-The player number also sets the Start and Select keys (P1: 1 and 5, P2: 2 and 6, P3: 3 and 7, P4: 4 and 8; a custom ID keeps the P1 keys), appears on the OLED displays and on the pedal LEDs, and is the number to use for the MAMEHOOKER COM port (COM1 for P1, COM2 for P2, etc.).
+The player number also sets the Start and Select keys (P1: 1 and 5, P2: 2 and 6, P3: 3 and 7, P4: 4 and 8; a custom ID keeps the P1 keys), appears on the OLED displays, on the pedal LEDs and on the video scope, and is the number to use for the MAMEHOOKER COM port (COM1 for P1, COM2 for P2, etc.).
 
 **Wireless play with several guns:** up to four guns can play wirelessly, each with **its own dongle** and, if you like, its own wireless pedal; each dongle pairs with one gun only. It does not matter which dongle a gun pairs with: the dongle takes on the identity of the gun (name, player number and USB serial number), so the computer always sees P1 as P1. Pairing and radio channels are automatic; there is nothing to set.
 

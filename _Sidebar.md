@@ -11,6 +11,8 @@
     * [MAMEHOOKER Documentation](MAMEHOOKER_Documentation_EN)  
   * [Receiver Dongle](Dongle_EN)
   * [Wireless Pedal](Pedal_EN)
+  * [Video Scope](Scope_EN)
+  * [Scope Dongle](Scope_Dongle_EN)
 * [Info, Community & Support](Info_EN)
 
 ---
@@ -28,6 +30,8 @@
     * [Documentazione MAMEHOOKER](MAMEHOOKER_Documentation_IT)  
   * [Dongle Ricevitore](Dongle_IT)
   * [Pedale Wireless](Pedal_IT)
+  * [Mirino Video (Scope)](Scope_IT)
+  * [Scope Dongle](Scope_Dongle_IT)
 * [Info, Community e Supporto](Info_IT)
 
 <br>
