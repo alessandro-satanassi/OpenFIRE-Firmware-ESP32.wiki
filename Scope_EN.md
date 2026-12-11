@@ -115,3 +115,6 @@ The Scope needs no buttons and no manual Wi-Fi setup: it handles everything auto
 > **Fixed pairing until restart**
 >
 > Once a Scope and a Scope Dongle pair, they stay locked exclusively to each other until restarted. If the wireless signal drops briefly — or if you restart the Scope with the same player number — it reconnects automatically to the exact same Scope Dongle without stealing another player's dongle. If the Scope comes back with a different player number, its old Scope Dongle refuses it and stays reserved, and the Scope pairs with a free Scope Dongle. To pair a Scope with a different Scope Dongle, restart both devices.
+
+### Acknowledgements
+Thanks to **mccutheon** (Discord) of the OpenFIRE Team for the idea of a video scope and for the enthusiasm that started this project.

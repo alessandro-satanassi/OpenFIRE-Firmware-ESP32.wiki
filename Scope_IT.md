@@ -115,3 +115,6 @@ Lo Scope non ha pulsanti né configurazioni Wi-Fi manuali: fa tutto da solo. Qua
 > **Associazione fissa fino al riavvio**
 >
 > Una volta abbinati, Scope e Scope Dongle restano legati in modo esclusivo fino al riavvio. Se il segnale radio cade per un attimo — o se riavvii lo Scope con lo stesso numero di giocatore — questo si ricollega automaticamente allo stesso Scope Dongle senza rubare quello di un altro giocatore. Se lo Scope torna con un numero di giocatore diverso, il suo vecchio Scope Dongle lo rifiuta e resta riservato, e lo Scope si abbina a uno Scope Dongle libero. Per associare uno Scope a uno Scope Dongle diverso, riavvia entrambi i dispositivi.
+
+### Ringraziamenti
+Grazie a **mccutheon** (Discord) del Team OpenFIRE per l'idea del mirino video e per l'entusiasmo che ha fatto nascere questo progetto.
