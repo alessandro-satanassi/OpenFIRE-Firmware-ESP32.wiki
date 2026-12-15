@@ -2,7 +2,7 @@
 
 The **Scope** is the electronic sniper sight mounted directly on top of your OpenFIRE lightgun. It shows a live zoomed-in view of what you are aiming at (like *Silent Scope* and similar arcade games) on a crisp **1.28-inch round colour display**, up to 60 frames per second, completely wirelessly over **Wi-Fi 6 at 5 GHz**.
 
-Inside the gun, the Scope connects to the lightgun's ESP32-S3 with just a few wires: it automatically learns which player you are (`P1`–`P4`), follows the display on/off and **battery standby (light sleep)** state of the gun, and receives the gun's tilt (roll) angle so the image inside the scope **rotates in real time to keep the horizon level** when you tilt the lightgun.
+Inside the gun, the Scope connects to the lightgun's ESP32-S3 with just a few wires: it automatically learns which player you are (`P1`–`P4`), follows the **battery standby (light sleep)** of the gun, and receives the gun's tilt (roll) angle so the image inside the scope **rotates in real time to keep the horizon level** when you tilt the lightgun.
 
 > [!NOTE]
 > To receive video from your PC, the Scope works together with a **[Scope Dongle](Scope_Dongle_EN)** plugged into the computer and the **[OpenFIRE Scope Daemon](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon)** software running on the PC (one Scope Dongle per scope, up to 4 players). Download the daemon and run it on the PC: **[https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest)**.
@@ -52,6 +52,19 @@ The Scope communicates with the lightgun's ESP32-S3 over a simple serial link (U
 
 > [!IMPORTANT]
 > **Remember to cross TX and RX** (Scope `GPIO 10` goes to Lightgun `RX`; Scope `GPIO 9` goes to Lightgun `TX`) and always connect **GND** between the two boards. On the Lightgun side, assign the two free pins you chose for `Scope UART TX` and `Scope UART RX` in the [OpenFIRE WebApp](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=en).
+
+### 3D-Printed Enclosure (OpenFIRE-Scope-3D)
+
+<p align="center">
+  <a href="https://github.com/alessandro-satanassi/OpenFIRE-Scope-3D#-english"><img src="https://raw.githubusercontent.com/alessandro-satanassi/OpenFIRE-Scope-3D/main/images/photo_front_left.jpg" width="420" alt="OpenFIRE-Scope-3D printed scope enclosure"></a>
+</p>
+
+If you do not want to design your own case, **[OpenFIRE-Scope-3D](https://github.com/alessandro-satanassi/OpenFIRE-Scope-3D#-english)** is a ready-to-print scope enclosure for this build, with a Picatinny rail mount: plates ready to slice (3MF), STL files, the FreeCAD project to customise it, and a step-by-step printing and assembly guide. Besides the two components above it needs:
+* a **SS12D00G3** micro slide switch, to switch the scope on and off;
+* a **4-pin magnetic pogo-pin connector** (optional), for the four wires to the gun;
+* **M3** screws, nuts and heat-set inserts (full list in the project).
+
+The display seat is sized for the **7-pin GC9A01** module with straight male header. You are free to modify the enclosure or build your own.
 
 ---
 

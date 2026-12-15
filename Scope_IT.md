@@ -2,7 +2,7 @@
 
 Lo **Scope** è il mirino elettronico da montare direttamente sopra la tua lightgun OpenFIRE. Mostra in tempo reale la vista ingrandita del punto che stai mirando (come in *Silent Scope* e giochi arcade simili) su un nitido **display rotondo a colori da 1,28 pollici**, fino a 60 fotogrammi al secondo, completamente senza fili via **Wi-Fi 6 a 5 GHz**.
 
-All'interno della pistola, lo Scope si collega all'ESP32-S3 della lightgun con pochi fili: riceve automaticamente il numero del giocatore (`P1`–`P4`), segue lo stato di accensione/spegnimento del display e lo **standby a batteria (light sleep)** della pistola e legge l'inclinazione (roll) della lightgun così da **ruotare l'immagine nel mirino in tempo reale mantenendo l'orizzonte sempre in piano**.
+All'interno della pistola, lo Scope si collega all'ESP32-S3 della lightgun con pochi fili: riceve automaticamente il numero del giocatore (`P1`–`P4`), segue lo **standby a batteria (light sleep)** della pistola e legge l'inclinazione (roll) della lightgun così da **ruotare l'immagine nel mirino in tempo reale mantenendo l'orizzonte sempre in piano**.
 
 > [!NOTE]
 > Per ricevere il video dal PC, lo Scope lavora insieme a uno **[Scope Dongle](Scope_Dongle_IT)** collegato al computer e al programma **[OpenFIRE Scope Daemon](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon#versione-italiana)** in esecuzione sul PC (uno Scope Dongle per ogni mirino, fino a 4 giocatori). Scarica il demone ed eseguilo sul PC: **[https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest)**.
@@ -52,6 +52,19 @@ Lo Scope dialoga con l'ESP32-S3 della lightgun tramite una semplice seriale (UAR
 
 > [!IMPORTANT]
 > **Ricorda di incrociare TX e RX** (`GPIO 10` dello Scope va su `RX` della Lightgun; `GPIO 9` dello Scope va su `TX` della Lightgun) e collega sempre il **GND** tra le due schede. Lato Lightgun, imposta i due pin liberi che hai scelto per `UART TX SCOPE` e `UART RX SCOPE` tramite la [WebApp OpenFIRE](https://alessandro-satanassi.github.io/OpenFIRE-ESP32-WebApp/?lang=it).
+
+### Custodia stampabile in 3D (OpenFIRE-Scope-3D)
+
+<p align="center">
+  <a href="https://github.com/alessandro-satanassi/OpenFIRE-Scope-3D#-italiano"><img src="https://raw.githubusercontent.com/alessandro-satanassi/OpenFIRE-Scope-3D/main/images/photo_front_left.jpg" width="420" alt="Custodia del mirino OpenFIRE-Scope-3D stampata"></a>
+</p>
+
+Se non vuoi progettare una custodia tua, **[OpenFIRE-Scope-3D](https://github.com/alessandro-satanassi/OpenFIRE-Scope-3D#-italiano)** è una custodia per il mirino pronta da stampare, con attacco per slitta Picatinny: piatti pronti per lo slicer (3MF), file STL, il progetto FreeCAD per personalizzarla e una guida passo passo di stampa e montaggio. Oltre ai due componenti qui sopra servono:
+* un microinterruttore a slitta **SS12D00G3**, per accendere e spegnere il mirino;
+* un **connettore magnetico pogo a 4 pin** (facoltativo), per i quattro fili verso la pistola;
+* viti, dadi e inserti a caldo **M3** (elenco completo nel progetto).
+
+La sede del display è pensata per il modulo **GC9A01 a 7 pin** con pin maschi dritti. Sei libero di modificare la custodia o di costruirne una tua.
 
 ---
 
