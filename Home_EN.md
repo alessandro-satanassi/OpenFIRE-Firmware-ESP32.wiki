@@ -78,11 +78,21 @@ New to OpenFIRE? Here is what you need and the steps to follow; each step links 
 6. **Calibrate** each profile you use, then save ([how to calibrate](Lightgun_Book_EN#how-to-calibrate)).
 7. **Test** the buttons in **Gun Tests**, the camera with **Open IR Camera Tester...** and the aim with **Open Aim Test...** ([test mode](Lightgun_Book_EN#test-mode)).
 8. **Play** with the USB cable, or wirelessly: plug in the [dongle](Dongle_EN) and wait about 20 seconds, switch on the [wireless pedal](Pedal_EN) if you use one, then switch on the gun. [Your First Game](Lightgun_Book_EN#your-first-game) explains how to leave configuration and set up the game's inputs. For two to four players, see [several guns](Lightgun_Book_EN#multiple-guns-and-multiplayer).
-9. **Add the video scope (optional):** build the [Scope](Scope_EN) and connect it to the gun, plug a [Scope Dongle](Scope_Dongle_EN) into the computer, then download and run the **OpenFIRE Scope Daemon** from **[https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest)**. Switch on the gun: the scope pairs by itself and shows the game around your aim. On Windows, to see a game that does not send its video to the daemon, tick **Screen capture on** in the menu of the daemon's icon, or let the capture start by itself in **Settings > Screen capture**; until then the scope shows `NO SIGNAL`. On Linux and macOS the scope shows only games that send their video to the daemon.
+9. **Add the video scope (optional):** build the [Scope](Scope_EN) and connect it to the gun, plug a [Scope Dongle](Scope_Dongle_EN) into the computer, then download and run the **OpenFIRE Scope Daemon** from **[https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest)**. Switch on the gun: the scope pairs by itself and shows the game around your aim. On Windows, to see a game that does not send its video to the daemon, tick **Screen capture on** in the menu of the daemon's icon, or let the capture start by itself in **Settings > Screen capture**; until then the scope shows `NO SIGNAL`. On Linux and macOS the scope shows only games that send their video to the daemon. What to do the first time and every time you play, step by step: [Quick Start of the scope](Scope_EN#quick-start).
 
 For a first test after calibration, try [OpenFIRE ShootingGallery](https://alessandro-satanassi.itch.io/openfire-shootinggallery), a mini-game created for testing your lightgun, playable online or available to download for Windows, Linux and macOS.
 
 If something does not work, see [Common Problems](Lightgun_Book_EN#common-problems). The [operational manual](Lightgun_Book_EN) explains buttons, pause mode and profiles.
+
+## Try the Video Scope
+
+| [<img src="assets/docs/img/sniper_protocol_en.jpg" width="420" alt="OpenFIRE – Sniper Protocol, title screen">](https://github.com/alessandro-satanassi/OpenFIRE-SniperProtocol#english) | [<img src="assets/docs/img/scope_3d.jpg" width="420" alt="Photo of the 3D-printed OpenFIRE scope">](https://github.com/alessandro-satanassi/OpenFIRE-Scope-3D#-english) |
+| :---: | :---: |
+| **Play: OpenFIRE – Sniper Protocol** | **Build: OpenFIRE-Scope-3D** |
+| A free arcade shooter made to enjoy the video scope to the full. Find the right window on the screen, then look through the scope to tell the attacker from the hostage. | The body of the scope, ready to print in 3D. It goes together without glue and clamps onto a Picatinny rail. A step-by-step guide takes you from the printer to the finished scope. |
+| **[Download the game](https://github.com/alessandro-satanassi/OpenFIRE-SniperProtocol/releases/latest)** · [Discover the game](https://github.com/alessandro-satanassi/OpenFIRE-SniperProtocol#english) | **[Print and build the scope](https://github.com/alessandro-satanassi/OpenFIRE-Scope-3D#-english)** · [Wiring and firmware](Scope_EN) |
+
+**No scope yet? You can play right now.** The game also works with the gun alone, or with just a mouse: the scope then appears on the monitor. It is for Windows, Linux and macOS. With an OpenFIRE gun, recoil, rumble, LEDs and the ammo display follow the game without installing MAMEHOOKER. To play with the scope on the gun, see the [three steps](Scope_EN#try-it-with-sniper-protocol).
 
 ## Main Features and Capabilities
 The firmware turns the microcontroller into a complete lightgun controller, with the features of the original project:

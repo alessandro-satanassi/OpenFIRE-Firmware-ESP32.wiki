@@ -203,6 +203,8 @@ These set different parameters on the gun to tell it how it should behave in the
 
 OpenFIRE detects all of these commands except for Auto Reload and any Offscreen mode other than `M1x2` (Offscreen Button Mode). The `B` in `MDx#` is for determining whether the Life element is a Life Bar (a filled display element from 0-100%) or Life Glyphs (icons that display, from 0-10)
 
+The settings changed with `M6`, `M8` and `XI` during a game last until the `E` command: then the ones you chose on the gun come back.
+
 ### `R` - Pulse Override Commands
 These commands set custom timings for force feedback pulses during the current serial session. Pulse mode is described in the next section:
  * `R0` - Solenoid

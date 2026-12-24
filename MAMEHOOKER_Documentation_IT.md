@@ -203,6 +203,8 @@ Questi comandi impostano il comportamento della pistola durante il gioco. Le mod
 
 OpenFIRE rileva tutti questi comandi tranne la Ricarica Automatica e qualsiasi modalità Fuori Schermo diversa da `M1x2` (Modalità Pulsante Fuori Schermo). La `B` in `MDx#` serve per determinare se l'elemento Vita è una Barra della Vita (un elemento visivo di riempimento da 0 a 100%) o Glifi della Vita (icone mostrate in quantità, da 0 a 10).
 
+Le impostazioni cambiate con `M6`, `M8` e `XI` durante un gioco valgono fino al comando `E`: poi tornano quelle scelte da te sulla pistola.
+
 ### `R` - Comandi di Sovrascrittura degli Impulsi (Pulse Override)
 Questi comandi impostano durate personalizzate per gli impulsi dei dispositivi di force feedback, valide per la sessione seriale corrente. La modalità a impulsi è descritta nella sezione successiva:
  * `R0` - Solenoide

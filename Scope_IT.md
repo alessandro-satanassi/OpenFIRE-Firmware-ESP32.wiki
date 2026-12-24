@@ -4,8 +4,46 @@ Lo **Scope** è il mirino elettronico da montare direttamente sopra la tua light
 
 All'interno della pistola, lo Scope si collega all'ESP32-S3 della lightgun con pochi fili: riceve automaticamente il numero del giocatore (`P1`–`P4`), segue lo **standby a batteria (light sleep)** della pistola e legge l'inclinazione (roll) della lightgun così da **ruotare l'immagine nel mirino in tempo reale mantenendo l'orizzonte sempre in piano**.
 
-> [!NOTE]
-> Per ricevere il video dal PC, lo Scope lavora insieme a uno **[Scope Dongle](Scope_Dongle_IT)** collegato al computer e al programma **[OpenFIRE Scope Daemon](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon#versione-italiana)** in esecuzione sul PC (uno Scope Dongle per ogni mirino, fino a 4 giocatori). Scarica il demone ed eseguilo sul PC: **[https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest)**.
+> [!IMPORTANT]
+> **Per usare il mirino serve un programma sul PC: l'[OpenFIRE Scope Daemon](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon#versione-italiana).** È gratuito, e manda il video del gioco al mirino tramite lo **[Scope Dongle](Scope_Dongle_IT)** inserito nel computer. Finché non è avviato, il mirino non mostra il video. Serve uno Scope Dongle per ogni mirino, fino a 4 giocatori.
+
+## Avvio Rapido
+
+**Solo la prima volta**
+
+1. **Prepara il mirino:** costruiscilo (il corpo si può [stampare in 3D](#custodia-stampabile-in-3d-openfire-scope-3d)), collegalo alla pistola ([collegamenti](#pinout-e-schema-di-collegamento)) e assegna i due pin **UART SCOPE** nella WebApp ([come fare](Lightgun_Book_IT#mirino-video)).
+2. **Installa il firmware** sullo Scope ([come fare](#installazione-e-flashing-del-firmware)) e sullo Scope Dongle ([come fare](Scope_Dongle_IT#installazione-e-flashing-del-firmware)). Usa la stessa release della pistola.
+3. **Scarica l'OpenFIRE Scope Daemon** per il tuo sistema: **[https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon/releases/latest)**. Su Windows va bene uno qualsiasi dei due file ZIP: estrai tutto lo ZIP in una cartella. Su Linux vedi [permessi delle porte seriali](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon#linux-permessi-delle-porte-seriali), su macOS vedi [primo avvio](https://github.com/alessandro-satanassi/OpenFIRE-Scope-Daemon#macos-primo-avvio).
+
+**Ogni volta che giochi, in quest'ordine**
+
+1. **Inserisci lo Scope Dongle** nel computer.
+2. **Avvia l'OpenFIRE Scope Daemon** e lascialo aperto mentre giochi. Su Windows fai doppio clic su `OpenFIRE-Scope-Daemon.exe` nella cartella che hai estratto. La sua icona compare nell'area di notifica, vicino all'orologio (nella barra dei menu su macOS).
+3. **Accendi la pistola con il suo mirino.** Dopo qualche secondo il mirino si abbina da solo e mostra in verde il tuo giocatore, per esempio `P1`.
+4. **Avvia il gioco.** Per la prima prova c'è [Sniper Protocol](#provalo-con-sniper-protocol), fatto apposta per il mirino. Se il gioco manda il suo video al demone, il mirino lo mostra subito. Altrimenti, su Windows, apri il menu dell'icona del demone e spunta **Cattura dello schermo attiva**. Su Linux e macOS il mirino mostra solo i giochi che mandano il loro video al demone.
+
+**Se manca qualcosa**
+
+* **Il mirino resta su `SEARCH P1`:** non trova uno Scope Dongle libero. Controlla che il dongle sia inserito e di averne uno per ogni mirino.
+* **Il mirino mostra `NO SIGNAL`:** è abbinato, ma dal PC non arriva il video. Controlla che il demone sia avviato e, su Windows, che **Cattura dello schermo attiva** sia spuntata.
+
+> [!TIP]
+> Per saltare in futuro i passi 2 e 4, apri le impostazioni del demone: **Impostazioni > Avanzate > Avvia all'accesso** lo avvia insieme al computer, e **Impostazioni > Cattura dello schermo** (Windows) può far partire la cattura da sola.
+
+## Provalo con Sniper Protocol
+
+<p align="center">
+  <a href="https://github.com/alessandro-satanassi/OpenFIRE-SniperProtocol#italiano"><img src="assets/scope/docs/img/sniper_protocol.webp" width="640" alt="OpenFIRE – Sniper Protocol: alcuni momenti del gioco, con la vista del mirino in basso a destra"></a><br>
+  <em>La vista rotonda in basso a destra è quella che vedi nel mirino sulla pistola.</em>
+</p>
+
+**[OpenFIRE – Sniper Protocol](https://github.com/alessandro-satanassi/OpenFIRE-SniperProtocol#italiano)** è uno sparatutto arcade gratuito, fatto apposta per il mirino OpenFIRE. Cerca la finestra giusta sullo schermo, poi guarda nel mirino per distinguere l'aggressore dall'ostaggio.
+
+1. **Scarica il gioco** per Windows, Linux o macOS dall'**[ultima release](https://github.com/alessandro-satanassi/OpenFIRE-SniperProtocol/releases/latest)** ed estrai lo ZIP.
+2. Prepara tutto come nell'[Avvio rapido](#avvio-rapido): Scope Dongle inserito, demone avviato, pistola accesa. La pistola deve essere il giocatore 1: il mirino mostra `P1` in verde.
+3. **Avvia OpenFIRE-SniperProtocol**, scegli **Facile** e premi **Gioca**. Il mirino mostra il gioco da solo: non c'è nessuna cattura dello schermo da attivare. Su macOS, se il primo avvio viene bloccato: Impostazioni di Sistema > Privacy e sicurezza > **Apri comunque**.
+
+Anche rinculo, vibrazione, LED e munizioni sul display della pistola seguono il gioco, senza installare MAMEHOOKER. Non hai ancora il mirino? Gioca con la sola pistola o con il solo mouse: il mirino compare sul monitor.
 
 ## Hardware Supportato e Cablaggio
 
@@ -56,7 +94,8 @@ Lo Scope dialoga con l'ESP32-S3 della lightgun tramite una semplice seriale (UAR
 ### Custodia stampabile in 3D (OpenFIRE-Scope-3D)
 
 <p align="center">
-  <a href="https://github.com/alessandro-satanassi/OpenFIRE-Scope-3D#-italiano"><img src="https://raw.githubusercontent.com/alessandro-satanassi/OpenFIRE-Scope-3D/main/images/photo_front_left.jpg" width="420" alt="Custodia del mirino OpenFIRE-Scope-3D stampata"></a>
+  <a href="https://github.com/alessandro-satanassi/OpenFIRE-Scope-3D#-italiano"><img src="assets/scope/docs/img/scope_3d_360.webp" width="480" alt="OpenFIRE-Scope-3D: il mirino stampato visto da tutti i lati"></a><br>
+  <em>Foto reali di un mirino stampato e montato.</em>
 </p>
 
 Se non vuoi progettare una custodia tua, **[OpenFIRE-Scope-3D](https://github.com/alessandro-satanassi/OpenFIRE-Scope-3D#-italiano)** è una custodia per il mirino pronta da stampare, con attacco per slitta Picatinny: piatti pronti per lo slicer (3MF), file STL, il progetto FreeCAD per personalizzarla e una guida passo passo di stampa e montaggio. Oltre ai due componenti qui sopra servono:
